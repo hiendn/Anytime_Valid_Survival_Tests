@@ -2,7 +2,25 @@
 
 Code, data and numerical results for the paper by Hien Duy Nguyen and Liming Xiang.
 
-## Manuscript version
+## Repository status — 16 November 2026
+
+This default branch currently contains the 23 October Round 8 manuscript and its
+original analysis release. The 16 November revision (39-page main manuscript and
+48-page supplement) and its matching code and numerical results have not yet
+been uploaded here.
+
+The supplied November revision summary reports that the PsA demonstration has been
+removed and that the CAV analysis now uses detection-time Kaplan–Meier weights
+and bounded working alternatives. It also reports revised power-selection
+experiments and additional observation-scheme checks. The files on this branch
+do not implement those changes. The clinical programs and reproduction commands
+below belong to the October archive; their PsA results and original CAV weighting
+calculation are superseded by the November revision.
+
+The checks described below verify saved October calculations. They do not verify
+the November revision or establish the clinical observation assumptions.
+
+## Archived October manuscript
 
 The 63-page round-8 manuscript PDF and its matching LaTeX source are archived at
 [`manuscript-round8-2026-10-23`](https://github.com/hiendn/Anytime_Valid_Survival_Tests/tree/manuscript-round8-2026-10-23).
@@ -38,7 +56,7 @@ install.packages(c("data.table", "jsonlite", "Rcpp", "matrixStats", "digest",
 
 Python 3 is sufficient to verify the saved results. Building the manuscript requires LaTeX.
 
-## Reproduce and verify
+## Reproduce and verify the October archive
 
 Run from the repository root:
 
@@ -91,7 +109,7 @@ Rscript --vanilla simulations/code/run_real_data_applications.R --output-dir res
 
 ## Data
 
-The clinical examples use the public cardiac allograft vasculopathy and psoriatic arthritis data distributed with the R package [`msm`](https://chjackson.github.io/msm/). CSV copies from `msm` 1.8.2 are included in `data/`, with their source and licence. `Rscript --vanilla Export_Data.R` recreates these exports. The clinical programs use the package data directly.
+The archived October clinical examples use the public cardiac allograft vasculopathy and psoriatic arthritis data distributed with the R package [`msm`](https://chjackson.github.io/msm/). CSV copies from `msm` 1.8.2 are included in `data/`, with their source and licence. `Rscript --vanilla Export_Data.R` recreates these exports. The clinical programs use the package data directly.
 
 The reconstructed comparisons and clinical threshold crossings rely on the working observation assumptions described in the paper. Recalculating evidence from the exported comparison tables does not validate those assumptions or independently validate patient preprocessing.
 
