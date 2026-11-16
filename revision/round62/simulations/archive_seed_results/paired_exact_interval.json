@@ -1,0 +1,8 @@
+{
+  "exact_minus_interval_power": 0.0454,
+  "paired_mcse": 0.003051168616446032,
+  "exact_minus_interval_mean_stop": -0.9206160029226492,
+  "mean_stop_paired_mcse": 0.01852933668906779,
+  "replicates": 5000,
+  "scope": "Actual targeted archived-seed regeneration; only LR at log(.7), S1 n500. Does not recover other methods or designs."
+}

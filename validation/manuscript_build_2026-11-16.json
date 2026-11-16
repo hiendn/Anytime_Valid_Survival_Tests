@@ -1,0 +1,41 @@
+{
+  "pages": {
+    "main": {
+      "supplied": 39,
+      "rebuilt": 39
+    },
+    "supplement": {
+      "supplied": 48,
+      "rebuilt": 48
+    }
+  },
+  "source_unchanged": {
+    "main": true,
+    "supplement": true
+  },
+  "extracted_text_identical": {
+    "main": false,
+    "supplement": true
+  },
+  "final_log_findings": {
+    "main": {
+      "undefined_references": false,
+      "overfull_boxes": false,
+      "microtype_patch_warning": true,
+      "underfull_boxes": 0
+    },
+    "supplement": {
+      "undefined_references": false,
+      "overfull_boxes": false,
+      "microtype_patch_warning": true,
+      "underfull_boxes": 2
+    }
+  },
+  "body_text_identical_excluding_line_number_margin": {
+    "main": false,
+    "supplement": true
+  },
+  "visual_review": "All 87 rebuilt pages inspected in contact sheets; representative detailed pages reviewed separately. No clipping or overlap identified.",
+  "main_text_difference": "Marginal line-number placement/count differs around display environments under the local lineno/typesetting versions. Normalized extracted text matches after removing marginal line-number strings; page counts and source files are unchanged.",
+  "normalized_text_after_removing_line_numbers_identical": true
+}

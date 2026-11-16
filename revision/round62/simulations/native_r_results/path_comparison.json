@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "data_paths": 168,
+  "table_factor_comparisons": 44082,
+  "maximum_absolute_error": {
+    "time": 0.0,
+    "weight": 7.549516567451064e-15,
+    "increment": 4.976907774789652e-12,
+    "loge": 4.1087133695327793e-11,
+    "U": 1.0125233984581428e-13,
+    "V": 5.002220859751105e-12
+  },
+  "integer_margins_identical": true,
+  "threshold20_40_path_decisions_identical": true,
+  "loge_tolerance": 2e-07,
+  "score_information_tolerance": 1e-09,
+  "scope": "Actual archived R/C++ engine executed under isolated R4.5.0/Rcpp1.0.14; Python applied to exactly the exported native-R subject records. This is a deterministic cross-language path comparison, not a same-seed RNG comparison.",
+  "script_sha256": "9b690a1d5e139ba8410a08c6f0f1454a6e679faa783f5e4ced2a313926429fbc",
+  "engine_sha256": "a2f6587a4f127cedb17a8c53e0bc914db8a63cc0250a8da25a1ba50869f45d0d",
+  "native_script_sha256": "78820cfb16e024428ec84dc261ca306683eb7b3bf318d6ffd37487514fdf61dd",
+  "fixture_files": {
+    "paths_S1_n12.csv": "f2cdbcb2ec3434ec3ea2bebd3efc3975eec3b4ca3f9686fff079972e887b8670",
+    "paths_S1_n2000.csv": "98aaa8e829b0931bc1452fffbd38dd7aede8baa206f3087ca9cd2e456490e76a",
+    "paths_S2_n12.csv": "4ff4700cca0e436288d88496bce36e9dadea081e671c03b07967961b851378a2",
+    "paths_S2_n2000.csv": "f86712048a0fc3c0c7b23325d793aa635f362b2001a86408438f099a9a5ee8a3",
+    "subjects_S1_n12.csv": "d5e4e6ccf9a04863c09bd027bbc238110e425efffa63c3046a83bd6a188a55b9",
+    "subjects_S1_n2000.csv": "eb19070f189139886879bfd0753723caa15f55a8321cabf4b9ef568caabb5dc6",
+    "subjects_S2_n12.csv": "0837ec0d39515ec507275f966bc3ef0e316095dcafb34be58ad855f303fdcff1",
+    "subjects_S2_n2000.csv": "7612d8ed2dbd1f7445382afb30c0c08412ef8f417c48127b7f25b06d5276460e"
+  }
+}

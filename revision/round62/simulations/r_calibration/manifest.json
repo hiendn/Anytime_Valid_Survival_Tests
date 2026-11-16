@@ -1,0 +1,28 @@
+{
+  "scope": "Lossless scalar export of frozen information fractions and recalculated order-statistic GS constants; no calibration datasets regenerated.",
+  "rows": 360,
+  "source_files": {
+    "calibration_S1_n1000_exact.npz": "8b97f0483a5346dae76ea1d554b4b479bca2f80c029ab3d78e9f5f155a019341",
+    "calibration_S1_n1000_interval.npz": "1fb110c27c5a574215ac9d9d54d8a19d4f4bb4cc7f7b78bbb1520c7fd698fadc",
+    "calibration_S1_n100_exact.npz": "b321e098611caf9d2d7e4c687276fd3c66c378a2c2340c52d050362bed381d0f",
+    "calibration_S1_n100_interval.npz": "74fb28776123b473b08340f7ed599d0603c8eb911518316aa44c67f1bd531ccc",
+    "calibration_S1_n2000_exact.npz": "6f3af21ea581a38e27178aefc0ffab833a267b16cb71db7f6a891c2a535f508a",
+    "calibration_S1_n2000_interval.npz": "c4c794c569c858ffc147be312cee012c4fee5fc29b865c9df0767e55f7dcaa54",
+    "calibration_S1_n200_exact.npz": "82a76dfe95314ee8a12bbf12cb0238f436b2f8024a7eb0cac4a62adfd147c0ad",
+    "calibration_S1_n200_interval.npz": "abf78a0b42ce6ab58db479035de9b0216074a3099b5d23cbfeabb6cef0ff042f",
+    "calibration_S1_n500_exact.npz": "4a77f8f3c1b83c5cce83a0d0170f69541bc756718acdec5baaf7ec6cc3778e7b",
+    "calibration_S1_n500_interval.npz": "d7c2d4246ed6e45074da88eca663ba55e94e7a650dd7e256488140b927dffe1e",
+    "calibration_S2_n1000_exact.npz": "cf431033b7491a1b56e95f8fd837250ec7b207dd8ad379190446a2097c9440db",
+    "calibration_S2_n1000_interval.npz": "d166951e3ada84d8648a810a4aeaec6a9c5f7931fb3e03eab34ee3abf0a36d4c",
+    "calibration_S2_n100_exact.npz": "33933117509b5230909239f488589197c594bbba358d9ca7bbe3bf9212c458c4",
+    "calibration_S2_n100_interval.npz": "458e788504f98f007bfa452a4d7165f5f2e24a1545479bc5442741b900febc52",
+    "calibration_S2_n2000_exact.npz": "7b5e9dbafa220cf10145c39f6d7e20ec5305830f27be36bee277f4b23f040a55",
+    "calibration_S2_n2000_interval.npz": "7ecbfc670b940502cde40355acbf882965e26814ca2ec9fc8f144f5596c269d9",
+    "calibration_S2_n200_exact.npz": "0d72963decc296450629fa152a9c4fdc7cfd9843009dbc6903739193459a9ce1",
+    "calibration_S2_n200_interval.npz": "152dc6b7ac389d4f9b519ae93dc3ffe23d8db345dddf20b70e4dc1bf22ae821c",
+    "calibration_S2_n500_exact.npz": "7d4831bf005662d37ded16cf96681e96c5177029de6c7cfd600ce2d5af654007",
+    "calibration_S2_n500_interval.npz": "4e1b599aaef16eb3436acf26b2ae4b931fa5e99caa2b1aa9ef48407403c02778"
+  },
+  "numpy": "2.5.5",
+  "csv_sha256": "acad3ef2f96aaeda77d2fcab056dd872d787e69586a4d65e55b255d10b959e23"
+}

@@ -1,0 +1,60 @@
+{
+  "status": "passed",
+  "scope": "All displayed outcome/profile quantities in ten new empirical table includes; numeric rounding only.",
+  "checked_outcome_numbers": 1872,
+  "checked_table_rows": 320,
+  "files": {
+    "tables/tuning_power62.tex": {
+      "sha256": "8eb00a070db702756fcb2b52998fb2825a349f631fb9ca14c1af6ebe3e4cff55",
+      "rows": 40
+    },
+    "tables/tuning_null62.tex": {
+      "sha256": "f734d6ff8d5362ef099a8f516b7f670133ce0f5ffb5d08c0efe11d53525ec781",
+      "rows": 40
+    },
+    "tables/tuning_stop62.tex": {
+      "sha256": "c1a79ce3a32cfde0fd2c3bb0d426927d6667e17480e33977af1bdb2707b909db",
+      "rows": 40
+    },
+    "tables/tuning_paired62.tex": {
+      "sha256": "f3c3fb7acd9a029d64cba984cc9829fc3a70fa682f7b030f9848e3513a61e96f",
+      "rows": 40
+    },
+    "tables/tuning_eta62.tex": {
+      "sha256": "6e0083986a264c7a6aab9020a92c6d924e9a7cab12e880794bfb70b76d348f39",
+      "rows": 80
+    },
+    "tables/prospective62.tex": {
+      "sha256": "e6420de2434194f0250d2991d985efcb21abd0675605a39439ca6556b5bbd8f3",
+      "rows": 24
+    },
+    "tables/continuation62.tex": {
+      "sha256": "94d06ddd6dc13eae4607eeb76e9e10d6ea7354704e6e7d5c7f4630c6cc7e21d2",
+      "rows": 8
+    },
+    "tables/continuation_cost62.tex": {
+      "sha256": "4e0827b2459606eb1e22f3ff67fb2b95fab1e89796a53707b559dd5e7282d966",
+      "rows": 8
+    },
+    "tables/binning62.tex": {
+      "sha256": "43cfa1c4fdd957ef66b66d407d340728b58b889a893a791ead9424ea0c0f9e40",
+      "rows": 24
+    },
+    "tables/main_power62.tex": {
+      "sha256": "f691dbc131a6c119e62dc0eda350defd7b8abbee56cfc07a4941eb607d7bad08",
+      "rows": 16
+    }
+  },
+  "data_sources": {
+    "revision/round62/simulations/results/summary.csv": "ab1061791d05f7a06087da9f32d06e3069b34ee588ef8032993a11cb378f4b93",
+    "revision/round62/simulations/results/paired_differences.csv": "aee841da3b0c2dfe62f5499943719444a61d062f6b0619bb94da9d85172f69e5",
+    "revision/round62/simulations/results/selected_eta.csv": "8f9b5b0ea4c6ac812816bd032ab4ac5317d5460aa9623c8266cc2b7de0119d2d",
+    "revision/round62/prospective_results/prospective_summary.csv": "094fa4916b6c43fe5ccb242201b91fae09c956b3178a7458ec71e17a6adc555e",
+    "revision/round62/prospective_results/continuation_summary.csv": "a06364fa411fda11d6fcf99aafeece7273169ec8c78f6a6cc4a2942414bb6d84",
+    "revision/round62/prospective_results/binning_summary.csv": "684d011b2514f14af71975882a6d5b707ba26390db452953a7462e33ee7db559"
+  },
+  "manuscript_sources": {
+    "main.tex": "2dec898aaa85b3d497a970436e373f10159bcc8692560952722278bb1d0e5c0a",
+    "supplement.tex": "778c62f641a52d57c0d48f04bb7866b18cf3867501ddf452951e8b7ca1ae494f"
+  }
+}

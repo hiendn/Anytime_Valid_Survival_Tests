@@ -1,0 +1,36 @@
+dataset,raw_row_number,audit_reason,ptnum,months,state,hieffusn,ollwsdrt,PTNUM,age,years,dage,sex,pdiag,cumrej,firstobs,statemax
+psor,1,Unchanged state; only baseline and one follow-up,1.0,6.4606,1,0.0,1.0,,,,,,,,,
+psor,2,Unchanged state; only baseline and one follow-up,1.0,17.078,1,0.0,1.0,,,,,,,,,
+psor,53,Positive-left nominal q=6 table; all rows available,25.0,19.82,1,0.0,0.0,,,,,,,,,
+psor,54,Positive-left nominal q=6 table; all rows available,25.0,22.4894,1,0.0,0.0,,,,,,,,,
+psor,55,Positive-left nominal q=6 table; all rows available,25.0,28.6605,2,0.0,0.0,,,,,,,,,
+psor,123,"Positive-left nominal (6,18] singleton progression",60.0,6.399,1,0.0,0.0,,,,,,,,,
+psor,124,"Positive-left nominal (6,18] singleton progression",60.0,12.1348,1,0.0,0.0,,,,,,,,,
+psor,125,"Positive-left nominal (6,18] singleton progression",60.0,18.8152,2,0.0,0.0,,,,,,,,,
+psor,295,Progression bracket and disputed physical time unit,146.0,0.2697,1,0.0,0.0,,,,,,,,,
+psor,296,Progression bracket and disputed physical time unit,146.0,3.4894,1,0.0,0.0,,,,,,,,,
+psor,297,Progression bracket and disputed physical time unit,146.0,6.6461,2,0.0,0.0,,,,,,,,,
+cav,1,First detection; truncate before later CAV records,,,1,,,100002.0,52.4958904109589,0.0,21.0,0.0,IHD,0.0,1.0,1.0
+cav,2,First detection; truncate before later CAV records,,,1,,,100002.0,53.4986301369863,1.0027397260274,21.0,0.0,IHD,2.0,0.0,1.0
+cav,3,First detection; truncate before later CAV records,,,2,,,100002.0,54.4986301369863,2.0027397260274,21.0,0.0,IHD,2.0,0.0,2.0
+cav,4,First detection; truncate before later CAV records,,,2,,,100002.0,55.5890410958904,3.09315068493151,21.0,0.0,IHD,2.0,0.0,2.0
+cav,5,First detection; truncate before later CAV records,,,2,,,100002.0,56.4958904109589,4.0,21.0,0.0,IHD,3.0,0.0,2.0
+cav,6,First detection; truncate before later CAV records,,,3,,,100002.0,57.4931506849315,4.9972602739726,21.0,0.0,IHD,3.0,0.0,3.0
+cav,7,First detection; truncate before later CAV records,,,4,,,100002.0,58.3506849315068,5.85479452054795,21.0,0.0,IHD,3.0,0.0,4.0
+cav,93,Death before CAV; compare final-negative and death disclosure,,,1,,,100020.0,26.9835616438356,0.0,25.0,0.0,IHD,0.0,1.0,1.0
+cav,94,Death before CAV; compare final-negative and death disclosure,,,1,,,100020.0,28.0328767123288,1.04931506849315,25.0,0.0,IHD,5.0,0.0,1.0
+cav,95,Death before CAV; compare final-negative and death disclosure,,,1,,,100020.0,28.972602739726,1.98904109589041,25.0,0.0,IHD,5.0,0.0,1.0
+cav,96,Death before CAV; compare final-negative and death disclosure,,,4,,,100020.0,29.8191780821918,2.83561643835616,25.0,0.0,IHD,5.0,0.0,4.0
+cav,371,Death without any post-transplant negative assessment; censoring time zero,,,1,,,100067.0,36.0876712328767,0.0,30.0,0.0,IDC,0.0,1.0,1.0
+cav,372,Death without any post-transplant negative assessment; censoring time zero,,,4,,,100067.0,37.9424657534247,1.85479452054795,30.0,0.0,IDC,7.0,0.0,4.0
+cav,1407,Nonevent interval collapses under q=0.25 rounding,,,1,,,100264.0,46.9287671232877,0.0,12.0,1.0,IHD,0.0,1.0,1.0
+cav,1408,Nonevent interval collapses under q=0.25 rounding,,,1,,,100264.0,48.9150684931507,1.98630136986301,12.0,1.0,IHD,0.0,0.0,1.0
+cav,1409,Nonevent interval collapses under q=0.25 rounding,,,1,,,100264.0,50.9479452054794,4.01917808219178,12.0,1.0,IHD,0.0,0.0,1.0
+cav,1410,Nonevent interval collapses under q=0.25 rounding,,,1,,,100264.0,53.0219178082192,6.09315068493151,12.0,1.0,IHD,0.0,0.0,1.0
+cav,1411,Nonevent interval collapses under q=0.25 rounding,,,1,,,100264.0,54.0219178082192,7.0931506849315,12.0,1.0,IHD,0.0,0.0,1.0
+cav,1412,Nonevent interval collapses under q=0.25 rounding,,,1,,,100264.0,55.8931506849315,8.96438356164384,12.0,1.0,IHD,0.0,0.0,1.0
+cav,1413,Nonevent interval collapses under q=0.25 rounding,,,1,,,100264.0,56.0465753424658,9.11780821917808,12.0,1.0,IHD,0.0,0.0,1.0
+cav,2342,Second nonevent interval collapsing under q=0.25 rounding,,,1,,,100558.0,48.5808219178082,0.0,19.0,0.0,IHD,0.0,1.0,1.0
+cav,2343,Second nonevent interval collapsing under q=0.25 rounding,,,1,,,100558.0,49.5232876712329,0.942465753424658,19.0,0.0,IHD,3.0,0.0,1.0
+cav,2344,Second nonevent interval collapsing under q=0.25 rounding,,,1,,,100558.0,51.4931506849315,2.91232876712329,19.0,0.0,IHD,5.0,0.0,1.0
+cav,2345,Second nonevent interval collapsing under q=0.25 rounding,,,1,,,100558.0,51.6520547945205,3.07123287671233,19.0,0.0,IHD,5.0,0.0,1.0

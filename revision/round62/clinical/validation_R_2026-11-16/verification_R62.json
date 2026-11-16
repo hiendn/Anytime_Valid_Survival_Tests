@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "compared_with_archive": true,
+  "comparison_files": 32,
+  "compared_values": 761917,
+  "maximum_absolute_archive_error": 3.979039320256561e-12,
+  "conditional_support_checks": 88560,
+  "maximum_conditional_mean_error": 7.7715611723760958e-16,
+  "zero_variance_factor_error": 0,
+  "path_rows": 4248,
+  "summary_rows": 72,
+  "seconds": 11.685000,
+  "R_version": "R version 4.4.0 (2024-04-24)"
+}
+

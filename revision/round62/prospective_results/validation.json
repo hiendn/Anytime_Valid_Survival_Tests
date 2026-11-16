@@ -1,0 +1,6 @@
+{
+  "prospective_subject_oracle_paths": 144,
+  "max_abs_path_error": 1.8318679906315083e-15,
+  "binning_subject_oracle_paths": 24,
+  "binning_max_abs_path_error": 2.5646151868841116e-14
+}

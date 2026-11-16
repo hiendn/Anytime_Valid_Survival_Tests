@@ -1,0 +1,27 @@
+{
+  "native_runtime": "R 4.5.0 (2025-04-11), x86_64-pc-linux-gnu",
+  "archived_runtime": "R 4.4.0 (2024-04-24), arm64 macOS",
+  "Rcpp": "1.0.14",
+  "original_source_commit": "2aa38bfb0a500e6ee98f1c9b426803b5dec6725a",
+  "global_install": false,
+  "source_hashes": {
+    "run_native_r_audit62.R": "78820cfb16e024428ec84dc261ca306683eb7b3bf318d6ffd37487514fdf61dd",
+    "run_archive_seed_checks62.R": "2f3c514ffddd1f32bd24aa28f179a9ea5a824a1c4706556be646a1b63a36d02a",
+    "verify_native_paths62.py": "9b690a1d5e139ba8410a08c6f0f1454a6e679faa783f5e4ced2a313926429fbc",
+    "verify_outputs62.py": "7772a18affe8f6ca396819e0184fe9f819e4649339998e1d387512e809109961"
+  },
+  "original_hashes": {
+    "round61/recovered_code/simulations/code/simulation_core.R": "db1336974759acefa7d8f30dccf3492952c318d698e36e8601ebed66f51e2ea6",
+    "round61/recovered_code/simulations/code/simulation_kernels.cpp": "4c8e7440929c2425a79c119448be6d836d5c4a869d361a8dfed925de065bd423",
+    "round61/recovered_code/simulations/code/simulation_config.R": "927137824ae2a2eec7fdad931995d378a04113a69007131dab4de27a42d41328"
+  },
+  "package_checksums": {
+    "r-cran-rcpp_1.0.14-1_amd64.deb": "62bec7d58c247235bf930d4c13973d91eaabe16b74e358a886ff3794ba1a1c4d",
+    "r-base-core_4.5.0-3_amd64.deb": "6c529a906d2a26cf78e6c24eaa96e0bbd061b032e6c824f9a61e5f313353b155"
+  },
+  "native_fresh_null_paths_per_scenario": 50000,
+  "native_fresh_alternative_paths_S1_n500": 10000,
+  "target_archive_seed_cells": 4,
+  "archive_agreement": "Four targeted archived-seed probability and mean-stop/terminal-log summaries reproduce within 1e-10/1e-9 despite newer R runtime; no whole-experiment/environment replay claim.",
+  "runtime_relocation": "Only locally extracted wrapper paths and configuration symlinks were relocated; original scientific source remained unchanged."
+}

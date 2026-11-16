@@ -1,117 +1,80 @@
-# Anytime-valid weighted survival tests for exact failures and completed assessment windows
+# Anytime-valid weighted survival tests for exact and interval-censored data
 
-Code, data and numerical results for the paper by Hien Duy Nguyen and Liming Xiang.
+Code, public example data, numerical results and manuscript by Hien Duy Nguyen and Liming Xiang.
 
-## Repository status — 16 November 2026
+## Current manuscript
 
-This default branch currently contains the 23 October Round 8 manuscript and its
-original analysis release. The 16 November revision (39-page main manuscript and
-48-page supplement) and its matching code and numerical results have not yet
-been uploaded here.
+This repository contains the **16 November 2026 revision**: [main paper](main.pdf), 39 pages, and [supplement](supplement.pdf), 48 pages. The editable sources are [main.tex](main.tex), [supplement.tex](supplement.tex), [tables/](tables/) and [figures/](figures/). Keep both PDFs under these names so their external links work.
 
-The supplied November revision summary reports that the PsA demonstration has been
-removed and that the CAV analysis now uses detection-time Kaplan–Meier weights
-and bounded working alternatives. It also reports revised power-selection
-experiments and additional observation-scheme checks. The files on this branch
-do not implement those changes. The clinical programs and reproduction commands
-below belong to the October archive; their PsA results and original CAV weighting
-calculation are superseded by the November revision.
+The current comparison distinguishes independent pilot selection for terminal log-growth from selection for finite-horizon crossing power, at one-sided levels 0.05 and 0.025. The numerical package includes paired outcomes, selection curves, frozen model-specific GS calibration, prospective recruitment and missed-visit experiments, optional continuation and visit-binning stress tests.
 
-The checks described below verify saved October calculations. They do not verify
-the November revision or establish the clinical observation assumptions.
+The PsA evidence demonstration is withdrawn. Its original record construction and physical time unit remain unresolved. The CAV illustration uses detection-time Kaplan–Meier summaries and bounded working alternatives. It is a retrospective descriptive replay; numerical agreement does not establish the observation, censoring or endpoint-disclosure assumptions. Those qualifications remain in the manuscript.
 
-## Archived October manuscript
+## Verify saved results
 
-The 63-page round-8 manuscript PDF and its matching LaTeX source are archived at
-[`manuscript-round8-2026-10-23`](https://github.com/hiendn/Anytime_Valid_Survival_Tests/tree/manuscript-round8-2026-10-23).
-This PDF is byte-identical to the round-8 PDF supplied for review.
-The scientific analysis code, data and saved numerical results remain those at
-[`025903c484a004cd278c86738f0721d05104c790`](https://github.com/hiendn/Anytime_Valid_Survival_Tests/tree/025903c484a004cd278c86738f0721d05104c790).
-This manuscript version updates the literature comparisons and archive statement,
-clarifies the abstract's power comparisons, defines a complete specification and
-adds a key to the mixture and prequential procedures. The previous
-[`round-7 archive`](https://github.com/hiendn/Anytime_Valid_Survival_Tests/tree/manuscript-round7-2026-10-23)
-remains unchanged.
-No simulation results or patient records were changed or regenerated.
+Python requires the packages in [requirements.txt](requirements.txt). From the repository root:
 
-| Archived manuscript file | SHA-256 |
-| --- | --- |
-| `main.tex` | `f34b5e6a8ee46730a1b09bab29304cbe1bcd18c4eb36c7d50e1a00e6376371c9` |
-| `manuscript.pdf` | `0282792433da475c75fd8819319115e10e202f63a45909ac9b785151029774d8` |
+```sh
+python3 -m pip install -r requirements.txt
+python3 Verify_Results.py
+```
 
-`MANIFEST.json` records this manuscript version and the source/PDF target hashes.
-`Verify_Results.py` checks those hashes before checking tables and saved results;
-its output identifies the exact source and PDF checked. `VERIFICATION.json`
-records the successful run for this archive. A replay of saved comparisons is
-not a new simulation run or validation of the clinical observation assumptions.
+The verifier checks every file recorded in `MANIFEST.json`, both PDF page counts, 1,120,000 saved primary scheme/level/replicate rows, all selected pilot objectives, paired uncertainties, 44,082 imported identical-data R/Python factor comparisons, 80,000 continuation decisions and 320 empirical table rows containing 1,872 displayed values. New receipts go to `build/verification/`; frozen results are preserved.
 
-## Requirements
+These are saved-output and source-correspondence checks. They do not rerun the full latent simulation grid. `VERIFICATION.json` records the checks actually completed for this update and separates imported evidence from fresh local execution.
 
-The reference studies used R 4.4.0. The programs use `data.table`, `jsonlite`, `Rcpp`, `matrixStats`, `digest`, `survival`, `interval`, `msm` and `ggplot2`. The comparator tests also use `testthat` and a C++17 compiler. Install the R packages with:
+## Native R calculations
+
+The corrected CAV replay is implemented in base R. The primary selection/evaluation driver uses Rcpp and the recovered R/C++ event-table engine. The R saved-result verifier uses `jsonlite`; the primary driver also uses `data.table` and `digest`.
 
 ```r
-install.packages(c("data.table", "jsonlite", "Rcpp", "matrixStats", "digest",
-                  "survival", "interval", "msm", "ggplot2", "testthat"))
+install.packages(c("Rcpp", "data.table", "jsonlite", "digest"))
 ```
 
-Python 3 is sufficient to verify the saved results. Building the manuscript requires LaTeX.
-
-## Reproduce and verify the October archive
-
-Run from the repository root:
+Run the independent saved-result checks and raw-data CAV reconstruction with:
 
 ```sh
-python3 Verify_Results.py
+Rscript --vanilla Verify_Results.R
+```
+
+This reaggregates the primary, prospective, continuation and binning decisions, rebuilds the CAV comparisons and evidence paths from the pinned public R data, and runs the separate clinical audit of the numerical construction. It writes fresh outputs under `build/r-verification/`. The clinical reconstruction needs no contributed R packages. The numerical audit is separate from the outstanding human assessment of the clinical assumptions.
+
+A bounded fresh primary R run is:
+
+```sh
+Rscript --vanilla revision/round62/simulations/run_tuning_comparison62.R --sample-sizes 100 --pilot 100 --evaluation 400 --large-null 400 --output build/primary-r-small
+```
+
+Omit the sample-size and replication options for the full primary R study: 5,000 alternative pilot datasets per design, 10,000 evaluations per truth/design, and 50,000 null evaluations at n=2000. Use a fresh output directory; the full grid takes substantially longer. R uses its own recorded random streams, so fresh Monte Carlo estimates need not equal the frozen Python estimates. The bounded R implementation was also compared with Python on identical exported subjects; see [validation/](validation/) and the simulation guide for executed coverage.
+
+See [the simulation reproduction guide](revision/round62/simulations/REPRODUCTION62.md) and [clinical reproduction guide](revision/round62/clinical/README.md) for complete commands, seeds, fixed profiles and limitations. The prospective latent-data driver remains in Python.
+
+## Reproduce figures and build the documents
+
+```sh
 Rscript --vanilla Reproduce_Figures.R
+bash build.sh
 ```
 
-The first command independently recalculates all 1,140 saved clinical evidence values from the comparison tables, checks the corresponding manuscript summaries and checks the fixed-design null results. The second recreates the four manuscript figures from the saved numerical results. Neither command reruns the simulations or patient preprocessing.
+The R command regenerates all seven current figures from saved results into `build/figures/`, using base R. It preserves the supplied publication figures; their numerical content is the same, while plotting style can differ. The LaTeX command builds the main paper and supplement with refreshed cross-document references. A standard TeX Live installation with pdfLaTeX and latexmk is required. The supplied PDFs and editable scientific text are unchanged from the uploaded November package because the executed R checks found no numerical correction to make.
 
-The optional comparator check is:
+## Files and provenance
 
-```sh
-Rscript --vanilla tests/session/test-sim2.R
-```
-
-It checks the fixed and prequential calculations on deterministic tables, including prediction before simultaneous releases and null normalization. It compiles the numerical kernel and stops if a test fails.
-
-## Source files
-
-| File or directory | Purpose |
+| Path | Contents |
 | --- | --- |
-| `Verify_Results.py` | Independent checks of saved clinical paths and manuscript summaries |
-| `Reproduce_Figures.R` | Recreate the four manuscript figures |
-| `Clinical_Figures.R` | Plot clinical evidence from saved paths |
-| `Export_Data.R` | Export the public clinical example data from `msm` |
-| `simulations/code/` | Event generation, comparison tables, simulations and clinical construction |
-| `scripts/run_remaining_simulations.R` | Fixed specifications, mixtures, prequential procedures and interval-censored benchmark |
-| `scripts/sim2_comparators.R` and `scripts/sim2_kernels.cpp` | Conditional likelihoods and prequential fitting |
-| `tests/session/` | Comparator implementation checks |
+| `revision/round62/simulations/` | Current growth/power comparison, native R driver, saved decisions, paired results and checks |
+| `revision/round62/prospective_results/` | Recruitment, missed-return, continuation and binning outputs |
+| `revision/round62/clinical/` | Pinned public data and corrected descriptive CAV calculations in Python and R |
+| `revision/round61/` | Frozen information/calibration inputs and recovered R/C++ support required by the current studies |
+| `validation/` | Compact records of checks executed for this repository update |
+| `MANIFEST.json` | SHA-256 and byte counts for the current public payload |
+| `historical/october-2026/` | Superseded October source, results and commands, retained for provenance |
 
-## Reference outputs
+The supplied input archives are identified by SHA-256 in [revision/ARCHIVE_INPUTS.json](revision/ARCHIVE_INPUTS.json). The root manifest describes the files actually included here. Imported receipts under the scientific directories document their original runs; new receipts identify the current execution environment separately. Large raw pilot and evaluation files are included so the selection and paired calculations can be checked. The source ZIPs, temporary runs, private referee reports, draft responses and internal integration notes are not part of the public payload.
 
-`simulations/results/` contains the primary, weighting, observation-scheme and sensitivity results. The fixed-specification results, paired Monte Carlo uncertainties, full-precision settings and seed records are in `results/session/todo_production_2026-10-15/`. Clinical comparison tables and evidence paths are in `reference/liming_revision/data/`; the diagnostics and visit-time stress results are in `results/session/referee_2026-10-22/clinical/`.
+The clinical examples are public `msm` 1.8.2 data. Their original package metadata and data licence attribution are retained in `revision/round62/clinical/data/`, [data/README.md](data/README.md) and [data/GPL-2](data/GPL-2). Their inclusion does not represent new clinical data collection. No new repository-wide licence for the authors' code is asserted.
 
-The simulation programs use `L'Ecuyer-CMRG` random streams. The broad simulation battery uses seed `20260901`; the fixed-specification study records separate null-pilot and evaluation seeds. Exact and interval analyses of a simulated dataset share its latent event and censoring times. `MANIFEST.json` records the committed file checksums.
-
-Full simulation reruns are separate from the checks above and take substantially longer. Use fresh output directories:
-
-```sh
-Rscript --vanilla simulations/code/run_practical_battery.R --output-dir simulations/results_new
-Rscript --vanilla scripts/run_remaining_simulations.R --mode production --output results/session/new_fixed_run
-```
-
-The additional covariate, mixed-observation and clinical drivers are in `simulations/code/`. Their source gives the design settings and command-line options. The clinical driver can write a fresh analysis without changing the saved reference data:
-
-```sh
-Rscript --vanilla simulations/code/run_real_data_applications.R --output-dir results/clinical_new --skip-figures
-```
-
-## Data
-
-The archived October clinical examples use the public cardiac allograft vasculopathy and psoriatic arthritis data distributed with the R package [`msm`](https://chjackson.github.io/msm/). CSV copies from `msm` 1.8.2 are included in `data/`, with their source and licence. `Rscript --vanilla Export_Data.R` recreates these exports. The clinical programs use the package data directly.
-
-The reconstructed comparisons and clinical threshold crossings rely on the working observation assumptions described in the paper. Recalculating evidence from the exported comparison tables does not validate those assumptions or independently validate patient preprocessing.
+The earlier Round 8 manuscript also remains available at [manuscript-round8-2026-10-23](https://github.com/hiendn/Anytime_Valid_Survival_Tests/tree/manuscript-round8-2026-10-23). Use the commands at the repository root for the current revision. This update does not claim live Overleaf synchronization or journal submission.
 
 ## Contact
 

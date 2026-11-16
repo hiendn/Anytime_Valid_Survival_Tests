@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "scope": "Independent R reaggregation of frozen saved decisions and pilot-curve selection; no new simulated datasets or same-seed replay.",
+  "R": "R version 4.4.0 (2024-04-24)",
+  "primary_scheme_alpha_rows": 1120000,
+  "summary_rows": 608,
+  "within_scheme_pairs": 928,
+  "cross_scheme_pairs": 304,
+  "selection_rows": 80,
+  "companion_replicate_rows": 560000,
+  "numeric_comparisons": 91832,
+  "maximum_absolute_error": 1.0658141036401503e-14,
+  "tolerance": 1e-10,
+  "actual_entrant_identity_exact": true,
+  "full_selection_tie_rule_verified": true
+}

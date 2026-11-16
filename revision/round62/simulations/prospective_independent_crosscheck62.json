@@ -1,0 +1,10 @@
+{
+  "status": "passed for decisions and calendar duration",
+  "path_rows_checked": 80000,
+  "max_abs_studies_error": 0,
+  "max_abs_duration_error": 0,
+  "max_abs_crossing_error": 0,
+  "current_max_enrollment_overcount": 200.0,
+  "source_sha256": "035932925d253f7e9166f240d221b0006b8d416b076db246e3a54d23a76fe285",
+  "note": "Enrollment is checked separately against entrants with cohort start <= first-crossing elapsed time. Root identified and is correcting n*studies overcount; no decision rerun needed."
+}

@@ -1,0 +1,23 @@
+{
+  "source_commit": "2aa38bfb0a500e6ee98f1c9b426803b5dec6725a",
+  "source_path": "results/session/todo_production_2026-10-15/paired_differences.csv",
+  "source_url": "https://github.com/hiendn/Anytime_Valid_Survival_Tests/blob/2aa38bfb0a500e6ee98f1c9b426803b5dec6725a/results/session/todo_production_2026-10-15/paired_differences.csv",
+  "fetch": "GitHub connector fetch_file, UTF-8; no simulation",
+  "bytes": 524456,
+  "sha256": "8df51beb877586a177c692983111cd62413f5e3cda979c575524a5480b84674d",
+  "matched_prior_manifest": true,
+  "verified_row": {
+    "n": 500,
+    "scenario": "S4",
+    "truth": "alternative",
+    "scheme": "interval",
+    "method": "FH_fixed",
+    "difference_rejection": 0.3546,
+    "difference_rejection_mc_se": 0.0069470439961218,
+    "difference_capped_stop": -0.851499999999999,
+    "difference_capped_stop_mc_se": 0.0186812565923593,
+    "rejection_disagreements": 1835,
+    "replicates": 5000,
+    "reference": "LR_fixed_original"
+  }
+}

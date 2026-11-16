@@ -1,0 +1,95 @@
+% Source-ready empirical text. Coordinator controls insertion and labels.
+\paragraph{Tuning for the monitoring objective.}
+We distinguish selection for terminal log growth from selection for crossing
+power by a planned horizon. In each S1/S2 design, 5,000 independent
+true-alternative pilot datasets evaluate the same 50-point grid of
+$\eta\in[-1.25,-0.015]$. Growth selection maximizes mean terminal log
+evidence. Power selection maximizes the pilot probability of reaching
+$1/\alpha$ by the planned endpoint, separately at $\alpha=0.05$ and
+$0.025$; ties are resolved by greater mean terminal log evidence and then
+smaller $|\eta|$. The selected values remain fixed during evaluation.
+Both choices use the simulated alternative and are planning benchmarks;
+neither is an unrestricted power optimum.
+
+The evaluation uses 10,000 new alternative and 10,000 new null datasets per
+scenario and sample size, with 50,000 null datasets at $n=2000$. Exact and
+annual interval analyses, and all procedures within each design, share the
+same latent datasets. The annual group-sequential (GS) comparison uses the
+same frozen information fractions from 1,000 independent null pilots and
+20,000 independent calibration paths for both tuning objectives and both
+levels. For each level its constant is the ascending order statistic
+$\lceil(B+1)(1-\alpha)\rceil$ of the calibration maxima, with rejection
+strictly above that constant. This is model-specific calibration. The
+e-process uses every available comparison; supplementary results also
+inspect the exact-observation process only at the annual GS looks, retaining
+its selected tilt. Reported Monte Carlo errors condition on the realized
+tuning pilots, information fractions and GS constants. They do not include
+variation from repeating those selection and calibration steps.
+
+At $\alpha=0.05$ and $n=100$, exact-observation S1 power increases from
+$0.0893$ under growth selection to $0.2531$ under power selection. The paired
+difference is $0.1638$ with Monte Carlo standard error $0.00370$; calibrated
+GS power is $0.3645$. For annual intervals the corresponding e-process powers
+are $0.0768$ and $0.2041$, compared with $0.3626$ for GS. In S2 the exact
+powers are $0.1506$ and $0.3046$, compared with $0.4496$ for GS. Thus a
+substantial part of the small-sample gap in the growth-selected comparison
+comes from the selection objective. A gap remains for these candidate
+profiles and observation designs; these simulations do not identify an
+unavoidable cost of anytime validity.
+
+The objectives can favour materially different working alternatives. In
+exact-observation S1 at $n=100$ and $\alpha=0.05$, the selected coefficients
+are $-0.3931$ and $-0.8467$, corresponding to constant working event-odds
+ratios $0.6750$ and $0.4288$. Their held-out mean terminal log evidence is
+$0.8626$ and $-0.4172$, respectively. The higher probability of reaching the
+threshold therefore coexists with lower mean terminal log evidence.
+At the conventional one-sided level $0.025$, the same S1 comparison gives
+power $0.0279$ for growth selection, $0.1710$ for power selection and
+$0.2406$ for GS. The selected coefficients and ranges of $\eta w_j$ and
+$\exp(\eta w_j)$ for every design are supplied with the simulation results.
+
+\paragraph{Reconciliation of archived numerical discrepancies.}
+The mixed-resolution and primary S2 experiments at $n=100$ used different
+pilot-selected coefficients: $-0.2418367$ and $-0.2166327$, respectively.
+On the new shared exact-observation datasets these fixed coefficients give
+powers $0.1882$ and $0.1506$, a paired difference of $0.0376$ with Monte Carlo
+standard error $0.00190$. This establishes the effect of the documented
+specification difference; it does not assign the entire difference between
+the two older independent evaluation batches to tuning.
+
+We also reran the recovered R/C++ engine under R~4.5.0. At the original
+seeds it reproduces the two exact-observation $n=2000$ null estimates
+$0.0540$ and $0.0532$, and the S1 $n=500$ fixed-$\log(0.7)$ powers
+$0.8206$ and $0.7752$ for exact and interval observation. These are genuine
+finite simulation estimates, rather than transcription errors. Fresh native
+R runs with 50,000 null datasets give $0.04580$ for S1 and $0.04806$ for S2,
+with Monte Carlo standard errors $0.000935$ and $0.000957$. Independent
+Python runs with another 50,000 null datasets give $0.04806$ and $0.04666$
+at the same archived exact-observation coefficients. A comparison on
+identical native-R subject records agrees in all table margins and in all
+threshold decisions; the largest absolute log-process discrepancy is
+$4.11\times10^{-11}$. The targeted discrepancies are consistent with
+Monte Carlo variation, and this check found no R/Python difference in the
+implemented comparison law. The original runtime was R~4.4.0 on a different
+platform; the targeted seed agreement is not a claim to have recreated that
+entire environment.
+
+% Suggested primary power-figure caption:
+% Held-out power of growth-selected and power-selected e-processes,
+% model-calibrated annual GS, and the terminal score test in S1/S2.
+% Each point uses 10,000 datasets independent of the 5,000 alternative
+% pilot datasets used to choose eta. Exact and interval analyses are paired.
+% Error bars are one conditional Monte Carlo standard error. [State alpha.]
+
+% Suggested compact table caption:
+% Held-out power at two one-sided levels. The final column gives the paired
+% power-selected minus growth-selected difference, with its Monte Carlo
+% standard error in parentheses. Each estimate uses 10,000 datasets; the
+% same latent datasets are shared across procedures and observation maps.
+% Selection and calibration are independent of these evaluation datasets.
+
+% Suggested pilot-curve caption:
+% Pilot crossing probability versus tilt magnitude at alpha=0.05.
+% Curves use the 5,000 independent alternative pilot datasets; markers
+% identify growth and power selections on the fixed 50-point grid.
+% These curves describe selection. Final power estimates use separate data.

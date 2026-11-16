@@ -1,0 +1,457 @@
+{
+  "source_main_sha256": "ca46c0da80c9276b79dae941ea6829c1eed2efe05e13afe50846e4101280d37a",
+  "initial_assessment_sha256": "037cc5c48e422abf841a4438c33fc4aaa67782bf508536a40fde116f71b1b01f",
+  "raw_msm_version": "1.8.2",
+  "raw_msm_tag": "1.8.2",
+  "raw_msm_git_blob": "9693c619b5381077b028325dd76c6a3c08635e70",
+  "raw_msm_sha256": "ab0f594bd8f9c12482ed9a45e4dda9440a63474e738e7abaae224eba4a3eb21c",
+  "source_urls": [
+    "https://github.com/cran/msm/blob/1.8.2/data/msmdata.rda",
+    "https://github.com/cran/msm/blob/1.8.2/DESCRIPTION",
+    "https://github.com/cran/msm/blob/1.8.2/man/cav.Rd",
+    "https://github.com/cran/msm/blob/1.8.2/man/psor.Rd",
+    "https://chjackson.github.io/msm/reference/cav.html",
+    "https://chjackson.github.io/msm/reference/psor.html",
+    "https://chjackson.github.io/msm/msmcourse/msmbasic.html",
+    "https://pubmed.ncbi.nlm.nih.gov/10555902/",
+    "https://pubmed.ncbi.nlm.nih.gov/12973108/"
+  ],
+  "retrieval_date_utc": "2026-11-16",
+  "raw_data_retrieval": "Read-only GitHub connector, CRAN public mirror, tag 1.8.2; decoded base64 after Git SHA verification",
+  "original_clinical_program": "round61/recovered_code/simulations/code/run_real_data_applications.R",
+  "original_recovered_git_commit": "2aa38bfb0a500e6ee98f1c9b426803b5dec6725a",
+  "original_program_sha256": "87f05cb2b02baeb1bc87abc172068289dc68091499d62a2cfdb5ca640338c606",
+  "independent_R_version": "R 4.5.0 (2025-04-11)",
+  "independent_R_check_groups": 37,
+  "independent_R_max_error": 2.8421709430404e-14,
+  "conditional_expectation_configurations": 88560,
+  "conditional_expectation_max_error": 1.3877787807814457e-14,
+  "unreleased_endpoint_perturbation_max_error": 0.0,
+  "libraries_installed_globally": false,
+  "manuscript_edited": false,
+  "human_audit_completed": false,
+  "human_audit_raw_rows": 35,
+  "human_author_questions": [
+    "PsA physical time units and row construction",
+    "CAV endpoint and censoring interpretation in the presence of death",
+    "Retrospective final-negative disclosure convention",
+    "Clinical plausibility of common conditional event probabilities after rounding and stratification"
+  ],
+  "files": [
+    {
+      "path": "HUMAN_AUDIT_REQUIRED62.md",
+      "bytes": 5051,
+      "sha256": "1bf53d6dfc439f8f8acabb0a578f15060c67415fca31816020c7d3e53eb91e05"
+    },
+    {
+      "path": "INTEGRATION_SEAL62.json",
+      "bytes": 397,
+      "sha256": "d9755da8712f2f388177777453fbcc6012c40677afe42f869c70871233342d3e"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4177,
+      "sha256": "73f08fe1758fd9826806ae26d8d2da60f0e86b20f3ed837a2ea28cd2cf4c862f"
+    },
+    {
+      "path": "cav_recompute62.py",
+      "bytes": 13920,
+      "sha256": "b633a2dcfeb7fbddf3b175b6490bf1575919821dddd1ff75007351f4b0d3c2f7"
+    },
+    {
+      "path": "clinical_audit62.py",
+      "bytes": 18319,
+      "sha256": "c2efc3ad9ff593324c0167b70b240c4ff74222441f140188b6f7c1e118e844ec"
+    },
+    {
+      "path": "clinical_integration62.md",
+      "bytes": 15910,
+      "sha256": "002f8496deb016421e955d9247b8c17bf1c7a257a5fbba767f2a895e70fb50f6"
+    },
+    {
+      "path": "clinical_verify_R62.R",
+      "bytes": 7088,
+      "sha256": "1fde00fd42efc6c0e87758ad29a5085e9d71dcc8688a54e45ba9aa7913ab54b4"
+    },
+    {
+      "path": "data/DESCRIPTION_1.8.2",
+      "bytes": 1240,
+      "sha256": "cb83cdb0478863eaeeddb80aa07029dc3844c2ae5d1ac8517be31263514e3aea"
+    },
+    {
+      "path": "data/cav_1.8.2.Rd",
+      "bytes": 2012,
+      "sha256": "515077929514e7a32c366ead8b909da346cfe51511afde27396fef59d9056f94"
+    },
+    {
+      "path": "data/cav_msm_1.8.2.csv",
+      "bytes": 161076,
+      "sha256": "a21beacd07fea540edac41e1705690794e3a16ce354be5aea3ab44798ca51db0"
+    },
+    {
+      "path": "data/msmdata_1.8.2.rda",
+      "bytes": 88345,
+      "sha256": "ab0f594bd8f9c12482ed9a45e4dda9440a63474e738e7abaae224eba4a3eb21c"
+    },
+    {
+      "path": "data/psor_1.8.2.Rd",
+      "bytes": 2037,
+      "sha256": "3e53390f76853cfb00d761e456303158efb40b0cfac1b0824cc8384113fb9884"
+    },
+    {
+      "path": "data/psor_msm_1.8.2.csv",
+      "bytes": 13641,
+      "sha256": "7ff623c3020c360c5e1896432cdbe0d3119de6cc1d059132bb3bd9da87323931"
+    },
+    {
+      "path": "export_msm62.py",
+      "bytes": 970,
+      "sha256": "4d8c53742310e0c83f6e31a96e8dc7815e6ce193b04b85859c2ab00c2eeed903"
+    },
+    {
+      "path": "figures/cav_evidence62.pdf",
+      "bytes": 18831,
+      "sha256": "aa40b6f434d613bd7652d64c8c7f471a662327cef3a7af8fd3dbff953eb03002"
+    },
+    {
+      "path": "figures/cav_evidence62.png",
+      "bytes": 55939,
+      "sha256": "a111da80bd9ab53e33a3c74d0c429994219a8a1052af952eaccf005074b4c9c6"
+    },
+    {
+      "path": "prepare_integration62.py",
+      "bytes": 7117,
+      "sha256": "027e6b7b34abc63ea3cc1c860254965e26adfa120d74265bb38398490a50a5e5"
+    },
+    {
+      "path": "proposed_clinical_appendix62.tex",
+      "bytes": 3265,
+      "sha256": "22f39d19cbfda161f19119900025a5e5724826577448fec51f2e0fbce9d24a9f"
+    },
+    {
+      "path": "proposed_clinical_evidence_table62.tex",
+      "bytes": 1135,
+      "sha256": "8da52e4dcd2546b39b03e606ce6d16eaad1a660e5b8eb37ef27138a0a7200e34"
+    },
+    {
+      "path": "proposed_clinical_main62.tex",
+      "bytes": 6651,
+      "sha256": "58ad6a3fe4c10b9637628540e8a283b16fb90ac71f8f6928e2cff5f8804e96ad"
+    },
+    {
+      "path": "proposed_clinical_ranges_table62.tex",
+      "bytes": 1912,
+      "sha256": "91ce44d93e25cddf2740714b00f0e453ec6dc8f05e462fb6958fd6c28267ae36"
+    },
+    {
+      "path": "proposed_weight_convention62.tex",
+      "bytes": 469,
+      "sha256": "ffaaa96e6c9cbf56bf4db47328cefb3d2d0b49fc06deb5aa38dba20563449162"
+    },
+    {
+      "path": "results/cav_eligible_baseline62.csv",
+      "bytes": 39312,
+      "sha256": "433aa26676c7b16fa6161eb86e70b6331a24c89a00dbe5e98b3a6d009873605d"
+    },
+    {
+      "path": "results/cav_endpoint_releases_q0.1_death_delayed.csv",
+      "bytes": 47981,
+      "sha256": "d0a6c389965d8d9ea75a42a77ef13af370ce974125518cde297b6362707fadcc"
+    },
+    {
+      "path": "results/cav_endpoint_releases_q0.1_endpoint_replay.csv",
+      "bytes": 47034,
+      "sha256": "8458013ef4529bd1a43ceea0a7eacef11f9ddd3135c60a2cc069586374b8d6f1"
+    },
+    {
+      "path": "results/cav_endpoint_releases_q0.25_death_delayed.csv",
+      "bytes": 45031,
+      "sha256": "3c4bd39e5c7abf634e00d6cb32a9c231d4a8ea097cda8501c613487a91590f4c"
+    },
+    {
+      "path": "results/cav_endpoint_releases_q0.25_endpoint_replay.csv",
+      "bytes": 44266,
+      "sha256": "8506fc38c05bebe2717780eb1ec87c8d163710515ccd05eddfd849f998c8bf66"
+    },
+    {
+      "path": "results/cav_endpoint_releases_q0.5_death_delayed.csv",
+      "bytes": 44291,
+      "sha256": "38830c443d9a4185090e2ecf4e27a6761c9454193baa734c05449b4fe09c093f"
+    },
+    {
+      "path": "results/cav_endpoint_releases_q0.5_endpoint_replay.csv",
+      "bytes": 43537,
+      "sha256": "64e48ebc6accdeae7e7b4d76aded351e7c5ac891ff905db9f7b29f1ddd55a0b5"
+    },
+    {
+      "path": "results/cav_finite_checks62.json",
+      "bytes": 8467,
+      "sha256": "e1a39c96bb97fbf9810aa3d448b8fc55a03772ee895710ec386898ca78f1e423"
+    },
+    {
+      "path": "results/cav_information62.csv",
+      "bytes": 295,
+      "sha256": "6e14b9ba4edb4c8587d762124bce98b1401f104dbf8952f90b905e69a8a4d947"
+    },
+    {
+      "path": "results/cav_km_history_q0.1_death_delayed.csv",
+      "bytes": 89884,
+      "sha256": "5bc180cc0237e1a94b9565ae1b4ac5105159d6dcd1cc88de023fe706aafb9207"
+    },
+    {
+      "path": "results/cav_km_history_q0.1_endpoint_replay.csv",
+      "bytes": 88611,
+      "sha256": "856a33595272969d6653d8fce255dc3cafd93442e04feca808208e7e374a00c1"
+    },
+    {
+      "path": "results/cav_km_history_q0.25_death_delayed.csv",
+      "bytes": 41313,
+      "sha256": "3f48c643b0712dd6fee72d79bd82ce2c6ce1b6c62e208db004fc78ea75f19f7c"
+    },
+    {
+      "path": "results/cav_km_history_q0.25_endpoint_replay.csv",
+      "bytes": 41125,
+      "sha256": "559b0794ed516c8741ff1d66960d42de99a1f6a84b98bcc6b2101fb8fc92e0e1"
+    },
+    {
+      "path": "results/cav_km_history_q0.5_death_delayed.csv",
+      "bytes": 24125,
+      "sha256": "c98d60aa0053e908489163e6d0c153e6f23f715ecedca89fd275313a621b0774"
+    },
+    {
+      "path": "results/cav_km_history_q0.5_endpoint_replay.csv",
+      "bytes": 23965,
+      "sha256": "3d8a9066abdb73269572379a883669a6759f0078f5246ef50c0afb6279bce5d5"
+    },
+    {
+      "path": "results/cav_membership_q0.1.csv",
+      "bytes": 120044,
+      "sha256": "2873808482167a9b0e6485f40e89daf096feedb0209647c4f753bd02db9b7df0"
+    },
+    {
+      "path": "results/cav_membership_q0.25.csv",
+      "bytes": 110046,
+      "sha256": "9537f7ea5784a9950467212c20be75d39b441bbea8db3ddf84453893464c283f"
+    },
+    {
+      "path": "results/cav_membership_q0.5.csv",
+      "bytes": 107701,
+      "sha256": "3483cafb7b66e313e8721df211fcc6ced8d5cbe7c38f13fcb31ad4723fa657b5"
+    },
+    {
+      "path": "results/cav_old_new_survival_comparison62.csv",
+      "bytes": 162622,
+      "sha256": "f3ade96eb92e4396d8f9178c5a8ece90879321231353aa6afb8a1246fc53eb30"
+    },
+    {
+      "path": "results/cav_old_survival_diagnostics62.csv",
+      "bytes": 1863,
+      "sha256": "d6969cb316de58af4db92c3102409c9619555c3fcb45866b95cef911d3b1d912"
+    },
+    {
+      "path": "results/cav_original_cells_q0.1.csv",
+      "bytes": 109590,
+      "sha256": "08cd87f12f5026279cd161b5eee68d9050325e8e7a9e715ceceb471a7c67d039"
+    },
+    {
+      "path": "results/cav_original_cells_q0.25.csv",
+      "bytes": 67818,
+      "sha256": "539799ae88c1954627f97947bc6c792ec3d7bb93f538c52752f683093e313c94"
+    },
+    {
+      "path": "results/cav_original_cells_q0.5.csv",
+      "bytes": 53123,
+      "sha256": "8e6959b341c04153daf503e63b5c5268ebdd04cc526dc3bb5080b559f193397d"
+    },
+    {
+      "path": "results/cav_original_paths_q0.1.csv",
+      "bytes": 28383,
+      "sha256": "2c45ba2f8d5a5cdf5b80c198e5f32de06eb9c3c6b647223fd9c02712c52b89f7"
+    },
+    {
+      "path": "results/cav_original_paths_q0.25.csv",
+      "bytes": 14089,
+      "sha256": "871b25aaffb83aa7310c5cb7ef0eb4adb1d191203de49ac901302e6940bcd1be"
+    },
+    {
+      "path": "results/cav_original_paths_q0.5.csv",
+      "bytes": 8563,
+      "sha256": "7dedf1eb52a8b6a4adc619851db64b21bab58662b26e2dea97dc6cb44d78545b"
+    },
+    {
+      "path": "results/cav_original_summaries62.csv",
+      "bytes": 1197,
+      "sha256": "b03b7286e68eac1d754d6b28ef600a71f5b6ad9fa0bd98b7604cfedabd0f4824"
+    },
+    {
+      "path": "results/cav_original_tilt_ranges62.csv",
+      "bytes": 709,
+      "sha256": "c004bc4aa8dce3ad7fdf1a6a609ca923ee2cbcd785b39af6fe0a33f0a4db6025"
+    },
+    {
+      "path": "results/cav_raw_audit62.json",
+      "bytes": 1231,
+      "sha256": "9c44eed84d57a6ed2e3f5150ec29dc66ea73d80224489f269a7257e20db5edd5"
+    },
+    {
+      "path": "results/cav_raw_intervals62.csv",
+      "bytes": 85624,
+      "sha256": "3c20817207035a27889269a571e91706648230d6db898f779a5e451015bcb17c"
+    },
+    {
+      "path": "results/cav_recompute_manifest62.json",
+      "bytes": 830,
+      "sha256": "3c586aa8e711e0f8de555ad65e5ae221ebce10cc05bd6ba3cd918c4c448bb5a5"
+    },
+    {
+      "path": "results/cav_revised_cells_q0.1_death_delayed.csv",
+      "bytes": 121940,
+      "sha256": "7af3ce54fa16de6758db77bd2a246c79cb711e528049e7863c63b9d01a1f7b0a"
+    },
+    {
+      "path": "results/cav_revised_cells_q0.1_endpoint_replay.csv",
+      "bytes": 121715,
+      "sha256": "b477f0f6e03d3d5d2d82f789fa21eb733728657fc3c5cf99a56b84d9f3a28d83"
+    },
+    {
+      "path": "results/cav_revised_cells_q0.25_death_delayed.csv",
+      "bytes": 73300,
+      "sha256": "eac6856c66b1da5d0a4cc9c35106a8b18141c91f6b11d45f184963ec773c1512"
+    },
+    {
+      "path": "results/cav_revised_cells_q0.25_endpoint_replay.csv",
+      "bytes": 73241,
+      "sha256": "c220d6eb0bb22c2669ddb65f59474917b71a9158a33ff543dd95484c0c7078e6"
+    },
+    {
+      "path": "results/cav_revised_cells_q0.5_death_delayed.csv",
+      "bytes": 56617,
+      "sha256": "d30ada9b3013c98edb79c67069582c2d4504f8b2d57c43e0d19878cae3fe8bfb"
+    },
+    {
+      "path": "results/cav_revised_cells_q0.5_endpoint_replay.csv",
+      "bytes": 56574,
+      "sha256": "23b84cbc524674c803ea6273a544f1dfbca425afeba2af7674e9da043e36982a"
+    },
+    {
+      "path": "results/cav_revised_factors_q0.1_death_delayed.csv",
+      "bytes": 1178317,
+      "sha256": "e74af294a63fc1e82beafebe2b70e5e685d4ce941cd3f5aae0a074c799753e70"
+    },
+    {
+      "path": "results/cav_revised_factors_q0.1_endpoint_replay.csv",
+      "bytes": 1187352,
+      "sha256": "cb04e1a6b994c679eac4e801e54e558d9cf0ca0353036018c25741e50c1f4e4f"
+    },
+    {
+      "path": "results/cav_revised_factors_q0.25_death_delayed.csv",
+      "bytes": 736669,
+      "sha256": "b3623d7f247d18441912b29b0c0c02ac57045173ae7991e6cb4e67b7514fff3f"
+    },
+    {
+      "path": "results/cav_revised_factors_q0.25_endpoint_replay.csv",
+      "bytes": 742645,
+      "sha256": "01927bda44c2e84e5dd03973ed84a62cbebbedcafed9e522c4cc767eb1bd0fa2"
+    },
+    {
+      "path": "results/cav_revised_factors_q0.5_death_delayed.csv",
+      "bytes": 567483,
+      "sha256": "f7892da5c8a478d91747f59ab5061c9f9e09e597bf59eddae8829b7e88b327de"
+    },
+    {
+      "path": "results/cav_revised_factors_q0.5_endpoint_replay.csv",
+      "bytes": 572307,
+      "sha256": "4698341af530556a6fb592b2be615ebd79e3316677087483fcb399478300a95b"
+    },
+    {
+      "path": "results/cav_revised_paths62.csv",
+      "bytes": 261907,
+      "sha256": "a6a055b29959f5b911b651dc483e0a78537bb955a9f0c47dd58564eae6a81b4a"
+    },
+    {
+      "path": "results/cav_revised_summaries62.csv",
+      "bytes": 5271,
+      "sha256": "1d47d67cc5dd9cef9dee873942849bc7e3e6c6eb980abd0972b3ca6d1bb62cdb"
+    },
+    {
+      "path": "results/cav_revised_tilt_ranges62.csv",
+      "bytes": 15268,
+      "sha256": "bfa910134a52d89edbe3de373c96adba437338163a0c52cb82891420d0767371"
+    },
+    {
+      "path": "results/cav_revised_weight_diagnostics62.csv",
+      "bytes": 334,
+      "sha256": "081905ab1c96f35bb26a276da071e567262e289b9f0067dc93683ca67c37f7d6"
+    },
+    {
+      "path": "results/cav_subject_endpoints62.csv",
+      "bytes": 32591,
+      "sha256": "709706f21e976c319c0f7e0e9b58c4f7037263d305df3b10e45ebaccb5ee19fd"
+    },
+    {
+      "path": "results/cav_unstratified_survival_reference62.csv",
+      "bytes": 585,
+      "sha256": "2701782ee5de2d668e278f3a38ee0872537d5e449564e6ee858b988db11df339"
+    },
+    {
+      "path": "results/human_audit_raw_rows62.csv",
+      "bytes": 4350,
+      "sha256": "420bae90875084f3fe2c7433c4c58e0df006ed3bb98ec8bae99d63bab35bacef"
+    },
+    {
+      "path": "results/independent_R_checks62.csv",
+      "bytes": 1686,
+      "sha256": "1c5bacb7d814fd10fbcf4bd0d2e900411398d0af8f88ea9fb15a36c68348dc53"
+    },
+    {
+      "path": "results/independent_R_session62.txt",
+      "bytes": 879,
+      "sha256": "11b3ddff4a9bbfb40667ee134da09cc35000a569fba74b488a2bfebc5fef147c"
+    },
+    {
+      "path": "results/psor_membership_q12_native_units.csv",
+      "bytes": 10396,
+      "sha256": "10db2f36e947801a2c237cb915e8f10391d195b5fb61baf48c697de6b8e34c11"
+    },
+    {
+      "path": "results/psor_membership_q3_native_units.csv",
+      "bytes": 11331,
+      "sha256": "83cbad8b2a4db620f77702e6d768054337207533b5f10a6330cd64a64f2ac4f4"
+    },
+    {
+      "path": "results/psor_membership_q6_native_units.csv",
+      "bytes": 10851,
+      "sha256": "5a00e8fe28423e277453d2940082d107ff39c8126f323657e323c7c9ce353e15"
+    },
+    {
+      "path": "results/psor_patient_record_audit62.csv",
+      "bytes": 8715,
+      "sha256": "7f03e4e68bbe19556074cd9b9584ca4add955ed51de385ea5f5a779e1c4b4bc0"
+    },
+    {
+      "path": "results/psor_preprogression_intervals62.csv",
+      "bytes": 10539,
+      "sha256": "59bacfd18cf81ade02cb576a3a87ef8b0c44c788977b0f0712eccb2d29a2622e"
+    },
+    {
+      "path": "results/psor_raw_audit62.json",
+      "bytes": 1304,
+      "sha256": "64b4eda5d5ed4d92bf3c1d1bc418c04af7ad63bdba2e12a86724f6494b3f5f85"
+    },
+    {
+      "path": "results/psor_tables_native_units62.csv",
+      "bytes": 1197,
+      "sha256": "9236869be13f3895a0be89fcb616ea3d173c25892f39e534ed8b2e37a800f564"
+    },
+    {
+      "path": "vendor/rdata-1.0.0-py3-none-any.whl",
+      "bytes": 72291,
+      "sha256": "b671e31676e158dc215297595d5085aee1674b91be3c26e38638ca056167d402"
+    },
+    {
+      "path": "vendor/xarray-2024.11.0-py3-none-any.whl",
+      "bytes": 1231951,
+      "sha256": "6ee94f63ddcbdd0cf3909d1177f78cdac756640279c0e32ae36819a89cdaba37"
+    }
+  ]
+}

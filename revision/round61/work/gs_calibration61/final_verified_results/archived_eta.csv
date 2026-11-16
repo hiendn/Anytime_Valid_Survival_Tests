@@ -1,0 +1,21 @@
+scenario,scheme,n,eta
+Latency proportional hazards,interval,100,-0.418265306122449
+Latency proportional hazards,exact,100,-0.393061224489796
+Pure cure-rate difference,interval,100,-0.216632653061224
+Pure cure-rate difference,exact,100,-0.216632653061224
+Latency proportional hazards,interval,200,-0.393061224489796
+Latency proportional hazards,exact,200,-0.367857142857143
+Pure cure-rate difference,interval,200,-0.216632653061224
+Pure cure-rate difference,exact,200,-0.216632653061224
+Latency proportional hazards,interval,500,-0.393061224489796
+Latency proportional hazards,exact,500,-0.367857142857143
+Pure cure-rate difference,interval,500,-0.216632653061224
+Pure cure-rate difference,exact,500,-0.216632653061224
+Latency proportional hazards,interval,1000,-0.393061224489796
+Latency proportional hazards,exact,1000,-0.367857142857143
+Pure cure-rate difference,interval,1000,-0.216632653061224
+Pure cure-rate difference,exact,1000,-0.216632653061224
+Latency proportional hazards,interval,2000,-0.418265306122449
+Latency proportional hazards,exact,2000,-0.393061224489796
+Pure cure-rate difference,interval,2000,-0.216632653061224
+Pure cure-rate difference,exact,2000,-0.216632653061224

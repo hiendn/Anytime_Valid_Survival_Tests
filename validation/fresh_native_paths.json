@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "data_paths": 168,
+  "table_factor_comparisons": 44082,
+  "maximum_absolute_error": {
+    "time": 0.0,
+    "weight": 7.549516567451064e-15,
+    "increment": 3.8211100950036325e-12,
+    "loge": 2.1657342585967854e-11,
+    "U": 8.526512829121202e-14,
+    "V": 5.002220859751105e-12
+  },
+  "integer_margins_identical": true,
+  "threshold20_40_path_decisions_identical": true,
+  "loge_tolerance": 2e-07,
+  "score_information_tolerance": 1e-09,
+  "scope": "Recovered R/C++ engine executed under the runtime recorded in the input runtime.txt; Python applied to exactly the exported native-R subject records. This is a deterministic cross-language path comparison, not a same-seed RNG comparison.",
+  "runtime_record": "R version 4.4.0 (2024-04-24)\nR version 4.4.0 (2024-04-24)\nPlatform: aarch64-apple-darwin20\nRunning under: macOS 26.7.1\n\nMatrix products: default\nBLAS:   /Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/lib/libRblas.0.dylib \nLAPACK: /Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.0\n\nlocale:\n[1] C.UTF-8/C.UTF-8/C.UTF-8/C/C.UTF-8/C.UTF-8\n\ntime zone: Australia/Melbourne\ntzcode source: internal\n\nattached base packages:\n[1] stats     graphics  grDevices utils     datasets  methods   base     \n\nloaded via a namespace (and not attached):\n[1] compiler_4.4.0 tools_4.4.0    Rcpp_1.0.12   \nRcpp 1.0.12\nThis is a fresh native-R simulation, not a replay of archived R 4.4.0 random streams.\n",
+  "script_sha256": "568b7c21380a6c8bca6d4df3c800de1721da9367731d219d3e383b7d40af2d32",
+  "engine_sha256": "a2f6587a4f127cedb17a8c53e0bc914db8a63cc0250a8da25a1ba50869f45d0d",
+  "native_script_sha256": "2a6260fa2c52afff6261aa0faa0aecdead8ae4b0b55d3373d3cf53231e22e1e6",
+  "fixture_files": {
+    "paths_S1_n12.csv": "cfb22b84e7afdd10446008cb893b66d0787b129d613f8e4ef96262be83751928",
+    "paths_S1_n2000.csv": "7a4a7eff59df189db3a65191ca38b3a6a310826761ad8cd06d1588c024551656",
+    "paths_S2_n12.csv": "99255124ad81aaffcb888f498072ce39571750659dcb5a57cb74910323744ab7",
+    "paths_S2_n2000.csv": "d650b0e7caf1eaed2971ae2803a5b5caeeead4021de50ad63cf8b6e46f994e64",
+    "subjects_S1_n12.csv": "b9eb12e4594adbe197fb8ae7bed035ed9809276a768054bbc8c494a16721457e",
+    "subjects_S1_n2000.csv": "54275de02edfbe050f9895d788de33efe7c6424d35be7504fd1bcf5f8ae9d97b",
+    "subjects_S2_n12.csv": "0837ec0d39515ec507275f966bc3ef0e316095dcafb34be58ad855f303fdcff1",
+    "subjects_S2_n2000.csv": "0dceca89b4b58e6d05d67b8a462f41137dc5b7b676e287599eb3b4f880db4b56"
+  }
+}

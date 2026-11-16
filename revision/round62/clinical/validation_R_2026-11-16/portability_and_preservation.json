@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "executed_date": "2026-11-16",
+  "absolute_script_path_with_spaces": true,
+  "invoked_from_other_directory": true,
+  "archived_results_write_guards_passed": [
+    "run_clinical_R62.R",
+    "clinical_verify_R62.R"
+  ],
+  "supplied_data_results_figures_byte_identical": true,
+  "independent_audit_check_groups": 37,
+  "independent_audit_maximum_absolute_error": 2.8421709430404e-14,
+  "sha256": {
+    "run_clinical_R62.R": "3ee1eb5d4ddd4f5228303af4c1d5d96e1c72092266fd746d2e34aad4fcdb8290",
+    "clinical_verify_R62.R": "6a078b2fc3f1280b64385037103fbab1ee430dcf91990accaaeb8580e9cb714f",
+    "data/msmdata_1.8.2.rda": "ab0f594bd8f9c12482ed9a45e4dda9440a63474e738e7abaae224eba4a3eb21c"
+  }
+}

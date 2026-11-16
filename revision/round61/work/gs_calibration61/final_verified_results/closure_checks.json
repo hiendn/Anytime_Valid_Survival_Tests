@@ -1,0 +1,16 @@
+{
+  "all_checks_passed": true,
+  "summary_rows": 200,
+  "paired_rows": 240,
+  "raw_replicate_rows": 200000,
+  "calibration_designs": 20,
+  "summary_reaggregation_max_abs_error": 1.7763568394002505e-15,
+  "initial_common_cells_exactly_preserved": true,
+  "exact_interval_latent_pairing_confirmed": true,
+  "calibrated_null_wilson_intervals_all_include_005": true,
+  "archived_eta_argmax_checks": 20,
+  "unique_phase_seed_sequences": 40,
+  "larger_support_factor_comparisons": 8222,
+  "larger_support_max_abs_logfactor_error": 2.8848035071860068e-12,
+  "scope": "Verification of saved outputs and numerical formulas, not a new simulation or proof of model validity."
+}

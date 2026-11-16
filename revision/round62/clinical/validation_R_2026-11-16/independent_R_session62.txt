@@ -1,0 +1,20 @@
+R version 4.4.0 (2024-04-24)
+Platform: aarch64-apple-darwin20
+Running under: macOS 26.7.1
+
+Matrix products: default
+BLAS:   /Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/lib/libRblas.0.dylib 
+LAPACK: /Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.0
+
+locale:
+[1] C.UTF-8/C.UTF-8/C.UTF-8/C/C.UTF-8/C.UTF-8
+
+time zone: Australia/Melbourne
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+loaded via a namespace (and not attached):
+[1] compiler_4.4.0
+Command: /Library/Frameworks/R.framework/Resources/bin/exec/R --no-echo --no-restore --vanilla --file=/Users/uqhngu10/Documents/ChatGPT/Anytime-valid~+~survival/github-update/revision/round62/clinical/clinical_verify_R62.R --args --output-dir /private/tmp/survival-cav-r-audit-portable-20261116

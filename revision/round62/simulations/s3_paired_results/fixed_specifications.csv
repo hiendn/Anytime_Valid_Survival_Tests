@@ -1,0 +1,3 @@
+"method","weight","eta","normalization_denominator","normalization_multiplier","pilot_seed","pilot_reps"
+"LR","Logrank",-0.241836734693877,1,1,73261101,1000
+"PP","Peto--Peto",-0.292244897959184,0.736427082547682,1.35790769201546,73261101,1000

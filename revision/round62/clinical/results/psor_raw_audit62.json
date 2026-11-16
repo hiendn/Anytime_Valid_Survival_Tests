@@ -1,0 +1,43 @@
+{
+  "rows": 806,
+  "patients": 305,
+  "duplicate_patient_time_rows": 0,
+  "max_consecutive_same_state_records": 2,
+  "same_state_run_lengths": {
+    "1": 144,
+    "2": 331
+  },
+  "unchanged_patients": 174,
+  "unchanged_patient_record_counts": {
+    "2": 174
+  },
+  "eligible_patients": 185,
+  "excluded_initial_damage": 93,
+  "excluded_missing_esr": 27,
+  "eligible_groups": {
+    "0.0": 120,
+    "1.0": 65
+  },
+  "eligible_censored_patients": 113,
+  "censored_record_counts": {
+    "2": 113
+  },
+  "eligible_progressors": 72,
+  "max_damage_free_followup_records": 1,
+  "transition_bracket_gap": {
+    "n": 170,
+    "min": 0.1068,
+    "q25": 0.524275,
+    "median": 0.8883999999999994,
+    "q75": 2.4770750000000015,
+    "max": 9.735800000000005,
+    "mean": 1.8894664705882356
+  },
+  "fraction_transition_brackets_between_point25_and_point75": 0.43529411764705883,
+  "raw_preprogression_interval_records": 231,
+  "raw_events": 72,
+  "positive_left_endpoint_intervals": 46,
+  "positive_left_endpoint_nonevent_intervals": 0,
+  "units_status": "Official help calls months; no verified correction to years. Raw values alone do not establish units.",
+  "compression_status": "At most two records per state is verified; historical first/last selection mechanism not documented in accessible official help."
+}

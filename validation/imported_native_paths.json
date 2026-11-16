@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "data_paths": 168,
+  "table_factor_comparisons": 44082,
+  "maximum_absolute_error": {
+    "time": 0.0,
+    "weight": 7.549516567451064e-15,
+    "increment": 4.976907774789652e-12,
+    "loge": 4.1087133695327793e-11,
+    "U": 9.414691248821327e-14,
+    "V": 5.002220859751105e-12
+  },
+  "integer_margins_identical": true,
+  "threshold20_40_path_decisions_identical": true,
+  "loge_tolerance": 2e-07,
+  "score_information_tolerance": 1e-09,
+  "scope": "Recovered R/C++ engine executed under the runtime recorded in the input runtime.txt; Python applied to exactly the exported native-R subject records. This is a deterministic cross-language path comparison, not a same-seed RNG comparison.",
+  "runtime_record": "R version 4.5.0 (2025-04-11)\nR version 4.5.0 (2025-04-11)\nPlatform: x86_64-pc-linux-gnu\nRunning under: Debian GNU/Linux 13 (trixie)\n\nMatrix products: default\nBLAS:   /usr/lib/x86_64-linux-gnu/blas/libblas.so.3.12.1 \nLAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.1;  LAPACK version 3.12.0\n\nlocale:\n [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8       \n [4] LC_COLLATE=C.UTF-8     LC_MONETARY=C.UTF-8    LC_MESSAGES=C.UTF-8   \n [7] LC_PAPER=C.UTF-8       LC_NAME=C              LC_ADDRESS=C          \n[10] LC_TELEPHONE=C         LC_MEASUREMENT=C.UTF-8 LC_IDENTIFICATION=C   \n\ntime zone: Asia/Tokyo\ntzcode source: system (glibc)\n\nattached base packages:\n[1] stats     graphics  grDevices utils     datasets  methods   base     \n\nloaded via a namespace (and not attached):\n[1] compiler_4.5.0 tools_4.5.0    Rcpp_1.0.14   \nRcpp 1.0.14\nThis is a fresh native-R simulation, not a replay of archived R 4.4.0 random streams.\n",
+  "script_sha256": "568b7c21380a6c8bca6d4df3c800de1721da9367731d219d3e383b7d40af2d32",
+  "engine_sha256": "a2f6587a4f127cedb17a8c53e0bc914db8a63cc0250a8da25a1ba50869f45d0d",
+  "native_script_sha256": "2666e4806d1502c2e40c3eb41d69943d3aedaab2a69debb3b77d93da6a0afee8",
+  "fixture_files": {
+    "paths_S1_n12.csv": "f2cdbcb2ec3434ec3ea2bebd3efc3975eec3b4ca3f9686fff079972e887b8670",
+    "paths_S1_n2000.csv": "98aaa8e829b0931bc1452fffbd38dd7aede8baa206f3087ca9cd2e456490e76a",
+    "paths_S2_n12.csv": "4ff4700cca0e436288d88496bce36e9dadea081e671c03b07967961b851378a2",
+    "paths_S2_n2000.csv": "f86712048a0fc3c0c7b23325d793aa635f362b2001a86408438f099a9a5ee8a3",
+    "subjects_S1_n12.csv": "d5e4e6ccf9a04863c09bd027bbc238110e425efffa63c3046a83bd6a188a55b9",
+    "subjects_S1_n2000.csv": "eb19070f189139886879bfd0753723caa15f55a8321cabf4b9ef568caabb5dc6",
+    "subjects_S2_n12.csv": "0837ec0d39515ec507275f966bc3ef0e316095dcafb34be58ad855f303fdcff1",
+    "subjects_S2_n2000.csv": "7612d8ed2dbd1f7445382afb30c0c08412ef8f417c48127b7f25b06d5276460e"
+  }
+}

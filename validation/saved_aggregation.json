@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "underlying_evaluation_datasets": 280000,
+  "pilot_datasets": 50000,
+  "scheme_alpha_replicate_rows": 1120000,
+  "summary_rows": 608,
+  "selection_rows": 80,
+  "paired_within_scheme_rows": 928,
+  "paired_cross_scheme_rows": 304,
+  "maximum_probability_error": 0.0,
+  "maximum_mcse_error": 0.0,
+  "maximum_paired_mcse_error": 1.734723475976807e-18,
+  "maximum_mean_stop_error": 2.220446049250313e-16,
+  "complete_replication_ids": true,
+  "unique_phase_seed_keys": true,
+  "grouped_all_annual_identity": true,
+  "pilot_selection_agrees_with_saved_pilot_paths": true,
+  "frozen_calibration_hashes_unchanged": true,
+  "limitation": "This check independently reaggregates saved decisions; it does not rerun every latent path or quantify repeated-pilot selection uncertainty."
+}

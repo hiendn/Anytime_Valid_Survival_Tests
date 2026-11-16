@@ -1,0 +1,5 @@
+check,scenario,n,scheme,probability_difference,stop_difference,terminal_loge_difference
+primary_n2000_archived_seed,S1,2000,exact,0.0,0.0,2.000177801164682e-12
+primary_n2000_archived_seed,S2,2000,exact,0.0,0.0,2.19912976717751e-12
+fixed_S1_n500_archived_seeds,S1,500,exact,0.0,0.0,3.019806626980426e-14
+fixed_S1_n500_archived_seeds,S1,500,interval,0.0,0.0,2.930988785010413e-14

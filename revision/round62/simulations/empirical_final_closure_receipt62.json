@@ -1,0 +1,72 @@
+{
+  "status": "passed",
+  "scope": "Seven wording repairs only, plus preexisting empirical-manifest integrity/exclusion audit. No simulation or numerical rerun.",
+  "final_sources": {
+    "main.tex": "2dec898aaa85b3d497a970436e373f10159bcc8692560952722278bb1d0e5c0a",
+    "supplement.tex": "778c62f641a52d57c0d48f04bb7866b18cf3867501ddf452951e8b7ca1ae494f"
+  },
+  "findings": {
+    "C1": {
+      "status": "closed",
+      "file": "main.tex",
+      "line": 557,
+      "verified_phrase": "these results do not establish an unavoidable cost of anytime validity."
+    },
+    "C2": {
+      "status": "closed",
+      "file": "main.tex",
+      "line": 579,
+      "verified_phrase": "different pilot coefficients used in the primary-versus-mixed S2 comparison."
+    },
+    "C3": {
+      "status": "closed",
+      "file": "main.tex",
+      "line": 601,
+      "verified_phrase": "the supplement gives all observation fractions, and the accompanying machine-readable archive records their coefficients."
+    },
+    "C4": {
+      "status": "closed",
+      "file": "supplement.tex",
+      "line": 1505,
+      "verified_phrase": "The original raw paired file was not recovered. Regenerating the documented 5,000-path batch reproduces PP power 0.6680 and LR power 0.5954;"
+    },
+    "C5": {
+      "status": "closed",
+      "file": "supplement.tex",
+      "line": 167,
+      "verified_phrase": "The archived monitoring comparison uses four procedures:"
+    },
+    "C6": {
+      "status": "closed",
+      "file": "supplement.tex",
+      "line": 1471,
+      "verified_phrase": "Fixed rejects when the final score is at or below the standard normal lower"
+    },
+    "C7": {
+      "status": "closed",
+      "file": "supplement.tex",
+      "line": 1481,
+      "verified_phrase": "the e-process threshold is 40."
+    }
+  },
+  "manifest_input_sha256": "d96f074310913f16e4333fba03e769cbbda5095510a879cb9e2da969ef65e87c",
+  "manifest_input_scientific_files": 116,
+  "manifest_input_scientific_bytes": 158426863,
+  "manifest_input_integrity": "all listed file sizes and SHA256 values match",
+  "runtime_cache_files_excluded": 1884,
+  "excluded_paths_present_in_manifest": 0,
+  "runtime_provenance_retained": [
+    "archive_seed_results/runtime.txt",
+    "native_r_results/runtime.txt",
+    "native_r_results/provenance.json"
+  ],
+  "prior_sealed_reports_unchanged": {
+    "empirical_initial62.md": "bf937d56cbd21114f3c718816b03d5467d3b72b98f4a21e8c1777bd117ffcda7",
+    "empirical_integration62.md": "3ff55bc60b7ea020ab959d60fde8a9fb74cdc09cbbc617f90154a396764dc71c",
+    "empirical_addendum62.md": "59abf71747a908ce7d76ddc3545caf4da7b963da3acb78b2e4f43354f87f911b",
+    "empirical_manuscript_check62.md": "e925c3f68bb9d69b67d356c2cc3e4f50cbcdef74fa38346d2a4e05ce7617c309",
+    "empirical_manuscript_table_check62.json": "ab532b592d6144d024b702ed17f6d009380cc1463f7cd62a18c9fd317d583150",
+    "actual_entry_closure62.json": "2134c0df0167955ca25b04bcdf67dd8943d94142cf766425eae6bb42c42c169b"
+  },
+  "reproduction_readme_sha256": "2ec45d635b826b4558ac8d984eaf73eb47a2c339570180fed42ee14c8f755066"
+}

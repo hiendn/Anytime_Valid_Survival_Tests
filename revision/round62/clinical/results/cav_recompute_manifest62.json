@@ -1,0 +1,31 @@
+{
+  "seconds": 63.40977907180786,
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "pandas": "2.2.3",
+  "q_values": [
+    0.1,
+    0.25,
+    0.5
+  ],
+  "gt_floor_values": [
+    0.5,
+    0.25
+  ],
+  "primary_floor": 0.5,
+  "primary_replay": "endpoint_replay",
+  "alternate_replay": "death_delayed",
+  "alternative_eta": [
+    -0.6931471805599453,
+    -0.4054651081081644,
+    0.4054651081081644,
+    0.6931471805599453
+  ],
+  "all_effective_odds_within": [
+    0.5,
+    2.0
+  ],
+  "manuscript_source_edited": false,
+  "final_negative_availability": "Retrospectively assigned; not established by the source data as prospectively known at its endpoint.",
+  "end_of_followup_replay": "Endpoint record disclosed at q*(round(disclosure_time/q)+1/2). In the secondary replay only, death-before-CAV status is delayed until recorded death."
+}

@@ -1,0 +1,90 @@
+{
+  "status": "closed: actual-entry correction verified",
+  "replicate_alpha_rows_checked": 80000,
+  "crossing_decisions_match_saved_paths": true,
+  "study_counts_match_saved_paths": true,
+  "calendar_durations_match_saved_paths": true,
+  "actual_entrants_match_saved_paths": true,
+  "independent_full_previous_studies_identity": true,
+  "maximum_summary_mean_error": 0.0,
+  "simultaneous_time_convention": "A recruitment cohort entering at the same calendar time as the first crossing is counted: entry time <= crossing time.",
+  "source_sha256": "7865d3620ed4e797ac50e142e360297df8323f156aad1e2e20c639708260fd66",
+  "reaggregation_sha256": "48d9e7b0e38c60c313577bdc562beaf3e67d2d66b882b49cf4d20acc5b13a2af",
+  "replicate_csv_sha256": "4e91913aa3c6f4b8ee4483ab553df15e8774dd2c982ba621fb472610b4422872",
+  "summary_csv_sha256": "a06364fa411fda11d6fcf99aafeece7273169ec8c78f6a6cc4a2942414bb6d84",
+  "checker_sha256": "052da8461def23d47e9f5f328811e1ccf3bc0e849c8b5a03583d6cead9ef1529",
+  "summaries": [
+    {
+      "n": 100,
+      "alternative": false,
+      "alpha": 0.05,
+      "replicates": 10000,
+      "mean_actual_entered": 141.558,
+      "previous_nominal_mean": 141.60999999999999,
+      "maximum_replicate_overcount": 40
+    },
+    {
+      "n": 100,
+      "alternative": false,
+      "alpha": 0.025,
+      "replicates": 10000,
+      "mean_actual_entered": 142.358,
+      "previous_nominal_mean": 142.37,
+      "maximum_replicate_overcount": 40
+    },
+    {
+      "n": 100,
+      "alternative": true,
+      "alpha": 0.05,
+      "replicates": 10000,
+      "mean_actual_entered": 218.456,
+      "previous_nominal_mean": 219.34999999999997,
+      "maximum_replicate_overcount": 40
+    },
+    {
+      "n": 100,
+      "alternative": true,
+      "alpha": 0.025,
+      "replicates": 10000,
+      "mean_actual_entered": 234.046,
+      "previous_nominal_mean": 234.58999999999997,
+      "maximum_replicate_overcount": 40
+    },
+    {
+      "n": 500,
+      "alternative": false,
+      "alpha": 0.05,
+      "replicates": 10000,
+      "mean_actual_entered": 532.12,
+      "previous_nominal_mean": 532.3,
+      "maximum_replicate_overcount": 200
+    },
+    {
+      "n": 500,
+      "alternative": false,
+      "alpha": 0.025,
+      "replicates": 10000,
+      "mean_actual_entered": 538.78,
+      "previous_nominal_mean": 538.9000000000001,
+      "maximum_replicate_overcount": 200
+    },
+    {
+      "n": 500,
+      "alternative": true,
+      "alpha": 0.05,
+      "replicates": 10000,
+      "mean_actual_entered": 559.09,
+      "previous_nominal_mean": 562.3000000000001,
+      "maximum_replicate_overcount": 200
+    },
+    {
+      "n": 500,
+      "alternative": true,
+      "alpha": 0.025,
+      "replicates": 10000,
+      "mean_actual_entered": 603.03,
+      "previous_nominal_mean": 607.8,
+      "maximum_replicate_overcount": 200
+    }
+  ]
+}

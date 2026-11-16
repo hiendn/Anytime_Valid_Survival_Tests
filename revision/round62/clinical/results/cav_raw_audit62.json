@@ -1,0 +1,55 @@
+{
+  "rows": 2846,
+  "patients": 622,
+  "eligible": 583,
+  "excluded_other_diagnosis": 39,
+  "duplicate_patient_time_rows": 0,
+  "baseline_groups": {
+    "IHD": 313,
+    "IDC": 270
+  },
+  "outcome_by_group": {
+    "CAV": {
+      "0": 86,
+      "1": 128
+    },
+    "censored": {
+      "0": 133,
+      "1": 106
+    },
+    "death_before_CAV": {
+      "0": 51,
+      "1": 79
+    }
+  },
+  "raw_interval_records": 1477,
+  "events": 214,
+  "between_observed_angiograms_years": {
+    "n": 1409,
+    "min": 0.15342465753423973,
+    "q25": 0.9917808219178097,
+    "median": 1.03835616438356,
+    "q75": 1.9780821917808202,
+    "max": 8.106849315068489,
+    "mean": 1.457032579211916
+  },
+  "including_transplant_to_first_angiogram_years": {
+    "n": 1973,
+    "min": 0.136986301369863,
+    "q25": 0.9972602739726106,
+    "median": 1.4000000000000004,
+    "q75": 2.0136986301369904,
+    "max": 8.69041095890411,
+    "mean": 1.6009914669962302
+  },
+  "included_pre_detection_intervals_years": {
+    "n": 1477,
+    "min": 0.15342465753423973,
+    "q25": 1.01369863013699,
+    "median": 1.95616438356164,
+    "q75": 2.02739726027397,
+    "max": 8.69041095890411,
+    "mean": 1.6981942293245287
+  },
+  "no_post_baseline_nonfatal_assessment": 52
+}

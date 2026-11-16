@@ -1,13 +1,213 @@
 {
   "passed": true,
-  "source_sha256": "f34b5e6a8ee46730a1b09bab29304cbe1bcd18c4eb36c7d50e1a00e6376371c9",
-  "pdf_sha256": "0282792433da475c75fd8819319115e10e202f63a45909ac9b785151029774d8",
-  "manuscript_version": "manuscript-round8-2026-10-23",
-  "analysis_commit": "025903c484a004cd278c86738f0721d05104c790",
-  "clinical_paths_independently_replayed": 1140,
-  "maximum_absolute_log_error_against_archived": 2.3359092438113294e-13,
-  "current_source_new_clinical_table_rows_matched": 50,
-  "fixed_design_null_eprocess_comparisons": 450,
-  "maximum_fixed_design_null_crossing_probability": 0.0486,
-  "scope": "Standard-library hypergeometric replay from archived fixed margins, current clinical table rows, saved fixed-design summary; no simulation or patient preprocessing rerun."
+  "manuscript_version": "16 November 2026; 39-page main and 48-page supplement",
+  "files_hashed": 447,
+  "manifest_sha256": "4e7e21918d39246649271965ea98eea6b4a8d05e666118789ae870d920528c81",
+  "python": "3.15.2 (v3.15.2:5e58eaad7c5, Oct 25 2026, 14:19:34) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "r_checks_executed": true,
+  "checks": {
+    "saved_aggregation": {
+      "status": "passed",
+      "underlying_evaluation_datasets": 280000,
+      "pilot_datasets": 50000,
+      "scheme_alpha_replicate_rows": 1120000,
+      "summary_rows": 608,
+      "selection_rows": 80,
+      "paired_within_scheme_rows": 928,
+      "paired_cross_scheme_rows": 304,
+      "maximum_probability_error": 0.0,
+      "maximum_mcse_error": 0.0,
+      "maximum_paired_mcse_error": 1.734723475976807e-18,
+      "maximum_mean_stop_error": 2.220446049250313e-16,
+      "complete_replication_ids": true,
+      "unique_phase_seed_keys": true,
+      "grouped_all_annual_identity": true,
+      "pilot_selection_agrees_with_saved_pilot_paths": true,
+      "frozen_calibration_hashes_unchanged": true,
+      "limitation": "This check independently reaggregates saved decisions; it does not rerun every latent path or quantify repeated-pilot selection uncertainty."
+    },
+    "imported_native_paths": {
+      "status": "passed",
+      "data_paths": 168,
+      "table_factor_comparisons": 44082,
+      "maximum_absolute_error": {
+        "time": 0.0,
+        "weight": 7.549516567451064e-15,
+        "increment": 4.976907774789652e-12,
+        "loge": 4.1087133695327793e-11,
+        "U": 9.414691248821327e-14,
+        "V": 5.002220859751105e-12
+      },
+      "integer_margins_identical": true,
+      "threshold20_40_path_decisions_identical": true,
+      "loge_tolerance": 2e-07,
+      "score_information_tolerance": 1e-09,
+      "scope": "Recovered R/C++ engine executed under the runtime recorded in the input runtime.txt; Python applied to exactly the exported native-R subject records. This is a deterministic cross-language path comparison, not a same-seed RNG comparison.",
+      "runtime_record": "R version 4.5.0 (2025-04-11)\nR version 4.5.0 (2025-04-11)\nPlatform: x86_64-pc-linux-gnu\nRunning under: Debian GNU/Linux 13 (trixie)\n\nMatrix products: default\nBLAS:   /usr/lib/x86_64-linux-gnu/blas/libblas.so.3.12.1 \nLAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.1;  LAPACK version 3.12.0\n\nlocale:\n [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8       \n [4] LC_COLLATE=C.UTF-8     LC_MONETARY=C.UTF-8    LC_MESSAGES=C.UTF-8   \n [7] LC_PAPER=C.UTF-8       LC_NAME=C              LC_ADDRESS=C          \n[10] LC_TELEPHONE=C         LC_MEASUREMENT=C.UTF-8 LC_IDENTIFICATION=C   \n\ntime zone: Asia/Tokyo\ntzcode source: system (glibc)\n\nattached base packages:\n[1] stats     graphics  grDevices utils     datasets  methods   base     \n\nloaded via a namespace (and not attached):\n[1] compiler_4.5.0 tools_4.5.0    Rcpp_1.0.14   \nRcpp 1.0.14\nThis is a fresh native-R simulation, not a replay of archived R 4.4.0 random streams.\n",
+      "script_sha256": "568b7c21380a6c8bca6d4df3c800de1721da9367731d219d3e383b7d40af2d32",
+      "engine_sha256": "a2f6587a4f127cedb17a8c53e0bc914db8a63cc0250a8da25a1ba50869f45d0d",
+      "native_script_sha256": "2a6260fa2c52afff6261aa0faa0aecdead8ae4b0b55d3373d3cf53231e22e1e6",
+      "fixture_files": {
+        "paths_S1_n12.csv": "f2cdbcb2ec3434ec3ea2bebd3efc3975eec3b4ca3f9686fff079972e887b8670",
+        "paths_S1_n2000.csv": "98aaa8e829b0931bc1452fffbd38dd7aede8baa206f3087ca9cd2e456490e76a",
+        "paths_S2_n12.csv": "4ff4700cca0e436288d88496bce36e9dadea081e671c03b07967961b851378a2",
+        "paths_S2_n2000.csv": "f86712048a0fc3c0c7b23325d793aa635f362b2001a86408438f099a9a5ee8a3",
+        "subjects_S1_n12.csv": "d5e4e6ccf9a04863c09bd027bbc238110e425efffa63c3046a83bd6a188a55b9",
+        "subjects_S1_n2000.csv": "eb19070f189139886879bfd0753723caa15f55a8321cabf4b9ef568caabb5dc6",
+        "subjects_S2_n12.csv": "0837ec0d39515ec507275f966bc3ef0e316095dcafb34be58ad855f303fdcff1",
+        "subjects_S2_n2000.csv": "7612d8ed2dbd1f7445382afb30c0c08412ef8f417c48127b7f25b06d5276460e"
+      }
+    },
+    "actual_entry": {
+      "status": "closed: actual-entry correction verified",
+      "replicate_alpha_rows_checked": 80000,
+      "crossing_decisions_match_saved_paths": true,
+      "study_counts_match_saved_paths": true,
+      "calendar_durations_match_saved_paths": true,
+      "actual_entrants_match_saved_paths": true,
+      "independent_full_previous_studies_identity": true,
+      "maximum_summary_mean_error": 0.0,
+      "simultaneous_time_convention": "A recruitment cohort entering at the same calendar time as the first crossing is counted: entry time <= crossing time.",
+      "source_sha256": "7865d3620ed4e797ac50e142e360297df8323f156aad1e2e20c639708260fd66",
+      "reaggregation_sha256": "48d9e7b0e38c60c313577bdc562beaf3e67d2d66b882b49cf4d20acc5b13a2af",
+      "replicate_csv_sha256": "4e91913aa3c6f4b8ee4483ab553df15e8774dd2c982ba621fb472610b4422872",
+      "summary_csv_sha256": "a06364fa411fda11d6fcf99aafeece7273169ec8c78f6a6cc4a2942414bb6d84",
+      "checker_sha256": "052da8461def23d47e9f5f328811e1ccf3bc0e849c8b5a03583d6cead9ef1529",
+      "summaries": [
+        {
+          "n": 100,
+          "alternative": false,
+          "alpha": 0.05,
+          "replicates": 10000,
+          "mean_actual_entered": 141.558,
+          "previous_nominal_mean": 141.60999999999999,
+          "maximum_replicate_overcount": 40
+        },
+        {
+          "n": 100,
+          "alternative": false,
+          "alpha": 0.025,
+          "replicates": 10000,
+          "mean_actual_entered": 142.358,
+          "previous_nominal_mean": 142.37,
+          "maximum_replicate_overcount": 40
+        },
+        {
+          "n": 100,
+          "alternative": true,
+          "alpha": 0.05,
+          "replicates": 10000,
+          "mean_actual_entered": 218.456,
+          "previous_nominal_mean": 219.34999999999997,
+          "maximum_replicate_overcount": 40
+        },
+        {
+          "n": 100,
+          "alternative": true,
+          "alpha": 0.025,
+          "replicates": 10000,
+          "mean_actual_entered": 234.046,
+          "previous_nominal_mean": 234.58999999999997,
+          "maximum_replicate_overcount": 40
+        },
+        {
+          "n": 500,
+          "alternative": false,
+          "alpha": 0.05,
+          "replicates": 10000,
+          "mean_actual_entered": 532.12,
+          "previous_nominal_mean": 532.3,
+          "maximum_replicate_overcount": 200
+        },
+        {
+          "n": 500,
+          "alternative": false,
+          "alpha": 0.025,
+          "replicates": 10000,
+          "mean_actual_entered": 538.78,
+          "previous_nominal_mean": 538.9000000000001,
+          "maximum_replicate_overcount": 200
+        },
+        {
+          "n": 500,
+          "alternative": true,
+          "alpha": 0.05,
+          "replicates": 10000,
+          "mean_actual_entered": 559.09,
+          "previous_nominal_mean": 562.3000000000001,
+          "maximum_replicate_overcount": 200
+        },
+        {
+          "n": 500,
+          "alternative": true,
+          "alpha": 0.025,
+          "replicates": 10000,
+          "mean_actual_entered": 603.03,
+          "previous_nominal_mean": 607.8,
+          "maximum_replicate_overcount": 200
+        }
+      ]
+    },
+    "manuscript_tables": {
+      "status": "passed",
+      "scope": "All displayed outcome/profile quantities in ten new empirical table includes; numeric rounding only.",
+      "checked_outcome_numbers": 1872,
+      "checked_table_rows": 320,
+      "files": {
+        "tables/tuning_power62.tex": {
+          "sha256": "8eb00a070db702756fcb2b52998fb2825a349f631fb9ca14c1af6ebe3e4cff55",
+          "rows": 40
+        },
+        "tables/tuning_null62.tex": {
+          "sha256": "f734d6ff8d5362ef099a8f516b7f670133ce0f5ffb5d08c0efe11d53525ec781",
+          "rows": 40
+        },
+        "tables/tuning_stop62.tex": {
+          "sha256": "c1a79ce3a32cfde0fd2c3bb0d426927d6667e17480e33977af1bdb2707b909db",
+          "rows": 40
+        },
+        "tables/tuning_paired62.tex": {
+          "sha256": "f3c3fb7acd9a029d64cba984cc9829fc3a70fa682f7b030f9848e3513a61e96f",
+          "rows": 40
+        },
+        "tables/tuning_eta62.tex": {
+          "sha256": "6e0083986a264c7a6aab9020a92c6d924e9a7cab12e880794bfb70b76d348f39",
+          "rows": 80
+        },
+        "tables/prospective62.tex": {
+          "sha256": "e6420de2434194f0250d2991d985efcb21abd0675605a39439ca6556b5bbd8f3",
+          "rows": 24
+        },
+        "tables/continuation62.tex": {
+          "sha256": "94d06ddd6dc13eae4607eeb76e9e10d6ea7354704e6e7d5c7f4630c6cc7e21d2",
+          "rows": 8
+        },
+        "tables/continuation_cost62.tex": {
+          "sha256": "4e0827b2459606eb1e22f3ff67fb2b95fab1e89796a53707b559dd5e7282d966",
+          "rows": 8
+        },
+        "tables/binning62.tex": {
+          "sha256": "43cfa1c4fdd957ef66b66d407d340728b58b889a893a791ead9424ea0c0f9e40",
+          "rows": 24
+        },
+        "tables/main_power62.tex": {
+          "sha256": "f691dbc131a6c119e62dc0eda350defd7b8abbee56cfc07a4941eb607d7bad08",
+          "rows": 16
+        }
+      },
+      "data_sources": {
+        "revision/round62/simulations/results/summary.csv": "ab1061791d05f7a06087da9f32d06e3069b34ee588ef8032993a11cb378f4b93",
+        "revision/round62/simulations/results/paired_differences.csv": "aee841da3b0c2dfe62f5499943719444a61d062f6b0619bb94da9d85172f69e5",
+        "revision/round62/simulations/results/selected_eta.csv": "8f9b5b0ea4c6ac812816bd032ab4ac5317d5460aa9623c8266cc2b7de0119d2d",
+        "revision/round62/prospective_results/prospective_summary.csv": "094fa4916b6c43fe5ccb242201b91fae09c956b3178a7458ec71e17a6adc555e",
+        "revision/round62/prospective_results/continuation_summary.csv": "a06364fa411fda11d6fcf99aafeece7273169ec8c78f6a6cc4a2942414bb6d84",
+        "revision/round62/prospective_results/binning_summary.csv": "684d011b2514f14af71975882a6d5b707ba26390db452953a7462e33ee7db559"
+      },
+      "manuscript_sources": {
+        "main.tex": "2dec898aaa85b3d497a970436e373f10159bcc8692560952722278bb1d0e5c0a",
+        "supplement.tex": "778c62f641a52d57c0d48f04bb7866b18cf3867501ddf452951e8b7ca1ae494f"
+      }
+    }
+  },
+  "scope": "File identity, saved-decision aggregation, imported identical-data R/Python paths, continuation entries and displayed empirical tables. Optional R checks regenerate CAV from pinned raw data and independently reaggregate saved decisions. No complete latent simulation grid rerun or clinical observation-model validation is claimed."
 }

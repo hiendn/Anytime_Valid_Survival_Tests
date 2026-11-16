@@ -1,0 +1,121 @@
+{
+  "all_numerical_outputs_equal": true,
+  "before": "final_results",
+  "after": "final_verified_results",
+  "files": [
+    {
+      "file": "archive_comparison.csv",
+      "comparison": "byte-identical CSV",
+      "sha256": "5fb7788548493f640f5ee10da2f0c008c70f32a4936fe389def882c19ef3a417"
+    },
+    {
+      "file": "archived_eta.csv",
+      "comparison": "byte-identical CSV",
+      "sha256": "039b4dda0cc93c435a8155b62f0e7d734f2c18ee28cd9bd7474af031a969b2a7"
+    },
+    {
+      "file": "calibration.csv",
+      "comparison": "byte-identical CSV",
+      "sha256": "75ec487911a549d90e11d7fb06ec412539cbfe00a4bb5725bd35793ae2e1f5bb"
+    },
+    {
+      "file": "paired_differences.csv",
+      "comparison": "byte-identical CSV",
+      "sha256": "676e420b23b5cf177a69abb9851f12d43bc68ca20796c66aea09eb7a633b34b0"
+    },
+    {
+      "file": "summary.csv",
+      "comparison": "byte-identical CSV",
+      "sha256": "482d5f0e5bab506a49a65333e83f1c3e628f17facba30c899d115bf34b3c51bc"
+    },
+    {
+      "file": "evaluation_replicates.csv.gz",
+      "comparison": "byte-identical decompressed CSV",
+      "sha256": "ea13bc6d5c880bdc6746f69fa25e25dd046c89413b8a89cd21940c5c86063d59"
+    },
+    {
+      "file": "calibration_S1_n1000_exact.npz",
+      "comparison": "identical saved arrays"
+    },
+    {
+      "file": "calibration_S1_n1000_interval.npz",
+      "comparison": "identical saved arrays"
+    },
+    {
+      "file": "calibration_S1_n100_exact.npz",
+      "comparison": "identical saved arrays"
+    },
+    {
+      "file": "calibration_S1_n100_interval.npz",
+      "comparison": "identical saved arrays"
+    },
+    {
+      "file": "calibration_S1_n2000_exact.npz",
+      "comparison": "identical saved arrays"
+    },
+    {
+      "file": "calibration_S1_n2000_interval.npz",
+      "comparison": "identical saved arrays"
+    },
+    {
+      "file": "calibration_S1_n200_exact.npz",
+      "comparison": "identical saved arrays"
+    },
+    {
+      "file": "calibration_S1_n200_interval.npz",
+      "comparison": "identical saved arrays"
+    },
+    {
+      "file": "calibration_S1_n500_exact.npz",
+      "comparison": "identical saved arrays"
+    },
+    {
+      "file": "calibration_S1_n500_interval.npz",
+      "comparison": "identical saved arrays"
+    },
+    {
+      "file": "calibration_S2_n1000_exact.npz",
+      "comparison": "identical saved arrays"
+    },
+    {
+      "file": "calibration_S2_n1000_interval.npz",
+      "comparison": "identical saved arrays"
+    },
+    {
+      "file": "calibration_S2_n100_exact.npz",
+      "comparison": "identical saved arrays"
+    },
+    {
+      "file": "calibration_S2_n100_interval.npz",
+      "comparison": "identical saved arrays"
+    },
+    {
+      "file": "calibration_S2_n2000_exact.npz",
+      "comparison": "identical saved arrays"
+    },
+    {
+      "file": "calibration_S2_n2000_interval.npz",
+      "comparison": "identical saved arrays"
+    },
+    {
+      "file": "calibration_S2_n200_exact.npz",
+      "comparison": "identical saved arrays"
+    },
+    {
+      "file": "calibration_S2_n200_interval.npz",
+      "comparison": "identical saved arrays"
+    },
+    {
+      "file": "calibration_S2_n500_exact.npz",
+      "comparison": "identical saved arrays"
+    },
+    {
+      "file": "calibration_S2_n500_interval.npz",
+      "comparison": "identical saved arrays"
+    }
+  ],
+  "identical_phase_seed_ledger": true,
+  "before_elapsed_seconds": 69.73189041000023,
+  "after_elapsed_seconds": 67.32480804899933,
+  "guard_scope": "Reject exact-event exit-time ties involving any event; allow censoring-only ties."
+}

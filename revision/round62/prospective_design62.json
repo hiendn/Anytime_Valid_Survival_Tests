@@ -1,0 +1,30 @@
+{
+  "status": "frozen before simulation",
+  "seed": 620261116,
+  "replications": 10000,
+  "sample_sizes": [100, 500],
+  "recruitment_calendar_times": [0, 0.5, 1, 1.5, 2],
+  "cohort_sizes": "equal; independent Bernoulli(0.5) treatment assignment",
+  "event_model": "S1: cure probability 0.15; susceptible rate 0.21 per year from recruitment; treatment susceptible hazard ratio 1 under the null and 0.65 under the alternative",
+  "visits": "annual times 1,...,8 measured from each subject's recruitment",
+  "miss_probabilities": [0, 0.2, 0.4],
+  "attendance": "independent across subjects and visits and independent of treatment and event time; return after a missed visit is allowed",
+  "comparison": "same recruitment cohort, same last documented negative elapsed time, same current elapsed visit; first positive detected once and then removed",
+  "order": "calendar release time, recruitment cohort, last negative time; monitor after all tables at the same calendar time",
+  "alternative": "LR weight 1, eta=log(0.7), fixed before simulation",
+  "alpha": [0.05, 0.025],
+  "pairing": "same latent event times, treatment labels and attendance uniforms across miss probabilities; independent null and alternative streams",
+  "continuation": "miss probability 0.2; up to three independent studies; after a completed study continue only if no rejection and accumulated evidence >=1; carry the accumulated evidence unchanged into the next study; each new study starts 10 calendar years after its predecessor",
+  "continuation_scope": "bounded simulation of a valid optional continuation rule, not a comparison proving that group-sequential methods cannot adapt",
+  "rounding_stress": {
+    "sample_sizes": [185, 500, 1000, 2000],
+    "control_fraction": "120/185 rounded to nearest integer count",
+    "event_model": "independent exponential event times with rate 0.025 in both groups",
+    "visits": "two visits in each of four width-6 bins; keep the last visit per bin before defining first detection",
+    "common_offsets": [5, 6],
+    "independent_offsets": "Uniform(0.2,5.8)",
+    "differential_offsets": "control Uniform(3.2,5.8), treatment Uniform(0.2,2.8)",
+    "process": "equal mixture of LR processes with eta=log(0.50),log(0.67),log(0.80)",
+    "scope": "synthetic last-visit-binning stress, not a PsA dataset analysis; differential actual intervals violate the common conditional event probability after binning"
+  }
+}

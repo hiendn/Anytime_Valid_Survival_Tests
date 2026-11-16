@@ -1,0 +1,273 @@
+{
+  "interpretation": "Planning heuristic under constant score drift and Brownian functional approximation, not a finite-sample survival result.",
+  "analytic_mean_U_per_subject": -0.046974550657451104,
+  "analytic_mean_V_per_subject": 0.12341603701357033,
+  "analytic_effective_drift": 0.3806195028956081,
+  "analytic_rows": [
+    {
+      "n": 100,
+      "alpha": 0.05,
+      "information": 12.341603701357034,
+      "drift": 0.3806195028956081,
+      "growth_h": 0.3806195028956081,
+      "growth_crossing": 0.09425644082900768,
+      "log_0_7_crossing": 0.07525543742144877,
+      "power_h": 0.8798438589178544,
+      "power_crossing": 0.2686487112787199,
+      "terminal_only_boundary_minimizer_h": 0.6967559699678713
+    },
+    {
+      "n": 200,
+      "alpha": 0.05,
+      "information": 24.683207402714068,
+      "drift": 0.3806195028956081,
+      "growth_h": 0.3806195028956081,
+      "growth_crossing": 0.37566640468534024,
+      "log_0_7_crossing": 0.3515622145493594,
+      "power_h": 0.5908518291048065,
+      "power_crossing": 0.4516700776923267,
+      "terminal_only_boundary_minimizer_h": 0.4926808711964922
+    },
+    {
+      "n": 500,
+      "alpha": 0.05,
+      "information": 61.708018506785166,
+      "drift": 0.3806195028956081,
+      "growth_h": 0.3806195028956081,
+      "growth_crossing": 0.8142859585803034,
+      "log_0_7_crossing": 0.8158548965263588,
+      "power_h": 0.35314572935428773,
+      "power_crossing": 0.8158830370625089,
+      "terminal_only_boundary_minimizer_h": 0.31159874251539244
+    },
+    {
+      "n": 1000,
+      "alpha": 0.05,
+      "information": 123.41603701357033,
+      "drift": 0.3806195028956081,
+      "growth_h": 0.3806195028956081,
+      "growth_crossing": 0.9677211312983263,
+      "log_0_7_crossing": 0.9719789036694142,
+      "power_h": 0.24156153530621902,
+      "power_crossing": 0.9813493431693648,
+      "terminal_only_boundary_minimizer_h": 0.22033358384183496
+    },
+    {
+      "n": 2000,
+      "alpha": 0.05,
+      "information": 246.83207402714066,
+      "drift": 0.3806195028956081,
+      "growth_h": 0.3806195028956081,
+      "growth_crossing": 0.998408118111393,
+      "log_0_7_crossing": 0.998963235632754,
+      "power_h": 0.16651883241894638,
+      "power_crossing": 0.999922483912147,
+      "terminal_only_boundary_minimizer_h": 0.15579937125769622
+    },
+    {
+      "n": 100,
+      "alpha": 0.025,
+      "information": 12.341603701357034,
+      "drift": 0.3806195028956081,
+      "growth_h": 0.3806195028956081,
+      "growth_crossing": 0.03048920987831634,
+      "log_0_7_crossing": 0.02121580759753371,
+      "power_h": 0.9544211220772832,
+      "power_crossing": 0.18086692002449067,
+      "terminal_only_boundary_minimizer_h": 0.7731725577612102
+    },
+    {
+      "n": 200,
+      "alpha": 0.025,
+      "information": 24.683207402714068,
+      "drift": 0.3806195028956081,
+      "growth_h": 0.3806195028956081,
+      "growth_crossing": 0.232916332133458,
+      "log_0_7_crossing": 0.20722474879021305,
+      "power_h": 0.6440915188358314,
+      "power_crossing": 0.3399367854011508,
+      "terminal_only_boundary_minimizer_h": 0.5467155586202994
+    },
+    {
+      "n": 500,
+      "alpha": 0.025,
+      "information": 61.708018506785166,
+      "drift": 0.3806195028956081,
+      "growth_h": 0.3806195028956081,
+      "growth_crossing": 0.730187940243463,
+      "log_0_7_crossing": 0.7276488568123459,
+      "power_h": 0.3870803839117474,
+      "power_crossing": 0.7302994746478593,
+      "terminal_only_boundary_minimizer_h": 0.3457732794982898
+    },
+    {
+      "n": 1000,
+      "alpha": 0.025,
+      "information": 123.41603701357033,
+      "drift": 0.3806195028956081,
+      "growth_h": 0.3806195028956081,
+      "growth_crossing": 0.9492630698031792,
+      "log_0_7_crossing": 0.9545922910621654,
+      "power_h": 0.2656355133989584,
+      "power_crossing": 0.9640617331499086,
+      "terminal_only_boundary_minimizer_h": 0.2444986306863521
+    },
+    {
+      "n": 2000,
+      "alpha": 0.025,
+      "information": 246.83207402714066,
+      "drift": 0.3806195028956081,
+      "growth_h": 0.3806195028956081,
+      "growth_crossing": 0.9973786200137477,
+      "log_0_7_crossing": 0.9982266053904091,
+      "power_h": 0.1835720859215673,
+      "power_crossing": 0.9997702947046975,
+      "terminal_only_boundary_minimizer_h": 0.1728866397491449
+    }
+  ],
+  "independent_pilot_moment_comparison": [
+    {
+      "source": "/workspace/scratch/dea0b51598a8/round62/simulations/results/pilot_S1_n100_exact.npz",
+      "n": 100,
+      "information": 12.104943420848397,
+      "drift": 0.3809279046845317,
+      "cumulative_drift_by_year": [
+        0.4276475839176512,
+        0.42499415809747426,
+        0.41159521689821876,
+        0.40373667584588846,
+        0.3966553821521291,
+        0.39153028059685857,
+        0.38501505515050904,
+        0.3809279046845317
+      ],
+      "growth_h": 0.39306122448979586,
+      "power_h": 0.8467346938775511,
+      "brownian_growth_crossing": 0.09911589260545046,
+      "brownian_power_crossing": 0.26456187382000096,
+      "note": "Pilot-selected quantities only; held-out evaluation belongs to empirical contributor."
+    },
+    {
+      "source": "/workspace/scratch/dea0b51598a8/round62/simulations/results/pilot_S1_n200_exact.npz",
+      "n": 200,
+      "information": 24.473192393952516,
+      "drift": 0.3815013386973433,
+      "cumulative_drift_by_year": [
+        0.40717682375599606,
+        0.40945365695944624,
+        0.40782004826068446,
+        0.40213579224657564,
+        0.3974222667662532,
+        0.39161658956270046,
+        0.3863911806354191,
+        0.3815013386973433
+      ],
+      "growth_h": 0.39306122448979586,
+      "power_h": 0.5694897959183673,
+      "brownian_growth_crossing": 0.3836977327851728,
+      "brownian_power_crossing": 0.4496863653412807,
+      "note": "Pilot-selected quantities only; held-out evaluation belongs to empirical contributor."
+    },
+    {
+      "source": "/workspace/scratch/dea0b51598a8/round62/simulations/results/pilot_S1_n500_exact.npz",
+      "n": 500,
+      "information": 61.52466584629874,
+      "drift": 0.38256184075551497,
+      "cumulative_drift_by_year": [
+        0.42859744154306734,
+        0.41837928560367843,
+        0.41099138562179005,
+        0.4043841904935058,
+        0.39891498618207977,
+        0.39396363408342105,
+        0.38841596138395246,
+        0.38256184075551497
+      ],
+      "growth_h": 0.39306122448979586,
+      "power_h": 0.3678571428571429,
+      "brownian_growth_crossing": 0.8154092532524675,
+      "brownian_power_crossing": 0.8181381005189975,
+      "note": "Pilot-selected quantities only; held-out evaluation belongs to empirical contributor."
+    },
+    {
+      "source": "/workspace/scratch/dea0b51598a8/round62/simulations/results/pilot_S1_n1000_exact.npz",
+      "n": 1000,
+      "information": 123.09467976408182,
+      "drift": 0.38214344930231436,
+      "cumulative_drift_by_year": [
+        0.4196249764808273,
+        0.4163902136980202,
+        0.41056868781744027,
+        0.4048940739028202,
+        0.39962909409259956,
+        0.3936653450298074,
+        0.3877175796193974,
+        0.38214344930231436
+      ],
+      "growth_h": 0.39306122448979586,
+      "power_h": 0.26704081632653065,
+      "brownian_growth_crossing": 0.9660628812210279,
+      "brownian_power_crossing": 0.9813439386457402,
+      "note": "Pilot-selected quantities only; held-out evaluation belongs to empirical contributor."
+    },
+    {
+      "source": "/workspace/scratch/dea0b51598a8/round62/simulations/results/pilot_S1_n2000_exact.npz",
+      "n": 2000,
+      "information": 246.68805495748217,
+      "drift": 0.37935602400058155,
+      "cumulative_drift_by_year": [
+        0.42018914195872,
+        0.4141955793021886,
+        0.407515714678222,
+        0.4018083602599003,
+        0.3961218219337027,
+        0.3901589069511565,
+        0.38462185819973777,
+        0.37935602400058155
+      ],
+      "growth_h": 0.3678571428571429,
+      "power_h": 0.3174489795918367,
+      "brownian_growth_crossing": 0.9986478466586514,
+      "brownian_power_crossing": 0.9994490900765864,
+      "note": "Pilot-selected quantities only; held-out evaluation belongs to empirical contributor."
+    }
+  ],
+  "formula_quadrature_checks": [
+    {
+      "h": 0.9,
+      "d": 0.38,
+      "I": 12.3,
+      "alpha": 0.05,
+      "closed_form": 0.2672541572299568,
+      "density_integral": 0.26725415722995666,
+      "absolute_difference": 1.6653345369377348e-16
+    },
+    {
+      "h": 0.4,
+      "d": 0.38,
+      "I": 24.6,
+      "alpha": 0.05,
+      "closed_form": 0.38913802367122846,
+      "density_integral": 0.38913802367122846,
+      "absolute_difference": 0.0
+    },
+    {
+      "h": 0.35,
+      "d": 0.38,
+      "I": 61.7,
+      "alpha": 0.025,
+      "closed_form": 0.7246570478153704,
+      "density_integral": 0.7246570478153705,
+      "absolute_difference": 1.1102230246251565e-16
+    },
+    {
+      "h": 0.5,
+      "d": 0,
+      "I": 100,
+      "alpha": 0.05,
+      "closed_form": 0.049537365326052414,
+      "density_integral": 0.04953736532605243,
+      "absolute_difference": 1.3877787807814457e-17
+    }
+  ]
+}

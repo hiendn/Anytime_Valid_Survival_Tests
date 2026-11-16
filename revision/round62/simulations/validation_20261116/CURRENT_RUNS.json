@@ -1,0 +1,53 @@
+{
+  "date": "2026-11-16",
+  "scope": "Current bounded native-R implementation checks and full saved-record reaggregation; full manuscript simulation grids were not rerun.",
+  "commands": [
+    "Rscript --vanilla revision/round62/simulations/verify_saved_results62.R --output build/verification/native_saved_results.json",
+    "Rscript --vanilla revision/round62/simulations/run_native_r_audit62.R --paths-only --output build/verification/native_r_fixtures_20261116",
+    "Rscript --vanilla revision/round62/simulations/run_tuning_comparison62.R --sample-sizes 100 --pilot 100 --evaluation 400 --large-null 400 --batch 100 --export-subjects --output build/verification/native_primary_checked_20261116",
+    "python revision/round62/simulations/verify_native_primary62.py --input build/verification/native_primary_checked_20261116 --output build/verification/native_primary_same_data.json"
+  ],
+  "checked_source_hashes": {
+    "run_tuning_comparison62.R": "db28d191308ea23abcb5f58bf80d0785041980afccd42b2d1495644fff4fa4ae",
+    "simulation_cli62.R": "856ae383705414cff63e0871c2d36135a16d199e5260cf203dda425d5ea29904",
+    "verify_saved_results62.R": "d924c50a44eeb15655b28c48484565b38584d4543527d8b79186bd4ed1c73e18",
+    "verify_native_primary62.py": "a1a163a94bdb2a5d2200bca48090c83e032e2fe67126004fe913979a57cfec8f"
+  },
+  "temporary_native_primary_output_hashes": {
+    "design_and_validation.json": "f93a3c3023d92a4170cf9aebb37078b1c66cc45c53c2e153bd4fe6569df19512",
+    "evaluation_S1_n100_alternative.csv.gz": "966239c28aa06959ee0d985dddf24454c475f1fa3efe784c59a56eeda3a27472",
+    "evaluation_S1_n100_null.csv.gz": "aa3814cc2d98ea2e0b6a39168a91e8ef6c749658075d6fe4e79e006baebc785d",
+    "evaluation_S2_n100_alternative.csv.gz": "3200464c85b6a47bcb9536fefb8b38c7a1052aca3f932f558faeeb7a8c5a1290",
+    "evaluation_S2_n100_null.csv.gz": "bda97d9a85c133766aa42f2a5407f48e756b5fc0c50e4f5ad5c6f50af4588608",
+    "paired_differences.csv": "2b655a3568944d832035e66047a8860e04d852c30ab6793eb791e9335b263deb",
+    "paired_exact_interval.csv": "01ec86f729855fc746c363364f7557327e92d15dbfe51175e9b444ab114f7586",
+    "pilot_S1_n100_exact.rds": "f69ac34109bb84182700fde87d45c7c82c7bb8ae82c6e0f9849ba9b7cdbf387f",
+    "pilot_S1_n100_interval.rds": "20cce548a11f187f6e9d2267d5427fb675a80365116879d3936cca4bc1d26b2c",
+    "pilot_S2_n100_exact.rds": "e6a8567c2c2397df350c8f9acf7be92cfe5ee6a9024dfecf971f0268527f03a8",
+    "pilot_S2_n100_interval.rds": "c44356d7c1447aedc9e1ce1b63679d49a2265e0ddbf2eb3801a74889630ccfe4",
+    "pilot_curves.csv": "3b7f0185400b460fe0f9992eff4c87ea58d8d7af19ee1eacf3aecd71a9f75523",
+    "runtime.txt": "2b86658f061d12e5024f45ab9b848cf5424ae7c4c5b378ae35210f015df6b788",
+    "seed_ledger.csv": "4db693cdb2fa301a8ac42abf3f915a9782fbdf20d5a62a5f9a20c12b49ba1161",
+    "selected_eta.csv": "73d87fdd2773646fd26ec2de68d6456cac8597c09325f651f07b53689bb3794e",
+    "subjects_S1_n100_phase0_batch1.csv.gz": "81251d893d04ce5b619e02a0c48363c85606fd25799ab25feeeb8e3298b6f5b1",
+    "subjects_S1_n100_phase1_batch1.csv.gz": "99b124cb0a927d97ca2cf9de1387a729f5335c8f5fdd9dd85a987ed978edadbc",
+    "subjects_S1_n100_phase1_batch2.csv.gz": "3c6c426f5b9b46fd3997ad16d7bb79a9e9bf0da822c6a5beb65de3d9c6ad4ff9",
+    "subjects_S1_n100_phase1_batch3.csv.gz": "fffb6777c6edd4f8ee0cd3b21bf8d9f9c1c65345f06f6e6ba4ac46ac19d1c1b0",
+    "subjects_S1_n100_phase1_batch4.csv.gz": "bf01d7461c3ee0c5ad78da9f71979b4847669a89df19a36a715ac159ea8076c7",
+    "subjects_S1_n100_phase2_batch1.csv.gz": "6125ac9d5f3d2951ac22ebfaa13fb00d8918155c2d8c90b2bc24d7df1c300623",
+    "subjects_S1_n100_phase2_batch2.csv.gz": "19457f38663aff83b61077676d4bc37eaba60d6d9f2c88a1d8b8c5793edde098",
+    "subjects_S1_n100_phase2_batch3.csv.gz": "b5ec8b10410237395430422869de25ebb950e444d727c6468f5ac7406e8dc6bd",
+    "subjects_S1_n100_phase2_batch4.csv.gz": "d0bb66cb58142292ecd01d24ed04f0bc98bf9121b0b6823050a01391369f20f1",
+    "subjects_S2_n100_phase0_batch1.csv.gz": "6cd59b5738341e08b4e68d03c3b5299f58ae6b410f975c438cd09a16528b3e55",
+    "subjects_S2_n100_phase1_batch1.csv.gz": "b85924712eafc0b8f6791a2fdbd7637b3dd2230713cc65e7c268c7401b0508c6",
+    "subjects_S2_n100_phase1_batch2.csv.gz": "3887fbaf77e4388de3adf660c5be85511fdd96f9de9e0c13dbdca7bd77e7bffe",
+    "subjects_S2_n100_phase1_batch3.csv.gz": "85b3bcd179ad2bd35dc3fe4a32959730c0b501ca7ddcec22cad112cdcd283025",
+    "subjects_S2_n100_phase1_batch4.csv.gz": "d5b86743c133d8466e05fbeb4e70dbef0eee8198fcbfdb0f8ab54d811ff6569e",
+    "subjects_S2_n100_phase2_batch1.csv.gz": "326fea134ab772e37369f918a225fdc0945824228f76d23e2494f3f951f5404b",
+    "subjects_S2_n100_phase2_batch2.csv.gz": "762315bd12aa8adc2e284881f6358fe88e6039b0ff0f2692768dd2dea93df8ab",
+    "subjects_S2_n100_phase2_batch3.csv.gz": "d9455b974877c0cf3ce97125db3474ddf409fca116507216be3e32b62f552f8d",
+    "subjects_S2_n100_phase2_batch4.csv.gz": "588946c4425e37dcd1545d853d0398ee7c930dd81b4b1539b737536f54bbb917",
+    "summary.csv": "e5f5c74664d31864876c36bb2fadad8cf10f36307d8e4f31d3ddc6a7725574a4"
+  },
+  "temporary_raw_outputs_committed": false
+}

@@ -1,0 +1,37 @@
+{
+  "status": "passed",
+  "command": "Rscript --vanilla Reproduce_Figures.R",
+  "figures": {
+    "cav_evidence62.pdf": {
+      "sha256": "30c9bf89a378b942fc1520f0cf6c33951731ff0b9ffb0f9c6fa83c5b8e84b34f",
+      "bytes": 6070
+    },
+    "gs_calibration61.pdf": {
+      "sha256": "f7f430c8c31a4ffc648024f5cda8623e4923865844d8f476d4066b638f46f18f",
+      "bytes": 14968
+    },
+    "null_comparison_alpha0025.pdf": {
+      "sha256": "e8af2bb4108cb206c4d8cc8b6120b23add44cae469210a9e597946aada9537fd",
+      "bytes": 9916
+    },
+    "null_comparison_alpha005.pdf": {
+      "sha256": "8c1fa1414dcd9d650c5f00264219d615b9658b2f911016839a312227c7602969",
+      "bytes": 9871
+    },
+    "pilot_power_vs_eta62.pdf": {
+      "sha256": "6b4e50625900042eccc9041d4f7969e36103dbc496cba3e90270714fce71a54c",
+      "bytes": 8594
+    },
+    "power_comparison_alpha0025.pdf": {
+      "sha256": "6071a71088a49581fedf75e602f300e8264e8d829a4f3742cf71052f516bab5b",
+      "bytes": 10672
+    },
+    "power_comparison_alpha005.pdf": {
+      "sha256": "6dc073a874787e75c376bc60c36035c5bc0c01505636591be2c931d9b735dad9",
+      "bytes": 10591
+    }
+  },
+  "supplied_publication_figures_preserved": true,
+  "visual_checks": "CAV, power and archived GS figures inspected at enlarged size after spacing fixes; no clipped axis labels or overlapping legends. Plotting style differs from the supplied publication figures.",
+  "data_source": "Frozen current result CSVs; no simulation rerun."
+}

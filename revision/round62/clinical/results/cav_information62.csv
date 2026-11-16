@@ -1,0 +1,4 @@
+q,retained_intervals,omitted_zero_width_negative,comparisons,looks,informative_comparisons,events,informative_events,uninformative_events,informative_GT_capped,informative_PP_zero
+0.1,1477,0,521,95,67,214,130,84,36,34
+0.25,1475,2,329,51,70,214,166,48,26,26
+0.5,1475,2,257,31,63,214,175,39,20,20

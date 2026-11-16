@@ -1,0 +1,1146 @@
+{
+  "repository": "https://github.com/hiendn/Anytime_Valid_Survival_Tests",
+  "commit": "2aa38bfb0a500e6ee98f1c9b426803b5dec6725a",
+  "retrieved_at": "2026-11-16",
+  "retrieval": "GitHub connector read-only",
+  "repository_tree": [
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "952838c324b18d7544f74f6f19fc8a3365ef2026",
+      "size": 190,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/952838c324b18d7544f74f6f19fc8a3365ef2026"
+    },
+    {
+      "path": "Clinical_Figures.R",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e7d394e569bc7b96abc40e8ead42b2089fe548b2",
+      "size": 1238,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/e7d394e569bc7b96abc40e8ead42b2089fe548b2"
+    },
+    {
+      "path": "Export_Data.R",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "817b138095752a15217f96ad2f4fb6246a2d3c59",
+      "size": 653,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/817b138095752a15217f96ad2f4fb6246a2d3c59"
+    },
+    {
+      "path": "MANIFEST.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "415eae335ca8f391b9c7a0e521acffc79a36f2d7",
+      "size": 16730,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/415eae335ca8f391b9c7a0e521acffc79a36f2d7"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8c1210e476fc53a41d91a63d9307b9ef54697b08",
+      "size": 6057,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/8c1210e476fc53a41d91a63d9307b9ef54697b08"
+    },
+    {
+      "path": "Reproduce_Figures.R",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a5b65479361eb5b8ac8980f351740248ce640fc5",
+      "size": 360,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/a5b65479361eb5b8ac8980f351740248ce640fc5"
+    },
+    {
+      "path": "VERIFICATION.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "80e4b489a8c54c2be1043e8b91aa67d958c7ab93",
+      "size": 785,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/80e4b489a8c54c2be1043e8b91aa67d958c7ab93"
+    },
+    {
+      "path": "Verify_Results.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fb29b346cd66817f9597dcbf90101c7f588eba3c",
+      "size": 7270,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/fb29b346cd66817f9597dcbf90101c7f588eba3c"
+    },
+    {
+      "path": "data/GPL-2",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d159169d1050894d3ea3b98e1c965c4058208fe1",
+      "size": 18092,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/d159169d1050894d3ea3b98e1c965c4058208fe1"
+    },
+    {
+      "path": "data/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8e6dbee3b061601574bac5a9feb7484d1f06c8a3",
+      "size": 1000,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/8e6dbee3b061601574bac5a9feb7484d1f06c8a3"
+    },
+    {
+      "path": "data/cav.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4c260fe0e3d42bb0e8d0740ab6ef7d3e18c94819",
+      "size": 159660,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/4c260fe0e3d42bb0e8d0740ab6ef7d3e18c94819"
+    },
+    {
+      "path": "data/psor.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f254e2ea29aae1629e04af0d37dd29dd6f21163f",
+      "size": 13651,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/f254e2ea29aae1629e04af0d37dd29dd6f21163f"
+    },
+    {
+      "path": "figures/referee_cav_evidence.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "30f581627908d6e9b45bf05bf322644bb09735f8",
+      "size": 6200,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/30f581627908d6e9b45bf05bf322644bb09735f8"
+    },
+    {
+      "path": "figures/referee_psa_evidence.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e0c9b6a1130012d03fa63753c99303b57e40e54a",
+      "size": 6042,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/e0c9b6a1130012d03fa63753c99303b57e40e54a"
+    },
+    {
+      "path": "figures/referee_sim_assessment_frequency.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "49736eaf05da55a54ed5e00b489464647e9c4131",
+      "size": 6460,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/49736eaf05da55a54ed5e00b489464647e9c4131"
+    },
+    {
+      "path": "figures/referee_sim_sample_size.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ba212ad7046443a9af841e6e5d404e9b75ac13e7",
+      "size": 10683,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/ba212ad7046443a9af841e6e5d404e9b75ac13e7"
+    },
+    {
+      "path": "main.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "62c3f5a7e554d1cb4a9e5aa8a43a3f3a7aea2aff",
+      "size": 217096,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/62c3f5a7e554d1cb4a9e5aa8a43a3f3a7aea2aff"
+    },
+    {
+      "path": "manuscript.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "411717ed3a1d97d28c140d9e1e00b8624f5f0e83",
+      "size": 643929,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/411717ed3a1d97d28c140d9e1e00b8624f5f0e83"
+    },
+    {
+      "path": "reference/liming_revision/data/application_fixed_margin_updates.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4e40d2d544bae0e50d1f9f931360fc76f2e9ffc1",
+      "size": 339532,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/4e40d2d544bae0e50d1f9f931360fc76f2e9ffc1"
+    },
+    {
+      "path": "reference/liming_revision/data/application_weight_eprocess_paths.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "878b8e3c384334dc64b79c0ffbaac2f96b317052",
+      "size": 188056,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/878b8e3c384334dc64b79c0ffbaac2f96b317052"
+    },
+    {
+      "path": "reference/liming_revision/data/application_weight_summary.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "185e8921af2fc84a1136ba6707956d0c8dcbf742",
+      "size": 5433,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/185e8921af2fc84a1136ba6707956d0c8dcbf742"
+    },
+    {
+      "path": "results/session/referee_2026-10-22/clinical/coefficient_weight_ranges.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5115b81494c09d344232a74969a6c5c63dc88de8",
+      "size": 3598,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/5115b81494c09d344232a74969a6c5c63dc88de8"
+    },
+    {
+      "path": "results/session/referee_2026-10-22/clinical/comparison_counts.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6ce3192fccfd9e9e18a8ec029493f6e461940c5e",
+      "size": 415,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/6ce3192fccfd9e9e18a8ec029493f6e461940c5e"
+    },
+    {
+      "path": "results/session/referee_2026-10-22/clinical/conditional_variances.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9b2e05b6ede9f9af7636ca4b7e080d76a553aadd",
+      "size": 22733,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/9b2e05b6ede9f9af7636ca4b7e080d76a553aadd"
+    },
+    {
+      "path": "results/session/referee_2026-10-22/clinical/independent_path_checks.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "abf01e1dda43ec21d6b0983d56aab0d0ad02e809",
+      "size": 62445,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/abf01e1dda43ec21d6b0983d56aab0d0ad02e809"
+    },
+    {
+      "path": "results/session/referee_2026-10-22/clinical/psa_reference_table_contributions.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "457fcbf3f87f10d5389d5055ec45fe767354fb08",
+      "size": 5938,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/457fcbf3f87f10d5389d5055ec45fe767354fb08"
+    },
+    {
+      "path": "results/session/referee_2026-10-22/clinical/stress/design_and_validation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6286a6c7335545c79d66c00b96ccd3323fcd97db",
+      "size": 2459,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/6286a6c7335545c79d66c00b96ccd3323fcd97db"
+    },
+    {
+      "path": "results/session/referee_2026-10-22/clinical/stress/replicate_results.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc69c2d1ef9c67c95797f093e20a18477128102b",
+      "size": 2403469,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/fc69c2d1ef9c67c95797f093e20a18477128102b"
+    },
+    {
+      "path": "results/session/referee_2026-10-22/clinical/stress/seed_ledger.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "374e79091583d3b5a81fa79863731c8556364c4d",
+      "size": 73813,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/374e79091583d3b5a81fa79863731c8556364c4d"
+    },
+    {
+      "path": "results/session/referee_2026-10-22/clinical/stress/summary.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "09471bd5fd3b3ea0e3229feaa6e5f96cbdefbf28",
+      "size": 1808,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/09471bd5fd3b3ea0e3229feaa6e5f96cbdefbf28"
+    },
+    {
+      "path": "results/session/todo_production_2026-10-15/completion.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6a19aee35a8826ed769b4ee1beb22248ae4a103f",
+      "size": 289,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/6a19aee35a8826ed769b4ee1beb22248ae4a103f"
+    },
+    {
+      "path": "results/session/todo_production_2026-10-15/design.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f856b98ded1265afd1169a69275f2b23865bd15a",
+      "size": 2977,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/f856b98ded1265afd1169a69275f2b23865bd15a"
+    },
+    {
+      "path": "results/session/todo_production_2026-10-15/design_full_precision.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "30c91aa6a874a693eddfeb3678c2fb6e32d7a71c",
+      "size": 4493,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/30c91aa6a874a693eddfeb3678c2fb6e32d7a71c"
+    },
+    {
+      "path": "results/session/todo_production_2026-10-15/frozen_scales.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2a534bb58cc3f08c448bc78089f1d2346c5310bc",
+      "size": 546,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/2a534bb58cc3f08c448bc78089f1d2346c5310bc"
+    },
+    {
+      "path": "results/session/todo_production_2026-10-15/frozen_scales.rds",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c0a56a5857a8b98eaecd00dad47926374db4ac3a",
+      "size": 199,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/c0a56a5857a8b98eaecd00dad47926374db4ac3a"
+    },
+    {
+      "path": "results/session/todo_production_2026-10-15/paired_differences.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa4b47e3b137716bddebe5af18cd9471e8ada3cf",
+      "size": 524456,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/fa4b47e3b137716bddebe5af18cd9471e8ada3cf"
+    },
+    {
+      "path": "results/session/todo_production_2026-10-15/qa_null_calibration.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c9d02324d73a031489170ba77625d7efe36d7b02",
+      "size": 125744,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/c9d02324d73a031489170ba77625d7efe36d7b02"
+    },
+    {
+      "path": "results/session/todo_production_2026-10-15/qa_null_calibration.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d6639ecf8a1f7b93ea21cace4cd1da7733fd040a",
+      "size": 527,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/d6639ecf8a1f7b93ea21cace4cd1da7733fd040a"
+    },
+    {
+      "path": "results/session/todo_production_2026-10-15/seed_ledger.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a427a591ad8267f12588a0fd9afc5e288771624b",
+      "size": 28078,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/a427a591ad8267f12588a0fd9afc5e288771624b"
+    },
+    {
+      "path": "results/session/todo_production_2026-10-15/session-info.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e4dc6c1b685f669a38cc344ba5219c3268ba3d05",
+      "size": 726,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/e4dc6c1b685f669a38cc344ba5219c3268ba3d05"
+    },
+    {
+      "path": "results/session/todo_production_2026-10-15/sim1_score_equivalence.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c69ed284085319c36d7a16b505abe68cf8aed7d0",
+      "size": 2213,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/c69ed284085319c36d7a16b505abe68cf8aed7d0"
+    },
+    {
+      "path": "results/session/todo_production_2026-10-15/summary.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "518197ad224455ea58ca423cebee69bacd31d4a9",
+      "size": 199919,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/518197ad224455ea58ca423cebee69bacd31d4a9"
+    },
+    {
+      "path": "scripts/referee_clinical_diagnostics.R",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eea669ced5ab1d221c02aceba1a37623d59e9103",
+      "size": 7164,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/eea669ced5ab1d221c02aceba1a37623d59e9103"
+    },
+    {
+      "path": "scripts/referee_clinical_stress.R",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b0d40b63e060fc0c7d49973cd20e5f19dc794579",
+      "size": 9208,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/b0d40b63e060fc0c7d49973cd20e5f19dc794579"
+    },
+    {
+      "path": "scripts/referee_sim_figures.R",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "711d823abe8f176f9785107cd0df97555b3b1963",
+      "size": 4907,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/711d823abe8f176f9785107cd0df97555b3b1963"
+    },
+    {
+      "path": "scripts/report_remaining_simulations.R",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dd533ed59d1e068049328ebfd7fd3b8497aa00f7",
+      "size": 14747,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/dd533ed59d1e068049328ebfd7fd3b8497aa00f7"
+    },
+    {
+      "path": "scripts/run_remaining_simulations.R",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f6f017a7cc3adb6d1871187a15f47b505633e12a",
+      "size": 17458,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/f6f017a7cc3adb6d1871187a15f47b505633e12a"
+    },
+    {
+      "path": "scripts/sim1_benchmark.R",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ecd194e8160377e23c3627675d0ca9b6c9190c54",
+      "size": 10085,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/ecd194e8160377e23c3627675d0ca9b6c9190c54"
+    },
+    {
+      "path": "scripts/sim2_comparators.R",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "daa5be828760c82912ea32287d771ce3c7b482e7",
+      "size": 5139,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/daa5be828760c82912ea32287d771ce3c7b482e7"
+    },
+    {
+      "path": "scripts/sim2_kernels.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1ddd749308964708e2c9940169e46b2a48971ecb",
+      "size": 8234,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/1ddd749308964708e2c9940169e46b2a48971ecb"
+    },
+    {
+      "path": "simulations/code/mixed_resolution_figures.R",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b1ee138f9c256efa4cd33c57c563a84742e51394",
+      "size": 4805,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/b1ee138f9c256efa4cd33c57c563a84742e51394"
+    },
+    {
+      "path": "simulations/code/run_covariate_study.R",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c7b539165f0c4dfedfd83b88a0b07901b49f4c6a",
+      "size": 37949,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/c7b539165f0c4dfedfd83b88a0b07901b49f4c6a"
+    },
+    {
+      "path": "simulations/code/run_exact_interval_primary.R",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c432cc2db945eea2dce3defc21f25fbc0b615e4d",
+      "size": 21826,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/c432cc2db945eea2dce3defc21f25fbc0b615e4d"
+    },
+    {
+      "path": "simulations/code/run_practical_battery.R",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "292dfbe91ab3f553a046cdb0ef847162965a7eba",
+      "size": 51388,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/292dfbe91ab3f553a046cdb0ef847162965a7eba"
+    },
+    {
+      "path": "simulations/code/run_real_data_applications.R",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8097ee0fbb28e1a104c20630f32e2cae5759bf42",
+      "size": 35162,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/8097ee0fbb28e1a104c20630f32e2cae5759bf42"
+    },
+    {
+      "path": "simulations/code/simulation_config.R",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "18b50ef2301cd619edf50505eddbe3991e9e825c",
+      "size": 471,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/18b50ef2301cd619edf50505eddbe3991e9e825c"
+    },
+    {
+      "path": "simulations/code/simulation_core.R",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1d5c19b1467f94df35f56297451a38c7dc1a4983",
+      "size": 28320,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/1d5c19b1467f94df35f56297451a38c7dc1a4983"
+    },
+    {
+      "path": "simulations/code/simulation_kernels.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ed4c9bd90555f85e1a02b282bcb859438b74905",
+      "size": 8998,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/2ed4c9bd90555f85e1a02b282bcb859438b74905"
+    },
+    {
+      "path": "simulations/code/validate_mixed_results.R",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ae49e3213e419f2b0f13fee2057d8fb29761c9c",
+      "size": 7216,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/2ae49e3213e419f2b0f13fee2057d8fb29761c9c"
+    },
+    {
+      "path": "simulations/results/application_eprocess_paths.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b2b54a6705be0c1ee7ec4113cff3b2b3d8571c98",
+      "size": 30781,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/b2b54a6705be0c1ee7ec4113cff3b2b3d8571c98"
+    },
+    {
+      "path": "simulations/results/application_fixed_margin_updates.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4e40d2d544bae0e50d1f9f931360fc76f2e9ffc1",
+      "size": 339532,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/4e40d2d544bae0e50d1f9f931360fc76f2e9ffc1"
+    },
+    {
+      "path": "simulations/results/application_summary.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "90c91653d884d536bde334e0bf08b1e01eaf6cb2",
+      "size": 2473,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/90c91653d884d536bde334e0bf08b1e01eaf6cb2"
+    },
+    {
+      "path": "simulations/results/application_validation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2c570c0b00a90ce8134fbe47787b92a4c5b31393",
+      "size": 4841,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/2c570c0b00a90ce8134fbe47787b92a4c5b31393"
+    },
+    {
+      "path": "simulations/results/application_weight_eprocess_paths.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "878b8e3c384334dc64b79c0ffbaac2f96b317052",
+      "size": 188056,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/878b8e3c384334dc64b79c0ffbaac2f96b317052"
+    },
+    {
+      "path": "simulations/results/application_weight_summary.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "185e8921af2fc84a1136ba6707956d0c8dcbf742",
+      "size": 5433,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/185e8921af2fc84a1136ba6707956d0c8dcbf742"
+    },
+    {
+      "path": "simulations/results/baseline_eta_calibration.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6987fd2ba73a942c1e82eb95a2d1e99b27af1b66",
+      "size": 10304,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/6987fd2ba73a942c1e82eb95a2d1e99b27af1b66"
+    },
+    {
+      "path": "simulations/results/covariate_characteristics.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b37f6a4bd5783ec200a2630c314552a60a3e281c",
+      "size": 1630,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/b37f6a4bd5783ec200a2630c314552a60a3e281c"
+    },
+    {
+      "path": "simulations/results/covariate_designs.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "55348c0f3b1b34eadea2f65cd773111c8eb09002",
+      "size": 4709,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/55348c0f3b1b34eadea2f65cd773111c8eb09002"
+    },
+    {
+      "path": "simulations/results/covariate_eta_calibration.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d7ce868b23196b88f2d39eb0fb80a8821050ce8c",
+      "size": 34522,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/d7ce868b23196b88f2d39eb0fb80a8821050ce8c"
+    },
+    {
+      "path": "simulations/results/covariate_stratification.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc1bb12a967666005931b7e933a51a459afee9b0",
+      "size": 11695,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/fc1bb12a967666005931b7e933a51a459afee9b0"
+    },
+    {
+      "path": "simulations/results/covariate_validation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "091878e09f9467ca41251f8d0be5aca898581f7f",
+      "size": 13821,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/091878e09f9467ca41251f8d0be5aca898581f7f"
+    },
+    {
+      "path": "simulations/results/design_sensitivity.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2dda535562d1aa60e405306dfd60cababed9f052",
+      "size": 66888,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/2dda535562d1aa60e405306dfd60cababed9f052"
+    },
+    {
+      "path": "simulations/results/effect_tilt_eta_calibration.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "499d32745c4f349f818fa89e4ac263094da06775",
+      "size": 232040,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/499d32745c4f349f818fa89e4ac263094da06775"
+    },
+    {
+      "path": "simulations/results/effect_tilt_sensitivity.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a9e96f861680e025215fa2bb37db21600c17199d",
+      "size": 20416,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/a9e96f861680e025215fa2bb37db21600c17199d"
+    },
+    {
+      "path": "simulations/results/eta_calibration.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5d0198892a25e860db910e1134a94587d3d115db",
+      "size": 318304,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/5d0198892a25e860db910e1134a94587d3d115db"
+    },
+    {
+      "path": "simulations/results/expanded_primary.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fb720fc1918d38827e2d8d52ec980b4e8ba22a48",
+      "size": 33063,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/fb720fc1918d38827e2d8d52ec980b4e8ba22a48"
+    },
+    {
+      "path": "simulations/results/expanded_primary_eta_calibration.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "639c87a6a7c61d0cb60739d89b114bc1b844774c",
+      "size": 83355,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/639c87a6a7c61d0cb60739d89b114bc1b844774c"
+    },
+    {
+      "path": "simulations/results/expanded_validation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2796887e21528ece8c8ef2da4e3f7d846c1005ff",
+      "size": 5031,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/2796887e21528ece8c8ef2da4e3f7d846c1005ff"
+    },
+    {
+      "path": "simulations/results/mixed_resolution_eta_calibration.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7ee91e0384d4460101259ad86c51c4d1c475c8b8",
+      "size": 357473,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/7ee91e0384d4460101259ad86c51c4d1c475c8b8"
+    },
+    {
+      "path": "simulations/results/mixed_resolution_example_paths.rds",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "828d3a5874f9391a10f96edf34aed056e0f3fcf2",
+      "size": 94696,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/828d3a5874f9391a10f96edf34aed056e0f3fcf2"
+    },
+    {
+      "path": "simulations/results/mixed_resolution_observation_mix.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3c5a90ad096dd26be412c3164e064eb5e12586bc",
+      "size": 6779,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/3c5a90ad096dd26be412c3164e064eb5e12586bc"
+    },
+    {
+      "path": "simulations/results/mixed_resolution_paired_differences.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b0ed518602e67383a32c9106a5da2ca4be5e4018",
+      "size": 16005,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/b0ed518602e67383a32c9106a5da2ca4be5e4018"
+    },
+    {
+      "path": "simulations/results/mixed_resolution_summary.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a35390e354274e2ae9cf3ee56fb0b9eadd2d4493",
+      "size": 192085,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/a35390e354274e2ae9cf3ee56fb0b9eadd2d4493"
+    },
+    {
+      "path": "simulations/results/mixed_resolution_validation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f63026575e841c59afec41b5cfefc3c786054619",
+      "size": 9188,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/f63026575e841c59afec41b5cfefc3c786054619"
+    },
+    {
+      "path": "simulations/results/paired_power_differences.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ef5aeaa1db0ed370cb517da20cd9d923cdcff56b",
+      "size": 9915,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/ef5aeaa1db0ed370cb517da20cd9d923cdcff56b"
+    },
+    {
+      "path": "simulations/results/paired_power_differences_full.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ef5aeaa1db0ed370cb517da20cd9d923cdcff56b",
+      "size": 9915,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/ef5aeaa1db0ed370cb517da20cd9d923cdcff56b"
+    },
+    {
+      "path": "simulations/results/panel_designs.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0dc84a8fd303f020c833d38886409e3056f76d33",
+      "size": 53746,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/0dc84a8fd303f020c833d38886409e3056f76d33"
+    },
+    {
+      "path": "simulations/results/practical_completion.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a0c4ab8448e5a6298388797d72c13bbc92901186",
+      "size": 2726,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/a0c4ab8448e5a6298388797d72c13bbc92901186"
+    },
+    {
+      "path": "simulations/results/scenario_characteristics.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "19776dc4ed3ce505d4f90ed1c5e4c5d60059d473",
+      "size": 5023,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/19776dc4ed3ce505d4f90ed1c5e4c5d60059d473"
+    },
+    {
+      "path": "simulations/results/simulation_summary.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bc49b0cfde767dff1a8c89d4e62798387613dd8f",
+      "size": 167567,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/bc49b0cfde767dff1a8c89d4e62798387613dd8f"
+    },
+    {
+      "path": "simulations/results/two_scheme_weight_battery.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c3cf976563a7fbea6241620f9b8913450148155b",
+      "size": 96315,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/c3cf976563a7fbea6241620f9b8913450148155b"
+    },
+    {
+      "path": "simulations/results/two_scheme_weight_eta_calibration.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "33c6459aafb7833071d75a195c2bf08ccef17a7c",
+      "size": 1179502,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/33c6459aafb7833071d75a195c2bf08ccef17a7c"
+    },
+    {
+      "path": "simulations/results/validation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "53c1cc4194bc2131d7b4aad954d85725633c5cc5",
+      "size": 21683,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/53c1cc4194bc2131d7b4aad954d85725633c5cc5"
+    },
+    {
+      "path": "simulations/results/visit_frequency.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3947f7a3960e6d79cb2094882abdefec30c66c67",
+      "size": 25116,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/3947f7a3960e6d79cb2094882abdefec30c66c67"
+    },
+    {
+      "path": "simulations/results/weight_battery.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eb4500261048eee3644a3c2af3f88fce6b8f3ff6",
+      "size": 23928,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/eb4500261048eee3644a3c2af3f88fce6b8f3ff6"
+    },
+    {
+      "path": "simulations/results/weight_battery_null.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "730cf1f73db0fe4f547538375b7ce19481efdaf5",
+      "size": 24308,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/730cf1f73db0fe4f547538375b7ce19481efdaf5"
+    },
+    {
+      "path": "tests/session/test-sim1.R",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2637fc6d76d3b1ac5fd775a671cfa5260caa5d57",
+      "size": 6738,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/2637fc6d76d3b1ac5fd775a671cfa5260caa5d57"
+    },
+    {
+      "path": "tests/session/test-sim2.R",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0883f4eb663afdcebc4eaf0d0fe133aa4576d3ec",
+      "size": 5108,
+      "url": "https://api.github.com/repos/hiendn/Anytime_Valid_Survival_Tests/git/blobs/0883f4eb663afdcebc4eaf0d0fe133aa4576d3ec"
+    }
+  ],
+  "recovered_files": [
+    {
+      "path": "Clinical_Figures.R",
+      "bytes": 1238,
+      "git_blob_sha": "e7d394e569bc7b96abc40e8ead42b2089fe548b2",
+      "expected_git_blob_sha": "e7d394e569bc7b96abc40e8ead42b2089fe548b2",
+      "matches": true,
+      "sha256": "d4ef03685a063fef3cbd609fd962b50776f8dc19ebf9b925516788dc6bf93dfc"
+    },
+    {
+      "path": "Export_Data.R",
+      "bytes": 653,
+      "git_blob_sha": "817b138095752a15217f96ad2f4fb6246a2d3c59",
+      "expected_git_blob_sha": "817b138095752a15217f96ad2f4fb6246a2d3c59",
+      "matches": true,
+      "sha256": "182cc2de40ff0d5a5ac00f75e4e2a1868fa50fa9d20ca2b6d1aa551191949d5e"
+    },
+    {
+      "path": "MANIFEST.json",
+      "bytes": 16730,
+      "git_blob_sha": "415eae335ca8f391b9c7a0e521acffc79a36f2d7",
+      "expected_git_blob_sha": "415eae335ca8f391b9c7a0e521acffc79a36f2d7",
+      "matches": true,
+      "sha256": "eabae6dee3734ebae0c8a8239ad4f4ef4fd2790eae7d36c1317c9bb8e8c28beb"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6057,
+      "git_blob_sha": "8c1210e476fc53a41d91a63d9307b9ef54697b08",
+      "expected_git_blob_sha": "8c1210e476fc53a41d91a63d9307b9ef54697b08",
+      "matches": true,
+      "sha256": "d47f95e4aa9236c6f9870aa9aed0c894a5ddc53c7452692502891d06b108444c"
+    },
+    {
+      "path": "Reproduce_Figures.R",
+      "bytes": 360,
+      "git_blob_sha": "a5b65479361eb5b8ac8980f351740248ce640fc5",
+      "expected_git_blob_sha": "a5b65479361eb5b8ac8980f351740248ce640fc5",
+      "matches": true,
+      "sha256": "eb576e1e16c1d3d04885af33a1830b933f1dfff7cf50d73a70148053d46680ec"
+    },
+    {
+      "path": "VERIFICATION.json",
+      "bytes": 785,
+      "git_blob_sha": "80e4b489a8c54c2be1043e8b91aa67d958c7ab93",
+      "expected_git_blob_sha": "80e4b489a8c54c2be1043e8b91aa67d958c7ab93",
+      "matches": true,
+      "sha256": "549f999bfb8e15bf4873b437133a68d341c4e0139bd406a1a6138fb7051d3a90"
+    },
+    {
+      "path": "Verify_Results.py",
+      "bytes": 7270,
+      "git_blob_sha": "fb29b346cd66817f9597dcbf90101c7f588eba3c",
+      "expected_git_blob_sha": "fb29b346cd66817f9597dcbf90101c7f588eba3c",
+      "matches": true,
+      "sha256": "68818929f9a329b52027df9e41506880a1e149a617a6de4db19e1f94cc2d288c"
+    },
+    {
+      "path": "results/session/referee_2026-10-22/clinical/stress/design_and_validation.json",
+      "bytes": 2459,
+      "git_blob_sha": "6286a6c7335545c79d66c00b96ccd3323fcd97db",
+      "expected_git_blob_sha": "6286a6c7335545c79d66c00b96ccd3323fcd97db",
+      "matches": true,
+      "sha256": "e6d619fbba0bc1f466e6740f07b4d24a72a2344389feb30e62c58fdb44d127cf"
+    },
+    {
+      "path": "results/session/referee_2026-10-22/clinical/stress/summary.csv",
+      "bytes": 1808,
+      "git_blob_sha": "09471bd5fd3b3ea0e3229feaa6e5f96cbdefbf28",
+      "expected_git_blob_sha": "09471bd5fd3b3ea0e3229feaa6e5f96cbdefbf28",
+      "matches": true,
+      "sha256": "1754be8bfb8c9e7c29563ea00080bb501cbc03b76bcc3977e49b8b2c028557e3"
+    },
+    {
+      "path": "results/session/todo_production_2026-10-15/design_full_precision.json",
+      "bytes": 4493,
+      "git_blob_sha": "30c91aa6a874a693eddfeb3678c2fb6e32d7a71c",
+      "expected_git_blob_sha": "30c91aa6a874a693eddfeb3678c2fb6e32d7a71c",
+      "matches": true,
+      "sha256": "4e2b1904d06ec4a799e8d2d73d71a2ac0be711c9a12b153e1d90141a455af0e5"
+    },
+    {
+      "path": "results/session/todo_production_2026-10-15/frozen_scales.csv",
+      "bytes": 546,
+      "git_blob_sha": "2a534bb58cc3f08c448bc78089f1d2346c5310bc",
+      "expected_git_blob_sha": "2a534bb58cc3f08c448bc78089f1d2346c5310bc",
+      "matches": true,
+      "sha256": "309a9a934a3190f37f7f69c33bb3131eb9a0794527bf25083e15313371bde5ca"
+    },
+    {
+      "path": "results/session/todo_production_2026-10-15/qa_null_calibration.csv",
+      "bytes": 125744,
+      "git_blob_sha": "c9d02324d73a031489170ba77625d7efe36d7b02",
+      "expected_git_blob_sha": "c9d02324d73a031489170ba77625d7efe36d7b02",
+      "matches": true,
+      "sha256": "47c5caf788562bf4ef998e1729455a023388a3d7a1bb47e24c5beb1511fb078d"
+    },
+    {
+      "path": "results/session/todo_production_2026-10-15/summary.csv",
+      "bytes": 199919,
+      "git_blob_sha": "518197ad224455ea58ca423cebee69bacd31d4a9",
+      "expected_git_blob_sha": "518197ad224455ea58ca423cebee69bacd31d4a9",
+      "matches": true,
+      "sha256": "64110e46cef2422d1935c09921069eb7c839fb2ae7f3cfb77e7fcbc5f3b59ea1"
+    },
+    {
+      "path": "scripts/referee_clinical_diagnostics.R",
+      "bytes": 7164,
+      "git_blob_sha": "eea669ced5ab1d221c02aceba1a37623d59e9103",
+      "expected_git_blob_sha": "eea669ced5ab1d221c02aceba1a37623d59e9103",
+      "matches": true,
+      "sha256": "a18ebfc1e8c314d0de0d207b4746b4db88b508f0772b33a5b8d79c87199ceb4a"
+    },
+    {
+      "path": "scripts/referee_clinical_stress.R",
+      "bytes": 9208,
+      "git_blob_sha": "b0d40b63e060fc0c7d49973cd20e5f19dc794579",
+      "expected_git_blob_sha": "b0d40b63e060fc0c7d49973cd20e5f19dc794579",
+      "matches": true,
+      "sha256": "86b2f2504d4222ca4299972f661dd83e320e2ce80d83b22fb373d3682f6e00b7"
+    },
+    {
+      "path": "scripts/referee_sim_figures.R",
+      "bytes": 4907,
+      "git_blob_sha": "711d823abe8f176f9785107cd0df97555b3b1963",
+      "expected_git_blob_sha": "711d823abe8f176f9785107cd0df97555b3b1963",
+      "matches": true,
+      "sha256": "d8be3818789c328ddc67d6e7441b71ddfd0972e4381945d88ca8c31634a8e360"
+    },
+    {
+      "path": "scripts/report_remaining_simulations.R",
+      "bytes": 14747,
+      "git_blob_sha": "dd533ed59d1e068049328ebfd7fd3b8497aa00f7",
+      "expected_git_blob_sha": "dd533ed59d1e068049328ebfd7fd3b8497aa00f7",
+      "matches": true,
+      "sha256": "e1f99940d19479ffe2b08d3dd82284c984670eff3c80f67ae8e269890c9e930b"
+    },
+    {
+      "path": "scripts/run_remaining_simulations.R",
+      "bytes": 17458,
+      "git_blob_sha": "f6f017a7cc3adb6d1871187a15f47b505633e12a",
+      "expected_git_blob_sha": "f6f017a7cc3adb6d1871187a15f47b505633e12a",
+      "matches": true,
+      "sha256": "0d134f4a5aa6990f7fac1fcecdd0baa0a1a2b4f20ae4ced0c744ab37858e4530"
+    },
+    {
+      "path": "scripts/sim1_benchmark.R",
+      "bytes": 10085,
+      "git_blob_sha": "ecd194e8160377e23c3627675d0ca9b6c9190c54",
+      "expected_git_blob_sha": "ecd194e8160377e23c3627675d0ca9b6c9190c54",
+      "matches": true,
+      "sha256": "1c77ddcb2f49d5446329c877bdbd59f30996f3c5c7b216be63d5c84e921c1168"
+    },
+    {
+      "path": "scripts/sim2_comparators.R",
+      "bytes": 5139,
+      "git_blob_sha": "daa5be828760c82912ea32287d771ce3c7b482e7",
+      "expected_git_blob_sha": "daa5be828760c82912ea32287d771ce3c7b482e7",
+      "matches": true,
+      "sha256": "1503c3eee57b47a0f9cd6683af383892323e29be5509749d8e68e14c3878edbc"
+    },
+    {
+      "path": "scripts/sim2_kernels.cpp",
+      "bytes": 8234,
+      "git_blob_sha": "1ddd749308964708e2c9940169e46b2a48971ecb",
+      "expected_git_blob_sha": "1ddd749308964708e2c9940169e46b2a48971ecb",
+      "matches": true,
+      "sha256": "1cf17410945c5795365716033b35a77e32360ced02d5ae13f6498b90b7037cd4"
+    },
+    {
+      "path": "simulations/code/mixed_resolution_figures.R",
+      "bytes": 4805,
+      "git_blob_sha": "b1ee138f9c256efa4cd33c57c563a84742e51394",
+      "expected_git_blob_sha": "b1ee138f9c256efa4cd33c57c563a84742e51394",
+      "matches": true,
+      "sha256": "3f9e6f3e6765b3a601c97fc7e33f973044380dc147ec794cfa0247f6f2928149"
+    },
+    {
+      "path": "simulations/code/run_covariate_study.R",
+      "bytes": 37949,
+      "git_blob_sha": "c7b539165f0c4dfedfd83b88a0b07901b49f4c6a",
+      "expected_git_blob_sha": "c7b539165f0c4dfedfd83b88a0b07901b49f4c6a",
+      "matches": true,
+      "sha256": "992052d0447369ff2b86da00154393abf494ffbfd2e1ef8702112afa594839ea"
+    },
+    {
+      "path": "simulations/code/run_exact_interval_primary.R",
+      "bytes": 21826,
+      "git_blob_sha": "c432cc2db945eea2dce3defc21f25fbc0b615e4d",
+      "expected_git_blob_sha": "c432cc2db945eea2dce3defc21f25fbc0b615e4d",
+      "matches": true,
+      "sha256": "80d52272db576489e62e197d524171109f0c5c5bcb024cae6d90b768541e4d49"
+    },
+    {
+      "path": "simulations/code/run_practical_battery.R",
+      "bytes": 51388,
+      "git_blob_sha": "292dfbe91ab3f553a046cdb0ef847162965a7eba",
+      "expected_git_blob_sha": "292dfbe91ab3f553a046cdb0ef847162965a7eba",
+      "matches": true,
+      "sha256": "9c35cf4b7ec9d1fe3817bc214b0b1148b82ad5bd42a9c10f538c027ef0d088e8"
+    },
+    {
+      "path": "simulations/code/run_real_data_applications.R",
+      "bytes": 35162,
+      "git_blob_sha": "8097ee0fbb28e1a104c20630f32e2cae5759bf42",
+      "expected_git_blob_sha": "8097ee0fbb28e1a104c20630f32e2cae5759bf42",
+      "matches": true,
+      "sha256": "87f05cb2b02baeb1bc87abc172068289dc68091499d62a2cfdb5ca640338c606"
+    },
+    {
+      "path": "simulations/code/simulation_config.R",
+      "bytes": 471,
+      "git_blob_sha": "18b50ef2301cd619edf50505eddbe3991e9e825c",
+      "expected_git_blob_sha": "18b50ef2301cd619edf50505eddbe3991e9e825c",
+      "matches": true,
+      "sha256": "927137824ae2a2eec7fdad931995d378a04113a69007131dab4de27a42d41328"
+    },
+    {
+      "path": "simulations/code/simulation_core.R",
+      "bytes": 28320,
+      "git_blob_sha": "1d5c19b1467f94df35f56297451a38c7dc1a4983",
+      "expected_git_blob_sha": "1d5c19b1467f94df35f56297451a38c7dc1a4983",
+      "matches": true,
+      "sha256": "db1336974759acefa7d8f30dccf3492952c318d698e36e8601ebed66f51e2ea6"
+    },
+    {
+      "path": "simulations/code/simulation_kernels.cpp",
+      "bytes": 8998,
+      "git_blob_sha": "2ed4c9bd90555f85e1a02b282bcb859438b74905",
+      "expected_git_blob_sha": "2ed4c9bd90555f85e1a02b282bcb859438b74905",
+      "matches": true,
+      "sha256": "4c8e7440929c2425a79c119448be6d836d5c4a869d361a8dfed925de065bd423"
+    },
+    {
+      "path": "simulations/code/validate_mixed_results.R",
+      "bytes": 7216,
+      "git_blob_sha": "2ae49e3213e419f2b0f13fee2057d8fb29761c9c",
+      "expected_git_blob_sha": "2ae49e3213e419f2b0f13fee2057d8fb29761c9c",
+      "matches": true,
+      "sha256": "68a9785d1b1380d04e0b8f474b98dde3b610eff4e8473ad8dd5a136e525ea32a"
+    },
+    {
+      "path": "simulations/results/baseline_eta_calibration.csv",
+      "bytes": 10304,
+      "git_blob_sha": "6987fd2ba73a942c1e82eb95a2d1e99b27af1b66",
+      "expected_git_blob_sha": "6987fd2ba73a942c1e82eb95a2d1e99b27af1b66",
+      "matches": true,
+      "sha256": "2c8332d0930424ebfb2d6ea864b97d25a4e9dd0502ab4fb1095274e7138cb815"
+    },
+    {
+      "path": "simulations/results/covariate_stratification.csv",
+      "bytes": 11695,
+      "git_blob_sha": "fc1bb12a967666005931b7e933a51a459afee9b0",
+      "expected_git_blob_sha": "fc1bb12a967666005931b7e933a51a459afee9b0",
+      "matches": true,
+      "sha256": "b86b8cc8a74bea2211bca926dfd16b440807ada07949f8f17a30fb706aff092f"
+    },
+    {
+      "path": "simulations/results/design_sensitivity.csv",
+      "bytes": 66888,
+      "git_blob_sha": "2dda535562d1aa60e405306dfd60cababed9f052",
+      "expected_git_blob_sha": "2dda535562d1aa60e405306dfd60cababed9f052",
+      "matches": true,
+      "sha256": "2ddd40dec470097435877d93e9030d832b30cbdfe2cc0bf3d5a1a48e216e1597"
+    },
+    {
+      "path": "simulations/results/effect_tilt_sensitivity.csv",
+      "bytes": 20416,
+      "git_blob_sha": "a9e96f861680e025215fa2bb37db21600c17199d",
+      "expected_git_blob_sha": "a9e96f861680e025215fa2bb37db21600c17199d",
+      "matches": true,
+      "sha256": "3f30cc6ecf771077421a8414f331ebb72e8c859e792c4b54869f3679fbc73d5f"
+    },
+    {
+      "path": "simulations/results/expanded_primary.csv",
+      "bytes": 33063,
+      "git_blob_sha": "fb720fc1918d38827e2d8d52ec980b4e8ba22a48",
+      "expected_git_blob_sha": "fb720fc1918d38827e2d8d52ec980b4e8ba22a48",
+      "matches": true,
+      "sha256": "283d18dd5bed9c5e555ee866af8002a30ba4d2d156bf764004c9f7bc7af45169"
+    },
+    {
+      "path": "simulations/results/expanded_primary_eta_calibration.csv",
+      "bytes": 83355,
+      "git_blob_sha": "639c87a6a7c61d0cb60739d89b114bc1b844774c",
+      "expected_git_blob_sha": "639c87a6a7c61d0cb60739d89b114bc1b844774c",
+      "matches": true,
+      "sha256": "cc2b79ead566c89b05762f1d90f6ea69f852a90642a251d2890128c62cac032f"
+    },
+    {
+      "path": "simulations/results/expanded_validation.json",
+      "bytes": 5031,
+      "git_blob_sha": "2796887e21528ece8c8ef2da4e3f7d846c1005ff",
+      "expected_git_blob_sha": "2796887e21528ece8c8ef2da4e3f7d846c1005ff",
+      "matches": true,
+      "sha256": "cbf8f5fdb37437ede80995b36541e002fc5f6187fdbe18af54e3822a8fa44660"
+    },
+    {
+      "path": "simulations/results/mixed_resolution_paired_differences.csv",
+      "bytes": 16005,
+      "git_blob_sha": "b0ed518602e67383a32c9106a5da2ca4be5e4018",
+      "expected_git_blob_sha": "b0ed518602e67383a32c9106a5da2ca4be5e4018",
+      "matches": true,
+      "sha256": "8ed7b3a2232c9efe7eeb0cd6952001f0a0c579fdfba692047ba3cb3a59a9086f"
+    },
+    {
+      "path": "simulations/results/mixed_resolution_summary.csv",
+      "bytes": 192085,
+      "git_blob_sha": "a35390e354274e2ae9cf3ee56fb0b9eadd2d4493",
+      "expected_git_blob_sha": "a35390e354274e2ae9cf3ee56fb0b9eadd2d4493",
+      "matches": true,
+      "sha256": "5c6bf5d30f2d7f6323a779290c7844ed812ff72171fc580c26c04819d1f6c139"
+    },
+    {
+      "path": "simulations/results/scenario_characteristics.csv",
+      "bytes": 5023,
+      "git_blob_sha": "19776dc4ed3ce505d4f90ed1c5e4c5d60059d473",
+      "expected_git_blob_sha": "19776dc4ed3ce505d4f90ed1c5e4c5d60059d473",
+      "matches": true,
+      "sha256": "f5a252ec193cb9348f5057e2449c7537bb91829019b46c234add847f623b70ed"
+    },
+    {
+      "path": "simulations/results/two_scheme_weight_battery.csv",
+      "bytes": 96315,
+      "git_blob_sha": "c3cf976563a7fbea6241620f9b8913450148155b",
+      "expected_git_blob_sha": "c3cf976563a7fbea6241620f9b8913450148155b",
+      "matches": true,
+      "sha256": "bee8e71fac04ca1d54a2085afcdf975271ca13c562c7e6b15265967cd656ecca"
+    },
+    {
+      "path": "simulations/results/visit_frequency.csv",
+      "bytes": 25116,
+      "git_blob_sha": "3947f7a3960e6d79cb2094882abdefec30c66c67",
+      "expected_git_blob_sha": "3947f7a3960e6d79cb2094882abdefec30c66c67",
+      "matches": true,
+      "sha256": "85046d932ad3bcc9fd6b3c00c40479e5d49dc38776cde0d433670fde9b8ad964"
+    },
+    {
+      "path": "tests/session/test-sim1.R",
+      "bytes": 6738,
+      "git_blob_sha": "2637fc6d76d3b1ac5fd775a671cfa5260caa5d57",
+      "expected_git_blob_sha": "2637fc6d76d3b1ac5fd775a671cfa5260caa5d57",
+      "matches": true,
+      "sha256": "ab3fdb5631597f2eca621f4860f7e81a23d9b7eda1d7cbd5090e5df9f3c26868"
+    },
+    {
+      "path": "tests/session/test-sim2.R",
+      "bytes": 5108,
+      "git_blob_sha": "0883f4eb663afdcebc4eaf0d0fe133aa4576d3ec",
+      "expected_git_blob_sha": "0883f4eb663afdcebc4eaf0d0fe133aa4576d3ec",
+      "matches": true,
+      "sha256": "13dcdb0c2f91734b7521ba1d04c4bc58d99f68b7ac0ffb1a9144be928de2fbf9"
+    }
+  ]
+}

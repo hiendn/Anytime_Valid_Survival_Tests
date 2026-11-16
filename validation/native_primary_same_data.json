@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "scope": "Independent Python checks on exactly the exported native-R pilot and held-out subject records; no same-seed cross-language RNG assumption.",
+  "method_replicate_outcomes": 51200,
+  "pilot_design_cells": 4,
+  "selected_rows": 16,
+  "complete_exported_seed_batches": 18,
+  "unique_native_phase_batch_seeds": true,
+  "maximum_terminal_loge_error": 3.8813396940895473e-13,
+  "maximum_pilot_curve_error": 1.1901590823981678e-13,
+  "maximum_frozen_gs_scalar_error": 0.0,
+  "all_rejection_and_stop_decisions_identical": true,
+  "all_growth_power_selections_identical": true,
+  "R_runtime": "R version 4.4.0 (2024-04-24)",
+  "native_driver_sha256": "db28d191308ea23abcb5f58bf80d0785041980afccd42b2d1495644fff4fa4ae",
+  "checker_sha256": "6feffc70b1bae17d7e0d60dfcabf50b36f55cdf589eda4e3dd615ab971864f44"
+}
