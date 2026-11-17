@@ -1,0 +1,81 @@
+{
+  "scope": "Exact string-preserving row/column subsets of checked frozen CSV results; no simulated value, probability, MCSE or evidence value is recomputed or rounded.",
+  "files": {
+    "primary_comparison.csv": {
+      "source": "revision/round62/simulations/results/summary.csv",
+      "source_sha256": "ab1061791d05f7a06087da9f32d06e3069b34ee588ef8032993a11cb378f4b93",
+      "selection": "procedure in E_growth,E_power,GS,Fixed",
+      "columns": [
+        "scenario",
+        "n",
+        "scheme",
+        "truth",
+        "alpha",
+        "procedure",
+        "replicates",
+        "crossings",
+        "probability",
+        "mcse"
+      ],
+      "rows": 320,
+      "sha256": "b2b4bc8ab4c11458cb0a961f6ab0ccf22e7e8c7415af1b05bd9ca40e6ce5e6bd",
+      "bytes": 23565
+    },
+    "pilot_curves.csv": {
+      "source": "revision/round62/simulations/results/pilot_curves.csv",
+      "source_sha256": "395f560ff2cd33a7a16816b79dbb81b331eeb228b124a18b9680af74383dcfd9",
+      "selection": "n in 100,200 and alpha=0.05",
+      "columns": [
+        "scenario",
+        "n",
+        "scheme",
+        "alpha",
+        "eta",
+        "mean_terminal_loge",
+        "crossing_probability",
+        "selected_growth",
+        "selected_power"
+      ],
+      "rows": 400,
+      "sha256": "17a4df371ef0c0578a42a4085facc72f2a632542eaf8a5a804de7dc3c8d7a11e",
+      "bytes": 30908
+    },
+    "gs_calibration.csv": {
+      "source": "revision/round61/work/gs_calibration61/final_verified_results/summary.csv",
+      "source_sha256": "482d5f0e5bab506a49a65333e83f1c3e628f17facba30c899d115bf34b3c51bc",
+      "selection": "truth=Alternative; all five procedures",
+      "columns": [
+        "scenario",
+        "n",
+        "scheme",
+        "truth",
+        "procedure",
+        "replicates",
+        "rejection_probability",
+        "mcse",
+        "mean_capped_stop",
+        "mean_capped_stop_mcse"
+      ],
+      "rows": 100,
+      "sha256": "e75145e34b5e16a7587867e688b67cb56b328e502d28c6d22d3c048631a0c30c",
+      "bytes": 9161
+    },
+    "cav_evidence.csv": {
+      "source": "revision/round62/clinical/results/cav_revised_paths62.csv",
+      "source_sha256": "a6a055b29959f5b911b651dc483e0a78537bb955a9f0c47dd58564eae6a81b4a",
+      "selection": "q=0.25, floor=0.5, delay_death=False; all six profiles",
+      "columns": [
+        "weight",
+        "look_time",
+        "log_e",
+        "e",
+        "q",
+        "floor",
+        "delay_death"
+      ],
+      "rows": 306,
+      "sha256": "b852657d29fa9b03be3900f1fe8a87338db2d58e2631f433fca7f6351ee3e86b",
+      "bytes": 18544
+    }
+  }
+}

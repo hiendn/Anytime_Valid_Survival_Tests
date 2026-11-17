@@ -1,96 +1,50 @@
-\ifdefined\pdfminorversion
-  \pdfminorversion=7
-\fi
-\documentclass[12pt]{article}
-
-\usepackage[a4paper,margin=1in]{geometry}
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage{lmodern}
-\usepackage{microtype}
-\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
-\usepackage{booktabs,tabularx,array,multirow}
-\usepackage{longtable}
-\usepackage{graphicx}
-\usepackage{enumitem}
-\usepackage[round,authoryear]{natbib}
-\usepackage{xcolor}
-\usepackage{url}
-\usepackage{xr-hyper}
-\usepackage[pagebackref]{hyperref}
-\usepackage[nameinlink,noabbrev]{cleveref}
-\usepackage[mathlines]{lineno}
-\usepackage{setspace}
-\usepackage{caption}
-\usepackage{float}
-
-% Reusable table columns: fixed-width text and numeric entries are vertically
-% centred, while Y lets tabularx allocate the remaining width to prose.
-\newcolumntype{L}[1]{>{\raggedright\arraybackslash}m{#1}}
-\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
-\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
-
-\hypersetup{
- colorlinks=true,
- linkcolor=blue!45!black,
- citecolor=blue!45!black,
- urlcolor=blue!45!black,
- pdftitle={Anytime-valid weighted survival tests for exact and interval-censored data},
- pdfsubject={Weighted conditional survival comparisons for exact failures and common completed assessment windows},
- pdfkeywords={anytime-valid inference, e-values, right censoring, interval censoring, weighted logrank tests, covariate stratification},
- pdfauthor={Hien Duy Nguyen and Liming Xiang}
-}
-
-\renewcommand*{\backref}[1]{}
-\renewcommand*{\backrefalt}[4]{%
- \ifcase #1\relax
- \or \space(cited on page~#2)%
- \else \space(cited on pages~#2)%
- \fi}
-\renewcommand*{\backrefsep}{, }
-\renewcommand*{\backreftwosep}{ and }
-\renewcommand*{\backreflastsep}{, and }
-
-\setlist[itemize]{topsep=3pt,itemsep=2pt,parsep=0pt}
-\setlist[enumerate]{topsep=3pt,itemsep=2pt,parsep=0pt}
-\setlength{\emergencystretch}{2em}
-\allowdisplaybreaks
-\captionsetup{font=small,labelfont=bf}
-
-\newtheorem{theorem}{Theorem}[section]
-\newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{corollary}[theorem]{Corollary}
-\newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{condition}[theorem]{Condition}
-\theoremstyle{definition}
-\newtheorem{definition}[theorem]{Definition}
-\theoremstyle{remark}
-\newtheorem{remark}[theorem]{Remark}
-
-\newcommand{\KL}{\mathrm{KL}}
-
-\externaldocument[M-]{main}
-\title{Supplement to ``Anytime-valid weighted survival tests for exact and interval-censored data''}
-\author{Hien Duy Nguyen and Liming Xiang}
-\date{}
-\begin{document}
-\maketitle
+% Included by main.tex; this is not a separate document.
+\clearpage
+\nolinenumbers
+\setcounter{page}{1}
+\renewcommand{\thepage}{S\arabic{page}}
+\setcounter{section}{0}
+\setcounter{subsection}{0}
+\setcounter{equation}{0}
+\setcounter{table}{0}
+\setcounter{figure}{0}
+\setcounter{theorem}{0}
 \renewcommand{\thesection}{S\arabic{section}}
-\numberwithin{equation}{section}
-\numberwithin{table}{section}
-\numberwithin{figure}{section}
+\renewcommand{\theHsection}{supp.\arabic{section}}
+\pdfbookmark[0]{Supplementary material}{supplementary-material}
+\begin{center}
+{\LARGE Supplementary material\par}
+\vspace{0.8em}
+{\large Anytime-valid weighted survival tests for exact and interval-censored data\par}
+\vspace{0.8em}
+Hien Duy Nguyen and Liming Xiang
+\end{center}
+\vspace{1em}
+
+% Keep a contents list for the supplementary material only.
 \makeatletter
 \renewcommand*\l@subsection{\@dottedtocline{2}{1.5em}{3em}}
 \renewcommand*\l@subsubsection{\@dottedtocline{3}{4.5em}{3.5em}}
+\let\mainaddtocontents\addtocontents
+\renewcommand{\addtocontents}[2]{%
+  \def\requestedlist{#1}%
+  \def\maintoc{toc}%
+  \ifx\requestedlist\maintoc
+    \mainaddtocontents{stoc}{#2}%
+  \else
+    \mainaddtocontents{#1}{#2}%
+  \fi}
+\section*{Contents}
+\@starttoc{stoc}
 \makeatother
-\tableofcontents
 \clearpage
+
 \section{Archived simulation models and full grids}
 \label{app:simulations}
 These tables retain the original finite simulation batches and their distinct pilot-selected coefficients. They are historical benchmarks, not the new headline growth-versus-power comparison. The targeted numerical audit in Section~\ref{sec:numerical-audit62} reproduces the queried original cells and supplies larger independent checks. The uncalibrated OBF(1.96) column is retained only as an explicitly labelled historical comparator. It is superseded by calibrated GS in the main comparison.
 
 
-The supplementary studies use the sample sizes in Section~\ref{M-sec:simulation}. The common event and observation models are in Appendix~\ref{sec:simulation-model}, with scenario parameters in Table~\ref{tab:simulation-scenarios}; Appendix~\ref{sec:app-simulation-designs} defines the procedures and performance measures.  
+The supplementary studies use the sample sizes in Section~\ref{sec:simulation}. The common event and observation models are in Appendix~\ref{sec:simulation-model}, with scenario parameters in Table~\ref{tab:simulation-scenarios}; Appendix~\ref{sec:app-simulation-designs} defines the procedures and performance measures.  
 
 \begin{table}[H]
 \centering
@@ -100,7 +54,7 @@ The supplementary studies use the sample sizes in Section~\ref{M-sec:simulation}
 \toprule
 Experiment & Specification & Results \\
 \midrule
-Fixed weights, mixtures and PQ & Section~\ref{M-sec:fixed-design-comparison}; Appendix~\ref{sec:app-fixed-design} & Power: Table~\ref{tab:app-fixed-design-power}; mean capped duration: Table~\ref{tab:app-fixed-design-stop} \\
+Fixed weights, mixtures and PQ & Section~\ref{sec:fixed-design-comparison}; Appendix~\ref{sec:app-fixed-design} & Power: Table~\ref{tab:app-fixed-design-power}; mean capped duration: Table~\ref{tab:app-fixed-design-stop} \\
 Alternative-specific weights & Appendix~\ref{sec:app-weight-normalization} & Power: Table~\ref{tab:weight-battery}; interval duration and log growth: Table~\ref{tab:app-panel-power} \\
 S1/S2 monitoring comparison & Appendix~\ref{sec:app-monitoring-comparison} & Rejection probabilities and duration: Table~\ref{tab:primary-performance} \\
 Interval-censored benchmark & Appendix~\ref{sec:ic-benchmark} & Full grid: Table~\ref{tab:app-ic-benchmark} \\
@@ -164,7 +118,7 @@ For interval assessment spacing $\delta$ and planned follow-up duration $K\delta
 
 
 \subsubsection{Procedures, information schedules and performance measures}
-For a $\mathfrak G_j$-measurable weight, use $U_J$ and $V_J$ from \eqref{M-eq:score-identity} and \eqref{M-eq:curvature-identity}, and set $Z_J=U_J/\sqrt{V_J}$ for $V_J>0$. If $V_J=0$, none of the score procedures reject. Comparisons assigned to the same monitoring time are combined before a decision. The archived monitoring comparison uses four procedures:
+For a $\mathfrak G_j$-measurable weight, use $U_J$ and $V_J$ from \eqref{eq:score-identity} and \eqref{eq:curvature-identity}, and set $Z_J=U_J/\sqrt{V_J}$ for $V_J>0$. If $V_J=0$, none of the score procedures reject. Comparisons assigned to the same monitoring time are combined before a decision. The archived monitoring comparison uses four procedures:
 \begin{description}[style=multiline,leftmargin=6em,labelwidth=5em]
 \item[$E$] The e-process rejects at the first monitoring time with $E_j\geq20$.
 \item[Fixed] The terminal score test rejects at the prespecified end of follow-up if $Z_j\leq\Phi^{-1}(0.05)$.
@@ -204,7 +158,7 @@ For the prequential comparators, let $a$ and $b$ be the initial numbers of enrol
 \[
  s(u)=\frac{e^u}{\{a+1+(b+1)e^u\}\{a+(b+1)e^u\}}.
 \]
-Let $t_j$ be the release time of comparison $j$, and let $q_{u,j}^{(1)}$ denote \eqref{M-eq:tilted-pmf} with unit weight. Before a release at time $t$, fit
+Let $t_j$ be the release time of comparison $j$, and let $q_{u,j}^{(1)}$ denote \eqref{eq:tilted-pmf} with unit weight. Before a release at time $t$, fit
 \[
  \widehat\eta(t)=\mathop{\rm arg\,max}_{u\in\mathbb R}
  \left\{\log s(u)+\sum_{\{j:t_j<t\}}\log q_{u,j}^{(1)}(Y_j)\right\}.
@@ -646,7 +600,7 @@ $n$ & Scenario & Weight & Median stop & Mean capped stop & Mean terminal $\log E
   1/\max\{S_{0,\mathrm{design}}(r_j),0.10\}, & \text{completed interval},
  \end{cases}
 \]
-where $t_j$ is the exact failure time and $r_j$ is the completed interval's right endpoint. The floor 0.10 is inactive in primary S2 and its mixed-observation comparisons because $c_0=0.15$. In contrast, the pooled-survival GT rule in Table~\ref{M-tab:weight-guide} uses the estimate preceding the update. The fixed-specification and alternative-specific weight comparisons use that rule with $s_{\min}=0.12$ and their stated normalization.
+where $t_j$ is the exact failure time and $r_j$ is the completed interval's right endpoint. The floor 0.10 is inactive in primary S2 and its mixed-observation comparisons because $c_0=0.15$. In contrast, the pooled-survival GT rule in Table~\ref{tab:weight-guide} uses the estimate preceding the update. The fixed-specification and alternative-specific weight comparisons use that rule with $s_{\min}=0.12$ and their stated normalization.
 
 For each primary scenario, sample size and observation scheme, 1,000 independent null pilot datasets determine the planned information schedule. Using another 1,000 alternative pilot datasets, we select $\eta$ by maximizing mean terminal log e-value over 50 equally spaced values from $-1.25$ to $-0.015$. The selected values of $\eta$ range from $-0.418$ to $-0.217$ and remain fixed during independent evaluation.
 
@@ -1360,7 +1314,7 @@ $n$ & Analysis & $E$ null & $E$ power & Fixed null & Fixed power & OBF null & OB
 
 \subsection{Mixed observation schemes}
 \label{sec:app-mixed-resolution}
-For the design in Section~\ref{M-sec:mixed-resolution-main}, subjects in each replicate are assigned to exact observation when their uniform random draws fall below $r_{\mathrm{exact}}$, and to annual assessment otherwise. For each scenario and sample size, the all-interval and all-exact benchmarks analyze the whole simulated cohort under annual assessment and exact observation, respectively. For each benchmark, the pilot-selected value of $\eta$ and the evaluation results are the same at every $r_{\mathrm{exact}}$.
+For the design in Section~\ref{sec:mixed-resolution-main}, subjects in each replicate are assigned to exact observation when their uniform random draws fall below $r_{\mathrm{exact}}$, and to annual assessment otherwise. For each scenario and sample size, the all-interval and all-exact benchmarks analyze the whole simulated cohort under annual assessment and exact observation, respectively. For each benchmark, the pilot-selected value of $\eta$ and the evaluation results are the same at every $r_{\mathrm{exact}}$.
 \par
 \begingroup
 \scriptsize
@@ -1460,7 +1414,7 @@ $n$ & Scenario & Analysis & 0 & 0.25 & 0.50 & 0.75 & 1 \\
 \section{Independent growth and power tuning}
 \label{sec:new-tuning-supplement}
 
-The primary comparison uses the S1/S2 data-generating laws in Section~\ref{M-sec:simulation} and the same finite-support conditional likelihoods. The paired growth-versus-power comparison is reported here; earlier growth-only comparisons are retained separately in Section~\ref{app:simulations}. S1 uses $w_j=1$. For S2, $w_j=1/\max\{S_0(t_j),0.10\}$ with $S_0(t)=0.15+0.85\exp(-0.25t)$; $t_j$ is an exact failure time or the interval right endpoint. The values of $\eta$ are selected separately by sample size and observation scheme, with power selection also depending on $\alpha$.
+The primary comparison uses the S1/S2 data-generating laws in Section~\ref{sec:simulation} and the same finite-support conditional likelihoods. The paired growth-versus-power comparison is reported here; earlier growth-only comparisons are retained separately in Section~\ref{app:simulations}. S1 uses $w_j=1$. For S2, $w_j=1/\max\{S_0(t_j),0.10\}$ with $S_0(t)=0.15+0.85\exp(-0.25t)$; $t_j$ is an exact failure time or the interval right endpoint. The values of $\eta$ are selected separately by sample size and observation scheme, with power selection also depending on $\alpha$.
 
 The alternative pilot contains 5,000 datasets and the 50 equally spaced candidate coefficients from $-1.25$ to $-0.015$. Growth selects the largest average terminal log evidence. Power selects the largest fraction of paths crossing $1/\alpha$ at the intended monitoring times; equal fractions are resolved by mean terminal log evidence, then smaller coefficient magnitude. The held-out paths are independent of all pilots and calibrations. The design contains 50,000 pilot latent datasets and 280,000 held-out latent datasets across its scenario/sample-size cells. Exact and interval observation maps are paired.
 
@@ -1511,7 +1465,7 @@ All new primary method comparisons and exact-minus-interval comparisons retain t
 
 Each simulated study contains five equal-sized recruitment cohorts entering at calendar times $0,0.5,1,1.5,2$. Treatment labels are independent Bernoulli$(1/2)$. Event times follow the S1 cure model from each subject's recruitment, with susceptible-subject treatment hazard ratio one under the null and 0.65 under the alternative. There is no permanent dropout. Independent visit uniforms determine attendance at elapsed times 1 through 8, with missed-visit probabilities $0,0.2,0.4$; the same event times and uniforms are reused across these three probabilities.
 
-At an attended visit, a subject without an earlier positive assessment enters the table defined by recruitment cohort, last documented negative elapsed time and current elapsed time. A negative assessment moves that subject's last-negative time forward; a positive assessment removes the subject permanently after its single event contribution. Missed visits do neither. Actual release time is cohort entry plus current elapsed time. Tables are processed by calendar time, cohort, then last-negative time. Monitoring occurs only after every table at that calendar time. The common-probability argument in Section~\ref{M-sec:prospective-design} applies within each table, including after a missed visit and return. It does not pool incompatible elapsed times.
+At an attended visit, a subject without an earlier positive assessment enters the table defined by recruitment cohort, last documented negative elapsed time and current elapsed time. A negative assessment moves that subject's last-negative time forward; a positive assessment removes the subject permanently after its single event contribution. Missed visits do neither. Actual release time is cohort entry plus current elapsed time. Tables are processed by calendar time, cohort, then last-negative time. Monitoring occurs only after every table at that calendar time. The common-probability argument in Section~\ref{sec:prospective-design} applies within each table, including after a missed visit and return. It does not pool incompatible elapsed times.
 
 All experiments use LR at the prespecified $\eta=\log(0.7)$, not an additional tuned choice. There are 10,000 datasets per sample-size/null-or-alternative cell. The last release is calendar year 10. The code saves crossings, durations, full-follow-up events and informative-table counts. In particular, informative-event counts describe the available scheduled record, not recruitment or events accrued only up to a stopping decision.
 
@@ -1531,7 +1485,7 @@ This is a synthetic observation-mechanism experiment, not an analysis of the pso
 
 Each nominal table groups the same preceding and current bins. The process is an equal fixed mixture of LR components with coefficients $\log(0.50),\log(0.67),\log(0.80)$. It is monitored at bin ends. The time units are generic; no claim about the disputed physical unit of the PsA object is used. The three schedules share event draws and underlying visit uniforms. Each sample size uses 10,000 datasets.
 
-Under differential schedules, common latent survival does not imply the hypergeometric count law after conditioning on the different actual intervals. The observed inflation grows with sample size, reaching 0.9982 at $n=2000$ and $\alpha=0.05$. This is a consequential failure of an attempted latent-survival test, not a counterexample to the theorem under Condition~\ref{M-ass:allocation}. The group-independent jitter control does not establish validity for arbitrary irregular schedules or arbitrary filtrations. Twenty-four small-path subject-level enumerations independently reproduced the binning factors before the full run.
+Under differential schedules, common latent survival does not imply the hypergeometric count law after conditioning on the different actual intervals. The observed inflation grows with sample size, reaching 0.9982 at $n=2000$ and $\alpha=0.05$. This is a consequential failure of an attempted latent-survival test, not a counterexample to the theorem under Condition~\ref{ass:allocation}. The group-independent jitter control does not establish validity for arbitrary irregular schedules or arbitrary filtrations. Twenty-four small-path subject-level enumerations independently reproduced the binning factors before the full run.
 
 \input{tables/binning62.tex}
 
@@ -1540,7 +1494,7 @@ Under differential schedules, common latent survival does not imply the hypergeo
 
 \subsection{CAV evidence and alternative profiles}
 
-Table~\ref{tab:applications} reports the CAV evidence under the endpoint-release replay in Section~\ref{M-sec:application-plan}. The risk-set denominator in its Kaplan--Meier estimate includes all stratum members still under observation at each earlier detection time. It does not pool only records ending in one comparison batch. All tables in a batch use the same pre-release estimate.
+Table~\ref{tab:applications} reports the CAV evidence under the endpoint-release replay in Section~\ref{sec:application-plan}. The purpose is to compare working specifications under the same interpretation of the recorded events, censoring and information release. The risk-set denominator in its Kaplan--Meier estimate includes all stratum members still under observation at each earlier detection time. It does not pool only records ending in one comparison batch. All tables in a batch use the same pre-release estimate.
 
 
 At $q=0.25$ years, the informative-table survival estimates range from 0.297 to 1. No informative PP weight is zero. The bounded GT profile reaches one in 14 of the 70 informative tables. Changing its fixed scale to $a=0.25$ gives a GT maximum of 9.07 and terminal value 2.86, with no crossing of 20; the LR--GT mixture ends at 18.77 after crossing at 5.125 years. This changes the working alternative magnitude as well as its temporal shape.
@@ -1550,12 +1504,58 @@ The primary replay releases final-negative status in the bin containing the fina
 \input{tables/clinical_evidence62.tex}
 \input{tables/clinical_ranges62.tex}
 
-\subsection{PsA data-suitability audit}
+\subsection{PsA record structure and suitability}
 \label{sec:application-psor}
 
 The \texttt{msm::psor} object contains 806 rows for 305 patients. No consecutive run in the same state contains more than two rows, and all 174 patients with no state change have exactly two rows. The previously selected cohort of 185 patients contains 72 progressors and 113 nonprogressors. Every nonprogressor has only a baseline and one follow-up record, and no eligible patient has more than one damage-free follow-up record. Consequently, all 46 preprogression intervals with a positive left endpoint end in progression. Selecting a stored visit by time alone cannot supply the missing negative assessments or establish outcome-independent table membership.
 
-This record pattern is consistent with a compressed history, but the original compression mechanism was not verified. The package help labels the time variable \texttt{months}; the 170 intervals bracketing a state increase have median 0.8884 and lower quartile 0.5243 in stored units. The source study describes assessments every 6--12 months \citep{GladmanFarewell1999}. These facts do not establish a conversion from the stored values to years or show that six stored units implement the clinical protocol. We therefore omit the PsA evidence calculation. Confirmation of the data construction and physical time unit requires author review of the original documentation or clarification from the data provider.
+This record pattern is consistent with a compressed history, but the original compression mechanism was not verified. The package help labels the time variable \texttt{months}; the 170 intervals bracketing a state increase have median 0.8884 and lower quartile 0.5243 in stored units. The source study describes assessments every 6--12 months \citep{GladmanFarewell1999}. These facts do not establish a conversion from the stored values to years or show that six stored units implement the clinical protocol. We therefore omit the PsA evidence calculation. The original data construction and physical time unit remain unconfirmed; no unit conversion is used.
+
+\subsection{Record construction and processing conventions}
+\label{sec:clinical-record-details}
+
+The reproducibility archive contains the public CRAN \texttt{msm} 1.8.2 object, documentation and CSV exports in \path{round62/clinical/data/}. Selected original rows are recorded in \path{round62/clinical/results/human_audit_raw_rows62.csv}. Its \texttt{raw\_row\_number} field is the one-based row number in the unmodified data frame, excluding the CSV header. Table~\ref{tab:clinical-record-conventions} maps these records to the stated processing rules.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{5pt}
+\setlength{\LTcapwidth}{\textwidth}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.42\textwidth}@{}}
+\caption{Selected clinical records and their processing conventions. The PsA records document the suitability finding in Section~\ref{sec:application-psor}; the CAV records illustrate the construction used in Section~\ref{sec:application-plan}.}\label{tab:clinical-record-conventions}\\
+\toprule
+Dataset and patient & Selected original records & Interpretation in the illustration\\
+\midrule
+\endfirsthead
+\multicolumn{3}{c}{\tablename\ \thetable{} (continued)}\\
+\toprule
+Dataset and patient & Selected original records & Interpretation in the illustration\\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r}{Continued on next page}\\
+\endfoot
+\bottomrule
+\endlastfoot
+PsA, patient 1 & Rows 1--2: stored times 6.4606 and 17.0780; both state 1 & Only the stored endpoints are available. Intermediate negative assessments are not reconstructed; PsA is excluded.\\
+PsA, patient 25 & Rows 53--55: 19.8200/state 1, 22.4894/state 1, 28.6605/state 2 & The records locate a negative follow-up and progression. No additional scheduled visits or time-unit conversion are inferred.\\
+PsA, patient 60 & Rows 123--125: 6.3990/state 1, 12.1348/state 1, 18.8152/state 2 & At native $q=6$ this is the sole event in the $(6,18]$ table. The missing repeated negative records are one reason for excluding PsA.\\
+PsA, patient 146 & Rows 295--297: 0.2697/state 1, 3.4894/state 1, 6.6461/state 2 & The package labels the stored unit as months. Its physical interpretation remains unresolved; no conversion to years is used.\\
+CAV, patient 100002 & Transplant baseline, first negative angiogram at 1.002739726 years, first positive at 2.002739726 years, and subsequent records & The first positive angiogram defines detected CAV. Subsequent records do not contribute additional first events.\\
+CAV, patient 100020 & Negative examinations followed by death, with last negative at 1.989041096 years & Follow-up ends at the last negative state. A sensitivity replay delays disclosure of that status until death; death is not counted as CAV.\\
+CAV, patient 100067 & Baseline followed by death, with no intervening angiogram & The transplant baseline supplies time zero. There are 52 eligible subjects without a post-transplant nonfatal assessment.\\
+CAV, patient 100264 & Negative interval 8.964383562--9.117808219 years & Both endpoints round to 9.00 at $q=0.25$. The resulting zero-width nonevent interval is omitted.\\
+CAV, patient 100558 & Negative interval 2.912328767--3.071232877 years & Both endpoints round to 3.00 at $q=0.25$. The resulting zero-width nonevent interval is omitted.\\
+\end{longtable}
+\endgroup
+
+\begingroup
+\clubpenalty=10000
+\widowpenalty=10000
+The analyses are retrospective: prospective specification of the weights, tilts and rounding widths is not documented, and the original calendar-time availability of the records cannot be reconstructed. First positive angiograms define detected CAV events. Follow-up without detected CAV ends at the last negative assessment, or at transplant baseline when no later negative assessment is recorded. Final-negative status is assigned retrospectively to its endpoint bin. The detection-time Kaplan--Meier estimate summarises first detection under this convention. Death may be informative. The displayed paths and crossings are descriptive; an inferential interpretation would require the conditional count law for the admitted history and a justified observation model.
+
+The archive records computational checks of raw exports, cohort membership, event accounting, time ordering, comparison formation, weights and numerical agreement between R and Python. These checks concern the calculations under the stated conventions and do not constitute an independent clinical-data audit.
+\par\endgroup
 
 \section{Sensitivity to event-dependent completion}
 \label{sec:completion-sensitivity}
@@ -1655,7 +1655,7 @@ Then
  \log E_n(\cdot;\eta_n)
  \rightsquigarrow bB(\cdot)+(b\delta-b^2/2)\,\cdot.
 \]
-Continuity of the maximum functional at continuous paths, and the absence of an atom at a positive Brownian crossing level, give convergence of the threshold-crossing probabilities to~\eqref{M-eq:brownian-crossing-power}, with $h=b$, $d=\delta$ and $I=1$. A sum of absolute third-order Taylor bounds, as in Proposition~\ref{prop:local-expansion}, controls the remainder uniformly over partial sums. A terminal score central limit theorem alone does not provide the required functional convergence. The approximation assumes monitoring becomes dense in information time; a fixed finite set of looks has a different limiting maximum.
+Continuity of the maximum functional at continuous paths, and the absence of an atom at a positive Brownian crossing level, give convergence of the threshold-crossing probabilities to~\eqref{eq:brownian-crossing-power}, with $h=b$, $d=\delta$ and $I=1$. A sum of absolute third-order Taylor bounds, as in Proposition~\ref{prop:local-expansion}, controls the remainder uniformly over partial sums. A terminal score central limit theorem alone does not provide the required functional convergence. The approximation assumes monitoring becomes dense in information time; a fixed finite set of looks has a different limiting maximum.
 
 \paragraph{Reflection calculation.}
 For $X(v)=hB(v)+mv$, the reflection principle with drift gives the density of the first passage to $a>0$ as
@@ -1664,7 +1664,7 @@ For $X(v)=hB(v)+mv$, the reflection principle with drift gives the density of th
         \exp\!\left\{-\frac{(a-mv)^2}{2h^2v}\right\},
  \qquad v>0.
 \]
-Integrating from zero to $I$ yields~\eqref{M-eq:brownian-crossing-power}. In particular, under the null drift $d=0$, the infinite-information crossing probability is $e^{-a}=\alpha$.
+Integrating from zero to $I$ yields~\eqref{eq:brownian-crossing-power}. In particular, under the null drift $d=0$, the infinite-information crossing probability is $e^{-a}=\alpha$.
 
 \paragraph{An analytic planning calculation for S1.}
 For equal allocation and exact observation, let $S_g(t)$ and $f_g(t)$ be the population survival function and finite-event density in group $g$, and let $G_C(t)=\mathbb P(C\geq t)$ be the common censoring survival function. Define the limiting at-risk proportions and event densities by
@@ -1680,7 +1680,7 @@ Replacing the empirical risk-set proportions by these population limits gives
  \overline V_T=n\int_0^T\pi(t)[1-\pi(t)][a_0(t)+a_1(t)]\,\mathrm dt.
 \]
 Use $I=\overline V_T$ and $d=-\overline U_T/\overline V_T$ in
-\eqref{M-eq:brownian-crossing-power}. For S1, $T=8$,
+\eqref{eq:brownian-crossing-power}. For S1, $T=8$,
 $S_g(t)=0.15+0.85e^{-\lambda_gt}$, $\lambda_0=0.21$ and
 $\lambda_1=0.65\lambda_0$. Its shifted-geometric censoring rule gives
 $G_C(t)=0.86^{\max\{\lceil t\rceil-2,0\}}$ for $0<t\leq8$.
@@ -1762,308 +1762,7 @@ Apply Slutsky's theorem to Proposition~\ref{prop:local-expansion}.
 \end{proof}
 
 
-\renewcommand{\refname}{References}
-\begin{thebibliography}{52}
-
-\bibitem[Andersen et~al.(1993)Andersen, Borgan, Gill, and
-  Keiding]{AndersenEtAl1993}
-Per~Kragh Andersen, {\O}rnulf Borgan, Richard~D. Gill, and Niels Keiding.
-\newblock \emph{Statistical Models Based on Counting Processes}.
-\newblock Springer, New York, 1993.
-
-\bibitem[Boher et~al.(2024)Boher, Filleron, Sfumato, Bunouf, and Cook]{BoherEtAl2024}
-Jean~Marie Boher, Thomas Filleron, Patrick Sfumato, Pierre Bunouf, and Richard~J. Cook.
-\newblock Group sequential methods based on supremum logrank statistics under proportional and nonproportional hazards.
-\newblock \emph{Statistical Methods in Medical Research}, 33\penalty0 (7):\penalty0 1137--1151, 2024.
-\newblock doi:10.1177/09622802241254211.
-
-\bibitem[Brummel and Gillen(2014)]{BrummelGillen2014}
-Sean~S. Brummel and Daniel~L. Gillen.
-\newblock Flexibly monitoring group sequential survival trials when testing is based upon a weighted log-rank statistic.
-\newblock \emph{Sequential Analysis}, 33\penalty0 (1):\penalty0 39--59, 2014.
-\newblock doi:10.1080/07474946.2014.856635.
-
-\bibitem[Choe and Ramdas(2026)]{ChoeRamdas2026}
-Yo~Joong Choe and Aaditya Ramdas.
-\newblock Combining evidence across filtrations.
-\newblock \emph{Journal of the Royal Statistical Society Series B: Statistical Methodology}, 88\penalty0 (4):\penalty0 1492--1514, 2026.
-\newblock doi:10.1093/jrsssb/qkag058.
-
-\bibitem[Cochran(1954)]{Cochran1954}
-William~G. Cochran.
-\newblock Some methods for strengthening the common chi-squared tests.
-\newblock \emph{Biometrics}, 10\penalty0 (4):\penalty0 417--451, 1954.
-
-\bibitem[Cox(1972)]{Cox1972}
-David~R. Cox.
-\newblock Regression models and life-tables.
-\newblock \emph{Journal of the Royal Statistical Society: Series B},
-  34\penalty0 (2):\penalty0 187--220, 1972.
-
-\bibitem[Fay and Shaw(2010)]{FayShaw2010}
-Michael~P. Fay and Pamela~A. Shaw.
-\newblock Exact and asymptotic weighted logrank tests for interval censored
-  data: The interval {R} package.
-\newblock \emph{Journal of Statistical Software}, 36\penalty0 (2):\penalty0
-  1--34, 2010.
-
-\bibitem[Finkelstein(1986)]{Finkelstein1986}
-Dianne~M. Finkelstein.
-\newblock A proportional hazards model for interval-censored failure time data.
-\newblock \emph{Biometrics}, 42\penalty0 (4):\penalty0 845--854, 1986.
-
-\bibitem[Fleming and Harrington(1991)]{FlemingHarrington1991}
-Thomas~R. Fleming and David~P. Harrington.
-\newblock \emph{Counting Processes and Survival Analysis}.
-\newblock Wiley, New York, 1991.
-
-\bibitem[Fog(2008)]{Fog2008}
-Agner Fog.
-\newblock Sampling methods for Wallenius' and Fisher's noncentral
-  hypergeometric distributions.
-\newblock \emph{Communications in Statistics---Simulation and Computation},
-  37\penalty0 (2):\penalty0 241--257, 2008.
-
-\bibitem[Gehan(1965)]{Gehan1965}
-Edmund~A. Gehan.
-\newblock A generalized {Wilcoxon} test for comparing arbitrarily
-  singly-censored samples.
-\newblock \emph{Biometrika}, 52\penalty0 (1--2):\penalty0 203--223, 1965.
-
-\bibitem[Gill et~al.(1997)Gill, van~der Laan, and
-  Robins]{GillVanDerLaanRobins1997}
-Richard~D. Gill, Mark~J. van~der Laan, and James~M. Robins.
-\newblock Coarsening at random: Characterizations, conjectures,
-  counter-examples.
-\newblock In D.~Y. Lin and T.~R. Fleming, editors,
-  \emph{Proceedings of the First Seattle Symposium in Biostatistics:
-  Survival Analysis}, volume 123 of \emph{Lecture Notes in Statistics},
-  pages 255--294. Springer, New York, 1997.
-\newblock doi:10.1007/978-1-4684-6316-3\_14.
 
 
-\bibitem[Gladman and Farewell(1999)]{GladmanFarewell1999}
-D.~D. Gladman and Vernon~T. Farewell.
-\newblock Progression in psoriatic arthritis: role of time-varying clinical
-  indicators.
-\newblock \emph{Journal of Rheumatology}, 26\penalty0 (11):\penalty0
-  2409--2413, 1999.
-
-\bibitem[Gray and Tsiatis(1989)]{GrayTsiatis1989}
-Robert~J. Gray and Anastasios~A. Tsiatis.
-\newblock A linear rank test for use when the main interest is in differences
-  in cure rates.
-\newblock \emph{Biometrics}, 45\penalty0 (3):\penalty0 899--904, 1989.
-
-\bibitem[Harrington and Fleming(1982)]{HarringtonFleming1982}
-David~P. Harrington and Thomas~R. Fleming.
-\newblock A class of rank test procedures for censored survival data.
-\newblock \emph{Biometrika}, 69\penalty0 (3):\penalty0 553--566, 1982.
-
-\bibitem[Heitjan and Rubin(1991)]{HeitjanRubin1991}
-Daniel~F. Heitjan and Donald~B. Rubin.
-\newblock Ignorability and coarse data.
-\newblock \emph{The Annals of Statistics}, 19\penalty0 (4):\penalty0
-  2244--2253, 1991.
-
-\bibitem[Jackson(2011)]{Jackson2011msm}
-Christopher~H. Jackson.
-\newblock Multi-state models for panel data: The \texttt{msm} package for
-  \texttt{R}.
-\newblock \emph{Journal of Statistical Software}, 38\penalty0 (8):\penalty0
-  1--29, 2011.
-\newblock doi:10.18637/jss.v038.i08.
-
-\bibitem[Koning and van Meer(2026)]{KoningVanMeer2026}
-Nick~W. Koning and Sam van Meer.
-\newblock Anytime validity is free: inducing sequential tests.
-\newblock \emph{Journal of the Royal Statistical Society Series B: Statistical Methodology}, 88\penalty0 (4):\penalty0 1366--1384, 2026.
-\newblock doi:10.1093/jrsssb/qkag050.
-
-\bibitem[Kundu and Sarkar(2021)]{KunduSarkar2021}
-Madan~G. Kundu and Jyotirmoy Sarkar.
-\newblock On information fraction for {Fleming--Harrington} type weighted log-rank tests in a group-sequential clinical trial design.
-\newblock \emph{Statistics in Medicine}, 40\penalty0 (10):\penalty0 2321--2338, 2021.
-\newblock doi:10.1002/sim.8905.
-
-\bibitem[Lan and DeMets(1983)]{LanDeMets1983}
-K.~K.~Gordon Lan and David~L. DeMets.
-\newblock Discrete sequential boundaries for clinical trials.
-\newblock \emph{Biometrika}, 70\penalty0 (3):\penalty0 659--663, 1983.
-
-\bibitem[Law and Brookmeyer(1992)]{LawBrookmeyer1992}
-C.~G. Law and Ron Brookmeyer.
-\newblock Effects of midpoint imputation on the analysis of doubly censored
-  data.
-\newblock \emph{Statistics in Medicine}, 11\penalty0 (12):\penalty0 1569--1578,
-  1992.
-
-\bibitem[Li and Wang(2026)]{LiWang2026}
-Zhiguo Li and Xiaofei Wang.
-\newblock A powerful and self-adaptive weighted logrank test.
-\newblock \emph{Statistics in Medicine}, 45\penalty0 (3--5):\penalty0 e70390, 2026.
-\newblock doi:10.1002/sim.70390.
-
-\bibitem[Lin and Le\'on(2017)]{LinLeon2017}
-Ray~S. Lin and Larry~F. Le\'on.
-\newblock Estimation of treatment effects in weighted log-rank tests.
-\newblock \emph{Contemporary Clinical Trials Communications}, 8:\penalty0
-  147--155, 2017.
-\newblock \url{https://doi.org/10.1016/j.conctc.2017.09.004}.
-
-\bibitem[Maller and Zhou(1992)]{MallerZhou1992}
-Ross~A. Maller and S.~Zhou.
-\newblock Estimating the proportion of immunes in a censored sample.
-\newblock \emph{Biometrika}, 79\penalty0 (4):\penalty0 731--739, 1992.
-
-\bibitem[Mantel(1966)]{Mantel1966}
-Nathan Mantel.
-\newblock Evaluation of survival data and two new rank order statistics arising
-  in its consideration.
-\newblock \emph{Cancer Chemotherapy Reports}, 50\penalty0 (3):\penalty0
-  163--170, 1966.
-
-\bibitem[Mantel and Haenszel(1959)]{MantelHaenszel1959}
-Nathan Mantel and William Haenszel.
-\newblock Statistical aspects of the analysis of data from retrospective
-  studies of disease.
-\newblock \emph{Journal of the National Cancer Institute}, 22\penalty0
-  (4):\penalty0 719--748, 1959.
-
-\bibitem[O'Brien and Fleming(1979)]{OBrienFleming1979}
-Peter~C. O'Brien and Thomas~R. Fleming.
-\newblock A multiple testing procedure for clinical trials.
-\newblock \emph{Biometrics}, 35\penalty0 (3):\penalty0 549--556, 1979.
-
-\bibitem[Ramdas and Wang(2025)]{RamdasWang2025}
-Aaditya Ramdas and Ruodu Wang.
-\newblock Hypothesis testing with e-values.
-\newblock \emph{Foundations and Trends in Statistics}, 1\penalty0
-  (1--2):\penalty0 1--390, 2025.
-
-\bibitem[Robins and Finkelstein(2000)]{RobinsFinkelstein2000}
-James~M. Robins and Dianne~M. Finkelstein.
-\newblock Correcting for noncompliance and dependent censoring in an {AIDS}
-  clinical trial with inverse probability of censoring weighted log-rank tests.
-\newblock \emph{Biometrics}, 56\penalty0 (3):\penalty0 779--788, 2000.
-
-\bibitem[Sharples et~al.(2003)Sharples, Jackson, Parameshwar, Wallwork, and
-  Large]{SharplesEtAl2003}
-Linda~D. Sharples, Christopher~H. Jackson, Jayan Parameshwar, John Wallwork,
-  and Stephen~R. Large.
-\newblock Diagnostic accuracy of coronary angiography and risk factors for
-  post-heart-transplant cardiac allograft vasculopathy.
-\newblock \emph{Transplantation}, 76\penalty0 (4):\penalty0 679--682, 2003.
-\newblock doi:10.1097/01.TP.0000071200.37399.1D.
-
-\bibitem[Slud(1984)]{Slud1984}
-Eric~V. Slud.
-\newblock Sequential linear rank tests for two-sample censored survival data.
-\newblock \emph{The Annals of Statistics}, 12\penalty0 (2):\penalty0 551--571,
-  1984.
-
-\bibitem[Sun(1996)]{Sun1996}
-Jianguo Sun.
-\newblock A non-parametric test for interval-censored failure time data with
-  application to {AIDS} studies.
-\newblock \emph{Statistics in Medicine}, 15\penalty0 (13):\penalty0 1387--1395,
-  1996.
-
-\bibitem[Sun(2006)]{Sun2006}
-Jianguo Sun.
-\newblock \emph{The Statistical Analysis of Interval-Censored Failure Time
-  Data}.
-\newblock Springer, New York, 2006.
-
-\bibitem[ter Schure et~al.(2024)ter Schure, P\'erez-Ortiz, Ly, and
-  Gr\"unwald]{TerSchureEtAl2024}
-Judith ter Schure, Muriel~F. P\'erez-Ortiz, Alexander Ly, and Peter~D.
-  Gr\"unwald.
-\newblock The anytime-valid logrank test: Error control under continuous
-  monitoring with unlimited horizon.
-\newblock \emph{The New England Journal of Statistics in Data Science},
-  2:\penalty0 190--214, 2024.
-
-\bibitem[Turnbull(1976)]{Turnbull1976}
-Bruce~W. Turnbull.
-\newblock The empirical distribution function with arbitrarily grouped,
-  censored and truncated data.
-\newblock \emph{Journal of the Royal Statistical Society: Series B},
-  38\penalty0 (3):\penalty0 290--295, 1976.
-
-\bibitem[Turner and Gr\"unwald(2023)]{TurnerGrunwald2023}
-Rosanne~J. Turner and Peter~D. Gr\"unwald.
-\newblock Safe sequential testing and effect estimation in stratified count
-  data.
-\newblock In \emph{Proceedings of the 26th International Conference on
-  Artificial Intelligence and Statistics}, volume 206 of \emph{Proceedings of
-  Machine Learning Research}, pages 4880--4893, 2023.
-
-\bibitem[Ville(1939)]{Ville1939}
-Jean Ville.
-\newblock \emph{\'Etude critique de la notion de collectif}.
-\newblock Gauthier-Villars, Paris, 1939.
-
-\bibitem[Vovk and Wang(2021)]{VovkWang2021}
-Vladimir Vovk and Ruodu Wang.
-\newblock E-values: Calibration, combination and applications.
-\newblock \emph{The Annals of Statistics}, 49\penalty0 (3):\penalty0
-  1736--1754, 2021.
-
-\bibitem[Wang et~al.(2021)Wang, Luo, and Zheng]{WangLuoZheng2021}
-Lili Wang, Xiaodong Luo, and Cheng Zheng.
-\newblock A simulation-free group sequential design with max-combo tests in the presence of non-proportional hazards.
-\newblock \emph{Pharmaceutical Statistics}, 20\penalty0 (4):\penalty0 879--897, 2021.
-\newblock doi:10.1002/pst.2116.
-
-\bibitem[Wasserman et~al.(2020)Wasserman, Ramdas, and Balakrishnan]{WassermanEtAl2020}
-Larry Wasserman, Aaditya Ramdas, and Sivaraman Balakrishnan.
-\newblock Universal inference.
-\newblock \emph{Proceedings of the National Academy of Sciences}, 117\penalty0 (29):\penalty0 16880--16890, 2020.
-\newblock doi:10.1073/pnas.1922664117.
-
-\bibitem[Zhao et~al.(2008)Zhao, Zhao, Sun, and Kim]{ZhaoEtAl2008}
-Xingqiu Zhao, Qiang Zhao, Jianguo Sun, and Jong~S. Kim.
-\newblock Generalized log-rank tests for partly interval-censored failure time
-  data.
-\newblock \emph{Biometrical Journal}, 50\penalty0 (3):\penalty0 375--385, 2008.
-
-\bibitem[Gill(1980)]{Gill1980}
-Richard~D. Gill.
-\newblock \emph{Censoring and Stochastic Integrals}.
-\newblock Mathematical Centre Tracts, volume 124. Mathematisch Centrum,
-  Amsterdam, 1980.
-
-\bibitem[Jones and Whitehead(1979)]{JonesWhitehead1979}
-David Jones and John Whitehead.
-\newblock Sequential forms of the log rank and modified Wilcoxon tests for
-  censored data.
-\newblock \emph{Biometrika}, 66\penalty0 (1):\penalty0 105--113, 1979.
-\newblock doi:10.1093/biomet/66.1.105.
-
-\bibitem[Schoenfeld(1981)]{Schoenfeld1981}
-David Schoenfeld.
-\newblock The asymptotic properties of nonparametric tests for comparing
-  survival distributions.
-\newblock \emph{Biometrika}, 68\penalty0 (1):\penalty0 316--319, 1981.
-\newblock doi:10.1093/biomet/68.1.316.
-
-\bibitem[Sellke and Siegmund(1983)]{SellkeSiegmund1983}
-T.~Sellke and D.~Siegmund.
-\newblock Sequential analysis of the proportional hazards model.
-\newblock \emph{Biometrika}, 70\penalty0 (2):\penalty0 315--326, 1983.
-\newblock doi:10.1093/biomet/70.2.315.
-
-\bibitem[Tsiatis(1982)]{Tsiatis1982}
-Anastasios~A. Tsiatis.
-\newblock Repeated significance testing for a general class of statistics
-  used in censored survival analysis.
-\newblock \emph{Journal of the American Statistical Association},
-  77\penalty0 (380):\penalty0 855--861, 1982.
-\newblock doi:10.1080/01621459.1982.10477898.
 
 
-\end{thebibliography}
-
-
-\end{document}

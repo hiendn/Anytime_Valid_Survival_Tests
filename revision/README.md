@@ -1,6 +1,6 @@
 # Scientific reproducibility inputs
 
-These directories accompany the 16 November 2026 main paper and supplement at the repository root. Preserve the sibling `round61/` and `round62/` names: the current code resolves its frozen support inputs through this layout.
+These directories accompany the 16 November 2026 combined main paper and supplementary material at the repository root. Preserve the sibling `round61/` and `round62/` names: the current code resolves its frozen support inputs through this layout.
 
 Use the repository-root README, Verify_Results.py and Verify_Results.R for current commands. `round62/simulations/REPRODUCTION62.md` documents primary selection and evaluation; `round62/clinical/README.md` documents the corrected descriptive CAV replay. The prospective Python driver and its complete saved decisions are under `round62/`.
 

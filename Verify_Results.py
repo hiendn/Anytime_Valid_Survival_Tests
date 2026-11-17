@@ -23,7 +23,7 @@ for name, record in manifest["files"].items():
         raise AssertionError(f"Missing file or size mismatch: {name}")
     if hashlib.sha256(path.read_bytes()).hexdigest() != record["sha256"]:
         raise AssertionError(f"SHA-256 mismatch: {name}")
-for name, pages in [("main.pdf", 39), ("supplement.pdf", 48)]:
+for name, pages in [("main.pdf", 85)]:
     assert len(PdfReader(ROOT / name).pages) == pages, name
 args.output = args.output.resolve()
 args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -42,15 +42,20 @@ for name, filename in scripts.items():
     result = subprocess.run(command, cwd=ROOT, check=True, text=True, capture_output=True)
     checks[name] = json.loads(receipt.read_text())
     print(name + ": passed", flush=True)
+figure_receipt = receipt_directory / "current_r_figures.json"
+subprocess.run([sys.executable, str(ROOT / "figures/verify_figure_sources.py"), "--output-dir", str(ROOT / "figures"), "--output", str(figure_receipt)], cwd=ROOT, check=True, capture_output=True, text=True)
+checks["current_r_figures"] = json.loads(figure_receipt.read_text())
+print("current_r_figures: passed", flush=True)
 if args.with_r:
     subprocess.run(["Rscript", "--vanilla", str(ROOT / "Verify_Results.R"), "--output", str(receipt_directory / "native-r")], cwd=ROOT, check=True)
 report = {
     "passed": True,
-    "manuscript_version": "16 November 2026; 39-page main and 48-page supplement",
+    "manuscript_version": "17 November 2026 R-figure update; combined 85-page manuscript (39 main + 46 supplementary)",
     "files_hashed": len(manifest["files"]),
     "manifest_sha256": hashlib.sha256((ROOT / "MANIFEST.json").read_bytes()).hexdigest(),
     "python": sys.version,
     "r_checks_executed": args.with_r,
+    "current_figures_generated_in_R": True,
     "checks": checks,
     "scope": "File identity, saved-decision aggregation, imported identical-data R/Python paths, continuation entries and displayed empirical tables. Optional R checks regenerate CAV from pinned raw data and independently reaggregate saved decisions. No complete latent simulation grid rerun or clinical observation-model validation is claimed.",
 }

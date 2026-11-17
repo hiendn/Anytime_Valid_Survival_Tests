@@ -1,0 +1,12 @@
+{
+  "filename": "Anytime_valid_survival_LaTeX (1).zip",
+  "bytes": 1308260,
+  "sha256": "4201cb3446725f96a9e3b7f92c9b339ba069245d929ae877f9c6c0b3a9eb7edb",
+  "source_hashes": {
+    "main.tex": "407f4bbb1a08e5965669009db324a92b7c503ed24cdf5071751fc075bdde26d1",
+    "supplement.tex": "adfecb025172fb9e42afda995e58a9569450dca7fdae1d04e9786ce3062cbc12"
+  },
+  "supplied_pdf_pages": 85,
+  "scientific_tables_unchanged": 12,
+  "supplied_figure_inputs_unchanged": 7
+}

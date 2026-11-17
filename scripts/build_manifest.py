@@ -17,7 +17,7 @@ for name in sorted(set(paths)):
     files[name] = {"sha256": hashlib.sha256(content).hexdigest(), "bytes": len(content)}
 manifest = {
     "repository": "https://github.com/hiendn/Anytime_Valid_Survival_Tests",
-    "manuscript_version": {"date": "2026-11-16", "main_pages": 39, "supplement_pages": 48},
+    "manuscript_version": {"date": "2026-11-17", "scientific_revision": "2026-11-16", "format": "combined", "total_pages": 85, "main_pages": 39, "supplement_pages": 46},
     "scope": "Public current manuscript, scientific inputs, code, results, compact validation and explicitly historical October archive. Excludes this manifest and the top-level aggregate VERIFICATION.json to avoid a checksum cycle.",
     "files": files,
 }

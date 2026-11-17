@@ -7,8 +7,6 @@ build/
 __pycache__/
 *.pyc
 *.aux
-!main.aux
-!supplement.aux
 *.log
 *.out
 *.brf
@@ -17,3 +15,4 @@ __pycache__/
 *.synctex.gz
 *_new/
 revision/round62/clinical/results_R*/
+*.stoc

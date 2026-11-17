@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-17",
+  "scope": "Independent exact row/field/source-SHA comparison, full plotting-key coverage, MCSE arithmetic/ranges, pilot objective markers and CAV mixture identity; review of all seven rendered figures, with four figure classes independently executed into a separate temporary folder.",
+  "passed": true,
+  "compact_rows": 1126,
+  "compact_fields": 9942,
+  "input_files": {
+    "primary_comparison.csv": {
+      "rows": 320,
+      "fields_compared": 3200,
+      "string_exact": true
+    },
+    "pilot_curves.csv": {
+      "rows": 400,
+      "fields_compared": 3600,
+      "string_exact": true
+    },
+    "gs_calibration.csv": {
+      "rows": 100,
+      "fields_compared": 1000,
+      "string_exact": true
+    },
+    "cav_evidence.csv": {
+      "rows": 306,
+      "fields_compared": 2142,
+      "string_exact": true
+    }
+  },
+  "maximum_MCSE_arithmetic_error": 0,
+  "maximum_CAV_mixture_error": 5.684341886080802e-14,
+  "primary_errorbars_within_plot_ranges": true,
+  "GS_errorbars_within_plot_ranges": true,
+  "pilot_markers_match_saved_objective_maxima": true,
+  "data_manifest_sha256": "97e3d988a627957508544ec02d19b7e2407cad192362d5c808d314c8de7bc972",
+  "final_visual_verdict": "Passed after repair: common pilot y-scale across all four panels and CAV reference annotation separated from the LR-GT terminal evidence path. All plotted series and relevant Monte Carlo error bars retained; no clipping observed.",
+  "reviewed_final_helper_sha256": "dea079fe38eb1365a3122b86ba94d45eaa1ead198c5be1fc4bc9d664716e6130",
+  "coverage_limit": "Review of the standalone figures and their source data; final placement and legibility inside the compiled combined manuscript remain the main coordinator's check. No scientific model validity is inferred from the plotting audit."
+}

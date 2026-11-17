@@ -1,0 +1,2 @@
+"figure","source_R","helper_R","data_CSV","PDF","width_inches","height_inches","source_MD5","helper_MD5","data_MD5","PDF_MD5","R","data_rows","plotted_values"
+"power_comparison_alpha0025","power_comparison_alpha0025.R","figure_helpers.R","data/primary_comparison.csv","power_comparison_alpha0025.pdf",6.91666666666667,5.375,"a54ffe41485ea6c159b7773501a83526","98f28cc83b2c2d9d3acb30634947f10c","bab38aa37a073d9b242c5472d9d3e522","7993924bdef9dbd445d398f9d19ca719","R version 4.4.0 (2024-04-24)",320,80

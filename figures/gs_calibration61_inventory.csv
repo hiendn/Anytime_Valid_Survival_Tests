@@ -1,0 +1,2 @@
+"figure","source_R","helper_R","data_CSV","PDF","width_inches","height_inches","source_MD5","helper_MD5","data_MD5","PDF_MD5","R","data_rows","plotted_values"
+"gs_calibration61","gs_calibration61.R","figure_helpers.R","data/gs_calibration.csv","gs_calibration61.pdf",7.19444444444444,9.5,"2b3b2da7d61fd45fccf3a985eb5b53ca","98f28cc83b2c2d9d3acb30634947f10c","55ea6345cc8274c0765bed06dd7c90fd","d2ef11c5ddb375da34a746ca37e556a0","R version 4.4.0 (2024-04-24)",100,200

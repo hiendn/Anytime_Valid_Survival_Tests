@@ -1,0 +1,40 @@
+{
+  "combined_pages": 85,
+  "source_main_pages": 39,
+  "supplementary_pages": 46,
+  "figure_caption_pages": {
+    "Held-out power of growth-selected": [
+      17
+    ],
+    "Descriptive CAV evidence at": [
+      22
+    ],
+    "Power and mean capped duration in": [
+      55
+    ],
+    "Held-out power at one-sided": [
+      71
+    ],
+    "Held-out null crossing frequencies at": [
+      72,
+      73
+    ],
+    "Pilot crossing probability against": [
+      74
+    ]
+  },
+  "undefined_references": false,
+  "overfull_boxes": false,
+  "scientific_source_sha256": {
+    "main.tex": "407f4bbb1a08e5965669009db324a92b7c503ed24cdf5071751fc075bdde26d1",
+    "supplement.tex": "adfecb025172fb9e42afda995e58a9569450dca7fdae1d04e9786ce3062cbc12"
+  },
+  "R_generated_figures": 7,
+  "visual_review": "All 85 pages inspected in contact sheets; all seven figure pages rendered at larger size, with enlarged power, CAV, GS and pilot pages inspected. No clipped panels, labels or legends identified.",
+  "source_matches_latest_upload": {
+    "main.tex": true,
+    "supplement.tex": true
+  },
+  "included_figure_PDFs_match_R_run": true,
+  "publication_PDF": "Exact downloaded live Overleaf output; independent local build and rendering were checked before publication."
+}

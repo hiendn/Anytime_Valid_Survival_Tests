@@ -1,0 +1,19 @@
+{
+  "live_pages": 85,
+  "local_pages": 85,
+  "figure_pages_text_match": {
+    "17": true,
+    "22": true,
+    "55": true,
+    "71": true,
+    "72": true,
+    "73": true,
+    "74": true
+  },
+  "live_pdf_sha256": "e283cc60a02c6ee911b0900b6f6b9e7210be123f064f108055634291153558f1",
+  "local_pdf_sha256": "11edbd1373901afcbf6d59a978de3dc0b4aab2e87d22b5659c0546137cebd764",
+  "source_sync_files": 50,
+  "live_compile_errors": 0,
+  "scope": "Live Overleaf PDF downloaded after compilation; all seven figure-page texts match the local checked PDF, and all 50 uploaded source/data/R/PDF files previously matched the live source archive byte-for-byte.",
+  "published_pdf_is_exact_live_download": true
+}
