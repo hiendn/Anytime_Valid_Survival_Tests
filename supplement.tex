@@ -17,7 +17,7 @@
 \vspace{0.8em}
 {\large Anytime-valid weighted survival tests for exact and interval-censored data\par}
 \vspace{0.8em}
-Hien Duy Nguyen and Liming Xiang
+Hien Duy Nguyen
 \end{center}
 \vspace{1em}
 
@@ -39,12 +39,72 @@ Hien Duy Nguyen and Liming Xiang
 \makeatother
 \clearpage
 
-\section{Archived simulation models and full grids}
+\section{Independent growth and power tuning}
+\label{sec:new-tuning-supplement}
+
+The primary comparison uses the S1/S2 data-generating laws in Section~\ref{sec:simulation} and the same finite-support conditional likelihoods. The paired growth-versus-power comparison is reported here; Section~\ref{app:simulations} reports the wider weight and design comparisons. S1 uses $w_j=1$. For S2, $w_j=1/\max\{S_0(t_j),0.10\}$ with $S_0(t)=0.15+0.85\exp(-0.25t)$; $t_j$ is an exact failure time or the interval right endpoint. The values of $\eta$ are selected separately by sample size and observation scheme, with power selection also depending on $\alpha$.
+
+The alternative pilot contains 5,000 datasets and the 50 equally spaced candidate coefficients from $-1.25$ to $-0.015$. Growth selects the largest average terminal log evidence. Power selects the largest fraction of paths crossing $1/\alpha$ at the intended monitoring times; equal fractions are resolved by mean terminal log evidence, then smaller coefficient magnitude. The held-out paths are independent of all pilots and calibrations. The design contains 50,000 pilot latent datasets and 280,000 held-out latent datasets across its scenario/sample-size cells. Exact and interval observation maps are paired.
+
+\subsection{Calibrated score comparison}
+
+Let $U_k$ and $V_k$ be the weighted score and conditional variance at annual look $k$. Define $Z_k=U_k/\sqrt{V_k}$ when $V_k>0$, and use zero otherwise. Independent null information pilots determine $f_k=\widehat{\mathbb E}_0(V_k)/\widehat{\mathbb E}_0(V_T)$. For each independent calibration path, form $H=\max_k\{-Z_k\sqrt{f_k}\}$. With $B=20{,}000$ calibration paths, the critical constant is ascending order statistic $\lceil(B+1)(1-\alpha)\rceil$. GS rejects at the first annual look with $-Z_k\sqrt{f_k}$ strictly greater than this constant. The comparisons here and in Section~\ref{sec:calibrated-gs} use the same independently generated information fractions and calibration paths. Each significance level uses its own order statistic. This is calibration under the specified simulation model, not a conditional distribution-free score result.
+
+The e-process is inspected after each exact failure or completed annual release. An additional annual-only inspection of the exact process retains the coefficient selected for the full process, and is not separately power-tuned. Fixed rejects when the final score is at or below the standard normal lower $\alpha$ quantile. All null and alternative comparisons use saved replicate-level decisions. A normalised score with zero terminal variance does not reject.
+
+\input{tables/tuning_power62.tex}
+\input{tables/tuning_null62.tex}
+\input{tables/tuning_stop62.tex}
+\input{tables/tuning_paired62.tex}
+\input{tables/tuning_eta62.tex}
+
+\begin{figure}[p]\centering
+\includegraphics[width=\textwidth]{figures/power_comparison_alpha0025.pdf}
+\caption{Held-out power at one-sided $\alpha=0.025$. The design and conditional Monte Carlo errors match the main power comparison; the e-process threshold is 40.}
+\label{fig:power02562}\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=\textwidth]{figures/null_comparison_alpha005.pdf}
+\caption{Held-out null crossing frequencies at $\alpha=0.05$. E-process coefficients come from independent alternative pilots; GS constants come from independent null calibration.}
+\label{fig:null0562}\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=\textwidth]{figures/null_comparison_alpha0025.pdf}
+\caption{Held-out null crossing frequencies at $\alpha=0.025$, with one conditional Monte Carlo standard error.}
+\label{fig:null02562}\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=\textwidth]{figures/pilot_power_vs_eta62.pdf}
+\caption{Pilot crossing probability against tilt magnitude at $\alpha=0.05$. Curves use the 5,000 independent alternative pilots; markers indicate growth and power choices on the fixed grid. These curves describe selection, not held-out power.}
+\label{fig:pilot-curves62}\end{figure}
+
+\clearpage
+
+\subsection{Variation from GS calibration}
+\label{sec:gs-calibration-uncertainty}
+
+Calibration-averaged error control differs from the null rejection probability of a frozen boundary. At $\alpha=0.025$, $B=20{,}000$ and $k=19{,}501$, the strict order-statistic rule gives a calibration-averaged crossing probability at most $(B+1-k)/(B+1)=500/20{,}001$, conditional on the independent information pilot and under exchangeable calibration and evaluation paths from the specified null model. This bound does not apply separately to every realised critical constant.
+
+For the frozen boundaries in Table~\ref{tab:tuning_null62}, the S2 $n=2000$ exact and interval null frequencies are 0.02880 and 0.02898, with conditional 95\% Wilson Monte Carlo intervals $[0.02737,0.03030]$ and $[0.02755,0.03049]$. The S1 $n=200$ exact frequency is 0.02980, with interval $[0.02664,0.03332]$. These intervals condition on calibration and exclude variation from repeating it. They indicate that these realised boundaries have null crossing probabilities above 0.025; their associated power comparisons should therefore be read together with the null frequencies, rather than as comparisons at exactly equal conditional levels. The saved calibration paths, model parameters and independent evaluation seeds agree with the specified design.
+
+\subsection{Computational checks and paired uncertainty}
+\label{sec:numerical-audit62}
+
+The primary and mixed-resolution S2 exact-observation benchmarks at $n=100$ use different growth-selected coefficients, $-0.2166326531$ and $-0.2418367347$. On the same held-out paths, their powers are 0.1506 and 0.1882, a paired difference of 0.0376 with standard error 0.00190. In their respective 5,000-path evaluation batches, the powers are 0.1438 and 0.1862. Both the coefficient and the evaluation batch therefore matter when comparing the reported estimates.
+
+The R/C++ engine was executed under R 4.5.0 and Rcpp 1.0.14. At the documented reference seeds, the exact-observation $E$ procedures in Table~\ref{tab:primary-performance} at $n=2000$ give null crossing frequencies 0.0540 for S1 (LR, $\eta=-0.3930612245$) and 0.0532 for S2 (design-informed GT, $\eta=-0.2166326531$), using growth-selected coefficients and 5,000 null datasets per scenario at one-sided $\alpha=0.05$. Mean event counts, capped stopping time and terminal log evidence also match the saved outputs. Independent native R runs with 50,000 datasets give 0.04580 (standard error 0.000935) and 0.04806 (0.000957). Independent Python runs at the same coefficients give 0.04806 (0.000957) and 0.04666 (0.000943). Native R frequencies at level 0.025 are 0.02284 and 0.02428. These finite-batch frequencies are subject to Monte Carlo variation.
+
+For the S1 $n=500$ fixed-$\log(0.7)$ reference, evaluation at the documented reference seed gives exact power 0.8206 and mean capped stopping time 3.075184, and interval power 0.7752 and mean time 3.9958. Independent 10,000-path R and Python exact powers are 0.8360 and 0.8328, with standard errors 0.00370 and 0.00373. The reference and independent batches are stored separately. On 28 identical native-R latent fixtures, 168 observation/coefficient paths and 44,082 factor comparisons, R and Python produce identical integer margins and threshold-20/40 decisions; maximum absolute log-path discrepancy is $4.11\times10^{-11}$. These checks did not identify an implemented count-law discrepancy. Agreement at these seeds does not establish equivalence of the complete R 4.4.0 and R 4.5.0 environments.
+
+Paired uncertainty for the S3 interval-observation PP-minus-LR comparison was calculated by regenerating the documented evaluation seed. At $n=500$, the PP multiplier is 1.357907692015458, with $\eta_{\rm PP}=-0.292244897959184$ and $\eta_{\rm LR}=-0.241836734693877$. The reference batch is available through regeneration from its seed; its initially saved paired file is unavailable. Regenerating the documented 5,000-path batch reproduces PP power 0.6680 and LR power 0.5954; their difference 0.0726 has paired standard error 0.00397354 and a normal Monte Carlo interval $[0.06481,0.08039]$. An independent batch of 10,000 pairs gives powers 0.6800 and 0.6027, difference 0.0773 (standard error 0.00285540), and a PP-minus-LR mean capped-time difference of $-0.6034$ years (standard error 0.01148).
+
+All primary method comparisons and exact-minus-interval comparisons retain their paired outcomes. The reported Monte Carlo intervals condition on the chosen pilot coefficient and GS calibration. Repeating the tuning pilot would add another source of variation; no interval here purports to include it. The archive supplies the fixed pilot grid, tie rule, selected profiles and independent evaluation seeds so that this dependence is reproducible.
+
+\clearpage
+
+\section{Simulation models and full grids}
 \label{app:simulations}
-These tables retain the original finite simulation batches and their distinct pilot-selected coefficients. They are historical benchmarks, not the new headline growth-versus-power comparison. The targeted numerical audit in Section~\ref{sec:numerical-audit62} reproduces the queried original cells and supplies larger independent checks. The uncalibrated OBF(1.96) column is retained only as an explicitly labelled historical comparator. It is superseded by calibrated GS in the main comparison.
+This section reports fixed specifications, mixtures, prequential procedures and growth-selected weight comparisons. The primary growth-versus-power comparison is in Section~\ref{sec:new-tuning-supplement}, and computational checks are in Section~\ref{sec:numerical-audit62}. The OBF(1.96) columns use the fixed boundary constant specified in Section~\ref{sec:app-simulation-designs}; their operating characteristics are evaluated separately from the model-calibrated GS procedure.
 
 
-The supplementary studies use the sample sizes in Section~\ref{sec:simulation}. The common event and observation models are in Appendix~\ref{sec:simulation-model}, with scenario parameters in Table~\ref{tab:simulation-scenarios}; Appendix~\ref{sec:app-simulation-designs} defines the procedures and performance measures.  
+ The common event and observation models are in Appendix~\ref{sec:simulation-model}, with scenario parameters in Table~\ref{tab:simulation-scenarios}; Appendix~\ref{sec:app-simulation-designs} defines the procedures and performance measures.  
 
 \begin{table}[H]
 \centering
@@ -118,7 +178,7 @@ For interval assessment spacing $\delta$ and planned follow-up duration $K\delta
 
 
 \subsubsection{Procedures, information schedules and performance measures}
-For a $\mathfrak G_j$-measurable weight, use $U_J$ and $V_J$ from \eqref{eq:score-identity} and \eqref{eq:curvature-identity}, and set $Z_J=U_J/\sqrt{V_J}$ for $V_J>0$. If $V_J=0$, none of the score procedures reject. Comparisons assigned to the same monitoring time are combined before a decision. The archived monitoring comparison uses four procedures:
+For a $\mathfrak G_j$-measurable weight, use $U_J$ and $V_J$ from \eqref{eq:score-identity} and \eqref{eq:curvature-identity}, and set $Z_J=U_J/\sqrt{V_J}$ for $V_J>0$. If $V_J=0$, none of the score procedures reject. Comparisons assigned to the same monitoring time are combined before a decision. The monitoring comparison uses four procedures:
 \begin{description}[style=multiline,leftmargin=6em,labelwidth=5em]
 \item[$E$] The e-process rejects at the first monitoring time with $E_j\geq20$.
 \item[Fixed] The terminal score test rejects at the prespecified end of follow-up if $Z_j\leq\Phi^{-1}(0.05)$.
@@ -153,6 +213,8 @@ In the fixed-specification experiment, however, the same normalization formula i
 \subsection{Fixed specifications, mixtures and prequential procedures}
 \label{sec:app-fixed-design}
 In the order LR, GB, PP, FH and GT, the normalization multipliers are approximately $(1,1.35180,1.27465,3.15151,0.65365)$ for interval observation. For exact observation they are $(1,1.45782,1.37477,2.84439,0.61015)$.
+
+The fixed single-weight columns use $\eta=\log(0.7)$. Cmix is an equal mixture of three complete LR processes with $\eta\in\{\log(0.5),\log(0.7),\log(0.9)\}$, each assigned mass $1/3$. Wmix is an equal mixture of the nine complete processes formed by these three coefficients and the weights LR, FH$(0,1)$ and GT, each assigned mass $1/9$. The component weights use the observation-specific normalization multipliers above.
 
 For the prequential comparators, let $a$ and $b$ be the initial numbers of enrolled control and treatment subjects, respectively. When both are positive, the smoothing factor of \citet[Section~3.2, equation~(3.7)]{TerSchureEtAl2024} is
 \[
@@ -334,7 +396,7 @@ $n$ & Scenario & Obs. & LR & GB & PP & FH & GT & Cmix & Wmix & PQ & PQ$^{-}$ \\
 
 \subsection{Alternative-specific weight comparisons}
 \label{sec:app-alternative-weights}
-Table~\ref{tab:weight-battery} compares normalized specifications with alternative-informed growth-selected values of $\eta$ selected under each true alternative. The comparisons vary both weight shape and alternative magnitude, conditional on the realized independent pilots. At $n=500$, estimated FH power in S3 is 0.000 with interval observation and 0.007 with exact observation. The maximum estimated null rejection probability across the weighted processes is 0.052.
+Table~\ref{tab:weight-battery} compares normalized specifications with alternative-informed growth-selected values of $\eta$ chosen under each true alternative. The comparisons vary both weight shape and alternative magnitude, conditional on the realized independent pilots. At $n=500$, estimated FH power in S3 is 0.000 with interval observation and 0.007 with exact observation. The maximum estimated null rejection probability across the weighted processes is 0.052.
 
 
 \enlargethispage{2\baselineskip}
@@ -712,15 +774,15 @@ $n$ & Scenario & Obs. & Procedure & Null & Power & Median stop & Mean capped sto
 \subsection{A simulation-calibrated group-sequential comparison}
 \label{sec:calibrated-gs}
 
-We make a model-specific group-sequential comparison on the same S1 and S2 designs, at total sample sizes $n\in\{100,200,500,1000,2000\}$, under exact and annual interval observation. The event and censoring models, weights and planned annual looks are those of Appendix~\ref{sec:app-monitoring-comparison}. For the e-processes, we retain each design's archived value of $\eta$ selected by the original independent alternative pilots. No value is selected using the new evaluation datasets. $E_{\rm all}$ is inspected at every valid event release; $E_{\rm annual}$ inspects the same evidence path only at annual looks. These procedures coincide under annual interval observation.
+We make a model-specific group-sequential comparison on the same S1 and S2 designs, at total sample sizes $n\in\{100,200,500,1000,2000\}$, under exact and annual interval observation. The event and censoring models, weights and planned annual looks are those of Appendix~\ref{sec:app-monitoring-comparison}. For the e-processes, we retain each design's value of $\eta$ selected by independent alternative pilots. No value is selected using the evaluation datasets. $E_{\rm all}$ is inspected at every valid event release; $E_{\rm annual}$ inspects the same evidence path only at annual looks. Thus, these procedures coincide under annual interval observation.
 
 For each scenario, sample size and observation scheme, 1,000 independent null pilot datasets estimate the information fractions $t_k$ at the annual looks, using the ratio of mean cumulative information at look $k$ to that at the final look. A separate set of $B_c=20{,}000$ null paths gives
 \[
  M_b=\max_{k:V_b(\tau_k)>0}\{-Z_b(\tau_k)\sqrt{t_k}\}.
 \]
-Set $M_b=-\infty$ when no look has positive information. We take $c$ to be the 19,001st ascending order statistic of these maxima and reject at the first annual look with $-Z(\tau_k)\sqrt{t_k}>c$. The strict inequality keeps the empirical calibration rejection fraction at or below 0.05 when maxima tie. We call this procedure GS. The calibration is specific to the simulation model; it does not provide an exact finite-sample conditional guarantee for other data-generating laws or inspection schedules. The original OBF(1.96) and Fixed procedures are retained as references.
+Set $M_b=-\infty$ when no look has positive information. We take $c$ to be the 19,001st ascending order statistic of these maxima and reject at the first annual look with $-Z(\tau_k)\sqrt{t_k}>c$. The strict inequality keeps the empirical calibration rejection fraction at or below 0.05 when maxima tie. We call this procedure GS. The calibration is specific to the simulation model; it does not provide an exact finite-sample conditional guarantee for other data-generating laws or inspection schedules. OBF(1.96) and Fixed are included as reference procedures.
 
-Independent evaluation uses 5,000 null and 5,000 alternative datasets per scenario and sample size. Exact and interval analyses and all procedures share each latent evaluation dataset. The information pilots, boundary-calibration paths and evaluation datasets are mutually independent. Reported Monte Carlo standard errors are conditional on the realized pilot information schedules, calibrated constants and archived values of $\eta$; they exclude variation from repeating calibration. Mean capped duration assigns the planned end of follow-up to every nonrejecting path. The implementation uses Python and independently checks finite-support factors and subject-level table construction against direct enumeration; it does not replay the original R random-number streams.
+Independent evaluation uses 5,000 null and 5,000 alternative datasets per scenario and sample size. Exact and interval analyses and all procedures share each latent evaluation dataset. The information pilots, boundary-calibration paths and evaluation datasets are mutually independent. Reported Monte Carlo standard errors are conditional on the realized pilot information schedules, calibrated constants and selected values of $\eta$; they exclude variation from repeating calibration. Mean capped duration assigns the planned end of follow-up to every nonrejecting path. The implementation uses Python and independently checks finite-support factors and subject-level table construction against direct enumeration; the Python and R evaluations use separate random-number streams.
 
 The calibrated constants range from 1.7947 to 1.8531. Independent null crossing estimates for GS range from 0.0470 to 0.0548, and their 95\% Wilson Monte Carlo intervals all include 0.05. These intervals describe evaluation uncertainty conditional on calibration. Table~\ref{tab:gs-calibrated-full} gives the full grid.
 
@@ -876,6 +938,8 @@ $n$ & Scenario & Obs. & Procedure & Null (SE) & Power (SE) & Median stop & Mean 
 \label{fig:calibrated-gs}
 \end{figure}
 
+\clearpage
+
 \subsection{Common-grid interval-censored benchmark}
 \label{sec:ic-benchmark}
  Estimated null rejection probabilities for the Fay--Shaw benchmark \citep{Sun1996,FayShaw2010} range from 0.0448 to 0.0548, compared with 0.0446 to 0.0554 for Fixed LR. The scores agree throughout evaluation, but the tests disagree on rejection in 250 of the 250,000 interval-record datasets (0.10\%) because their variance estimates differ.
@@ -891,7 +955,6 @@ $n$ & Scenario & Obs. & Procedure & Null (SE) & Power (SE) & Median stop & Mean 
 % Data rows must be regenerated from the audited CSVs; do not hand-edit.
 % summary.csv SHA256: 64110e46cef2422d1935c09921069eb7c839fb2ae7f3cfb77e7fcbc5f3b59ea1
 % paired_differences.csv SHA256: 8df51beb877586a177c692983111cd62413f5e3cda979c575524a5480b84674d
-\clearpage
 \begingroup
 \scriptsize
 \setlength{\tabcolsep}{4pt}
@@ -997,7 +1060,7 @@ $n$ & $\delta$ & $K$ & RC & $E$ null & $E$ power & Fixed power & OBF power & Rep
 \label{sec:design-sensitivity}
 We combine the five sample sizes with two treatment-assignment probabilities, $p_T\in\{1/2,1/3\}$, and two probabilities of loss to follow-up, $d\in\{0.08,0.20\}$. Realized group sizes remain random. Both groups have cure probability 0.15, the susceptible control hazard is 0.21, and the susceptible treatment-to-control hazard ratio is 0.70 under the alternative. Follow-up ends at year 8.
 
-Loss to follow-up follows the shifted geometric mechanism in Section~\ref{sec:simulation-model}.  We use logrank weights and retain one reference value of $\eta$ for each observation scheme throughout the grid. These values of $\eta$ are selected to maximize mean terminal log evidence in the pilot datasets at $n=500$, $p_T=1/2$, $d=0.14$ and hazard ratio 0.70. For each case, 1,000 independent null pilot datasets determine the information schedule for the O'Brien--Fleming comparator. 
+Loss to follow-up follows the shifted geometric mechanism in Section~\ref{sec:simulation-model}. We use logrank weights and retain one reference value of $\eta$ for each observation scheme throughout the grid. These values of $\eta$ are selected to maximize mean terminal log evidence in the pilot datasets at $n=500$, $p_T=1/2$, $d=0.14$ and hazard ratio 0.70. For each case, 1,000 independent null pilot datasets determine the information schedule for the O'Brien--Fleming comparator. 
 
 
 \par
@@ -1411,55 +1474,6 @@ $n$ & Scenario & Analysis & 0 & 0.25 & 0.50 & 0.75 & 1 \\
 \endgroup
 
 
-\section{Independent growth and power tuning}
-\label{sec:new-tuning-supplement}
-
-The primary comparison uses the S1/S2 data-generating laws in Section~\ref{sec:simulation} and the same finite-support conditional likelihoods. The paired growth-versus-power comparison is reported here; earlier growth-only comparisons are retained separately in Section~\ref{app:simulations}. S1 uses $w_j=1$. For S2, $w_j=1/\max\{S_0(t_j),0.10\}$ with $S_0(t)=0.15+0.85\exp(-0.25t)$; $t_j$ is an exact failure time or the interval right endpoint. The values of $\eta$ are selected separately by sample size and observation scheme, with power selection also depending on $\alpha$.
-
-The alternative pilot contains 5,000 datasets and the 50 equally spaced candidate coefficients from $-1.25$ to $-0.015$. Growth selects the largest average terminal log evidence. Power selects the largest fraction of paths crossing $1/\alpha$ at the intended monitoring times; equal fractions are resolved by mean terminal log evidence, then smaller coefficient magnitude. The held-out paths are independent of all pilots and calibrations. The design contains 50,000 pilot latent datasets and 280,000 held-out latent datasets across its scenario/sample-size cells. Exact and interval observation maps are paired.
-
-\subsection{Calibrated score comparison}
-
-Let $U_k$ and $V_k$ be the weighted score and conditional variance at annual look $k$. Define $Z_k=U_k/\sqrt{V_k}$ when $V_k>0$, and use zero otherwise. Independent null information pilots determine $f_k=\widehat{\mathbb E}_0(V_k)/\widehat{\mathbb E}_0(V_T)$. For each independent calibration path, form $H=\max_k\{-Z_k\sqrt{f_k}\}$. With $B=20{,}000$ calibration paths, the critical constant is ascending order statistic $\lceil(B+1)(1-\alpha)\rceil$. GS rejects at the first annual look with $-Z_k\sqrt{f_k}$ strictly greater than this constant. The information fractions and calibration paths are those independently generated for the earlier calibrated comparison; their hashes are unchanged. Each significance level uses its own order statistic. This is calibration under the specified simulation model, not a conditional distribution-free score result.
-
-The e-process is inspected after each exact failure or completed annual release. An additional annual-only inspection of the exact process retains the coefficient selected for the full process, and is not separately power-tuned. Fixed rejects when the final score is at or below the standard normal lower $\alpha$ quantile. All null and alternative comparisons use saved replicate-level decisions. A normalised score with zero terminal variance does not reject.
-
-\input{tables/tuning_power62.tex}
-\input{tables/tuning_null62.tex}
-\input{tables/tuning_stop62.tex}
-\input{tables/tuning_paired62.tex}
-\input{tables/tuning_eta62.tex}
-
-\begin{figure}[p]\centering
-\includegraphics[width=\textwidth]{figures/power_comparison_alpha0025.pdf}
-\caption{Held-out power at one-sided $\alpha=0.025$. The design and conditional Monte Carlo errors match the main power comparison; the e-process threshold is 40.}
-\label{fig:power02562}\end{figure}
-\begin{figure}[p]\centering
-\includegraphics[width=\textwidth]{figures/null_comparison_alpha005.pdf}
-\caption{Held-out null crossing frequencies at $\alpha=0.05$. E-process coefficients come from independent alternative pilots; GS constants come from independent null calibration.}
-\label{fig:null0562}\end{figure}
-\begin{figure}[p]\centering
-\includegraphics[width=\textwidth]{figures/null_comparison_alpha0025.pdf}
-\caption{Held-out null crossing frequencies at $\alpha=0.025$, with one conditional Monte Carlo standard error.}
-\label{fig:null02562}\end{figure}
-\begin{figure}[p]\centering
-\includegraphics[width=\textwidth]{figures/pilot_power_vs_eta62.pdf}
-\caption{Pilot crossing probability against tilt magnitude at $\alpha=0.05$. Curves use the 5,000 independent alternative pilots; markers indicate growth and power choices on the fixed grid. These curves describe selection, not held-out power.}
-\label{fig:pilot-curves62}\end{figure}
-
-\subsection{Numerical audit and paired uncertainty}
-\label{sec:numerical-audit62}
-
-The primary and mixed-resolution S2 exact-observation benchmarks at $n=100$ used different growth-selected coefficients, $-0.2166326531$ and $-0.2418367347$. On the same new held-out paths, their powers are 0.1506 and 0.1882, a paired difference of 0.0376 with standard error 0.00190. The documented specification difference explains a substantial change; the earlier 0.1438 versus 0.1862 also comes from different evaluation batches.
-
-The recovered R/C++ engine was executed under R 4.5.0 and Rcpp 1.0.14. At the archived seeds, the S1/S2 $n=2000$ exact null frequencies reproduce as 0.0540 and 0.0532, including mean event counts, capped stopping time and terminal log evidence. Fresh native R runs with 50,000 datasets give 0.04580 (standard error 0.000935) and 0.04806 (0.000957). Independent Python runs at the same coefficients give 0.04806 (0.000957) and 0.04666 (0.000943). Native R frequencies at level 0.025 are 0.02284 and 0.02428. An empirical frequency can exceed a valid population bound through Monte Carlo variation; the old estimates are not transcription errors.
-
-For the S1 $n=500$ fixed-$\log(0.7)$ reference, archived-seed regeneration gives exact power 0.8206 and mean capped stopping time 3.075184, and interval power 0.7752 and mean time 3.9958. Fresh 10,000-path R and Python exact powers are 0.8360 and 0.8328, with standard errors 0.00370 and 0.00373. The new and archived batches are retained separately. On 28 identical native-R latent fixtures, 168 observation/coefficient paths and 44,082 factor comparisons, R and Python produce identical integer margins and threshold-20/40 decisions; maximum absolute log-path discrepancy is $4.11\times10^{-11}$. These checks did not identify an implemented count-law discrepancy. They do not recreate the complete original R 4.4.0 environment.
-
-The missing S3 interval-observation PP-minus-LR uncertainty was recovered from the archived evaluation seed. At $n=500$, the PP multiplier is 1.357907692015458, with $\eta_{\rm PP}=-0.292244897959184$ and $\eta_{\rm LR}=-0.241836734693877$. The original raw paired file was not recovered. Regenerating the documented 5,000-path batch reproduces PP power 0.6680 and LR power 0.5954; their difference 0.0726 has paired standard error 0.00397354 and a normal Monte Carlo interval $[0.06481,0.08039]$. An independent batch of 10,000 pairs gives powers 0.6800 and 0.6027, difference 0.0773 (standard error 0.00285540), and a PP-minus-LR mean capped-time difference of $-0.6034$ years (standard error 0.01148).
-
-All new primary method comparisons and exact-minus-interval comparisons retain their paired outcomes. The reported Monte Carlo intervals condition on the chosen pilot coefficient and GS calibration. Repeating the tuning pilot would add another source of variation; no interval here purports to include it. The archive supplies the fixed pilot grid, tie rule, selected profiles and independent evaluation seeds so that this dependence is reproducible.
-
 \section{Prospective recruitment, missed visits and continuation}
 \label{sec:prospective-supplement}
 
@@ -1467,7 +1481,7 @@ Each simulated study contains five equal-sized recruitment cohorts entering at c
 
 At an attended visit, a subject without an earlier positive assessment enters the table defined by recruitment cohort, last documented negative elapsed time and current elapsed time. A negative assessment moves that subject's last-negative time forward; a positive assessment removes the subject permanently after its single event contribution. Missed visits do neither. Actual release time is cohort entry plus current elapsed time. Tables are processed by calendar time, cohort, then last-negative time. Monitoring occurs only after every table at that calendar time. The common-probability argument in Section~\ref{sec:prospective-design} applies within each table, including after a missed visit and return. It does not pool incompatible elapsed times.
 
-All experiments use LR at the prespecified $\eta=\log(0.7)$, not an additional tuned choice. There are 10,000 datasets per sample-size/null-or-alternative cell. The last release is calendar year 10. The code saves crossings, durations, full-follow-up events and informative-table counts. In particular, informative-event counts describe the available scheduled record, not recruitment or events accrued only up to a stopping decision.
+All experiments use LR at the prespecified $\eta=\log(0.7)$, not an additional tuned choice. There are 10,000 datasets per sample-size/null-or-alternative cell. The final release occurs in calendar year 10. The code saves crossings, durations, full-follow-up events and informative-table counts. In particular, informative-event counts describe the available scheduled record, not recruitment or events accrued only up to a stopping decision.
 
 \input{tables/prospective62.tex}
 
@@ -1494,7 +1508,7 @@ Under differential schedules, common latent survival does not imply the hypergeo
 
 \subsection{CAV evidence and alternative profiles}
 
-Table~\ref{tab:applications} reports the CAV evidence under the endpoint-release replay in Section~\ref{sec:application-plan}. The purpose is to compare working specifications under the same interpretation of the recorded events, censoring and information release. The risk-set denominator in its Kaplan--Meier estimate includes all stratum members still under observation at each earlier detection time. It does not pool only records ending in one comparison batch. All tables in a batch use the same pre-release estimate.
+Table~\ref{tab:applications} reports the CAV evidence under the endpoint-release replay in Section~\ref{sec:application-plan}. The purpose is to compare working specifications under the same interpretation of the recorded events, censoring and information release. The risk-set denominator in its Kaplan--Meier estimate includes all stratum members under observation at each earlier detection time. It does not pool only records ending in one comparison batch. All tables in a batch use the same pre-release estimate.
 
 
 At $q=0.25$ years, the informative-table survival estimates range from 0.297 to 1. No informative PP weight is zero. The bounded GT profile reaches one in 14 of the 70 informative tables. Changing its fixed scale to $a=0.25$ gives a GT maximum of 9.07 and terminal value 2.86, with no crossing of 20; the LR--GT mixture ends at 18.77 after crossing at 5.125 years. This changes the working alternative magnitude as well as its temporal shape.
@@ -1504,17 +1518,25 @@ The primary replay releases final-negative status in the bin containing the fina
 \input{tables/clinical_evidence62.tex}
 \input{tables/clinical_ranges62.tex}
 
-\subsection{PsA record structure and suitability}
+\subsection{PsA evidence and record structure}
 \label{sec:application-psor}
 
-The \texttt{msm::psor} object contains 806 rows for 305 patients. No consecutive run in the same state contains more than two rows, and all 174 patients with no state change have exactly two rows. The previously selected cohort of 185 patients contains 72 progressors and 113 nonprogressors. Every nonprogressor has only a baseline and one follow-up record, and no eligible patient has more than one damage-free follow-up record. Consequently, all 46 preprogression intervals with a positive left endpoint end in progression. Selecting a stored visit by time alone cannot supply the missing negative assessments or establish outcome-independent table membership.
+The \texttt{msm::psor} object contains 806 rows for 305 patients. No consecutive run in the same state contains more than two rows, and all 174 patients with no state change have exactly two rows. The selected cohort of 185 patients contains 72 progressors and 113 nonprogressors. Every nonprogressor has only a baseline and one follow-up record, and no eligible patient has more than one damage-free follow-up record. Consequently, all 46 preprogression intervals with a positive left endpoint end in progression. Selecting a stored visit by time alone cannot supply the missing negative assessments or establish outcome-independent table membership.
 
-This record pattern is consistent with a compressed history, but the original compression mechanism was not verified. The package help labels the time variable \texttt{months}; the 170 intervals bracketing a state increase have median 0.8884 and lower quartile 0.5243 in stored units. The source study describes assessments every 6--12 months \citep{GladmanFarewell1999}. These facts do not establish a conversion from the stored values to years or show that six stored units implement the clinical protocol. We therefore omit the PsA evidence calculation. The original data construction and physical time unit remain unconfirmed; no unit conversion is used.
+This record pattern is consistent with a compressed history, but the compression mechanism is unverified. The package help labels the time variable \texttt{months}; the 170 intervals bracketing a state increase have median 0.8884 and lower quartile 0.5243 in stored units. The source study describes assessments every 6--12 months \citep{GladmanFarewell1999}. The illustration uses the stored scale and widths $q=3,6,12$, with no conversion to years or claim that a width reproduces the clinical assessment schedule. Nominal bin edges index comparisons and do not supply unrecorded negative assessments.
+
+\input{tables/psa_summary63.tex}
+
+The first recorded progression truncates each patient's history before the last assessment in each nominal bin is selected. Tables match the preceding and current retained bins and baseline effusion status, and are processed by current bin, preceding bin and stratum. Evidence is inspected after all tables at a release. The 72 progressions are retained at every width. At $q=6$, the 61 informative progressions belong to four informative tables; the other 11 contribute factors of one. No bounded-profile process reaches the reference value 20 at any of the three widths.
 
 \subsection{Record construction and processing conventions}
 \label{sec:clinical-record-details}
 
-The reproducibility archive contains the public CRAN \texttt{msm} 1.8.2 object, documentation and CSV exports in \path{round62/clinical/data/}. Selected original rows are recorded in \path{round62/clinical/results/human_audit_raw_rows62.csv}. Its \texttt{raw\_row\_number} field is the one-based row number in the unmodified data frame, excluding the CSV header. Table~\ref{tab:clinical-record-conventions} maps these records to the stated processing rules.
+For survival-based weights, we use a Kaplan--Meier summary of first-detection times under a declared endpoint-release replay. A first detection is assigned its positive angiogram time; a subject without detected CAV is censored at the last recorded negative state, using the transplant baseline when no later negative assessment is available. The endpoint record, including whether it is final, is declared available at the upper edge of its rounding bin. Before each comparison batch, the estimate uses only earlier endpoint releases, administratively censoring the remaining subjects at the preceding bin edge. Thus its denominators are detection-time risk sets. Final-negative status is assigned retrospectively; its availability at that time is an analysis convention. This estimate describes first detection in the constructed replay and does not estimate latent CAV onset without further observation assumptions.
+
+For PsA, time zero is the first damage-free record. The first recorded state above 1 defines progression; otherwise follow-up is censored at the last recorded damage-free assessment. At width $q$, an endpoint at time $t>0$ is released at $q\lceil t/q\rceil$. Before release $kq$, the Kaplan--Meier estimate within each baseline effusion stratum uses only endpoints released before $kq$, and administratively censors the remaining baseline members at $(k-1)q$. Thus subjects without a disclosed endpoint remain in the earlier detection-time risk sets. This uses the same retrospective final-status convention as the CAV replay, with the PsA binning rule stated in Section~\ref{sec:application-psa-main}.
+
+The reproducibility archive contains the public CRAN \texttt{msm} 1.8.2 object, documentation and CSV exports in \path{round62/clinical/data/}. Selected source rows are recorded in \path{round62/clinical/results/human_audit_raw_rows62.csv}. Its \texttt{raw\_row\_number} field is the one-based row number in the unmodified data frame, excluding the CSV header. Table~\ref{tab:clinical-record-conventions} maps these records to the stated processing rules.
 
 \begingroup
 \small
@@ -1522,14 +1544,14 @@ The reproducibility archive contains the public CRAN \texttt{msm} 1.8.2 object, 
 \setlength{\LTcapwidth}{\textwidth}
 \renewcommand{\arraystretch}{1.12}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.42\textwidth}@{}}
-\caption{Selected clinical records and their processing conventions. The PsA records document the suitability finding in Section~\ref{sec:application-psor}; the CAV records illustrate the construction used in Section~\ref{sec:application-plan}.}\label{tab:clinical-record-conventions}\\
+\caption{Selected clinical records and their processing conventions. The PsA records illustrate the conventions and record limitations in Section~\ref{sec:application-psor}; the CAV records illustrate the construction used in Section~\ref{sec:application-plan}.}\label{tab:clinical-record-conventions}\\
 \toprule
-Dataset and patient & Selected original records & Interpretation in the illustration\\
+Dataset and patient & Selected source records & Interpretation in the illustration\\
 \midrule
 \endfirsthead
 \multicolumn{3}{c}{\tablename\ \thetable{} (continued)}\\
 \toprule
-Dataset and patient & Selected original records & Interpretation in the illustration\\
+Dataset and patient & Selected source records & Interpretation in the illustration\\
 \midrule
 \endhead
 \midrule
@@ -1537,9 +1559,9 @@ Dataset and patient & Selected original records & Interpretation in the illustra
 \endfoot
 \bottomrule
 \endlastfoot
-PsA, patient 1 & Rows 1--2: stored times 6.4606 and 17.0780; both state 1 & Only the stored endpoints are available. Intermediate negative assessments are not reconstructed; PsA is excluded.\\
+PsA, patient 1 & Rows 1--2: stored times 6.4606 and 17.0780; both state 1 & Only the stored endpoints are available. Intermediate negative assessments are not reconstructed; the final recorded negative state supplies the censoring endpoint.\\
 PsA, patient 25 & Rows 53--55: 19.8200/state 1, 22.4894/state 1, 28.6605/state 2 & The records locate a negative follow-up and progression. No additional scheduled visits or time-unit conversion are inferred.\\
-PsA, patient 60 & Rows 123--125: 6.3990/state 1, 12.1348/state 1, 18.8152/state 2 & At native $q=6$ this is the sole event in the $(6,18]$ table. The missing repeated negative records are one reason for excluding PsA.\\
+PsA, patient 60 & Rows 123--125: 6.3990/state 1, 12.1348/state 1, 18.8152/state 2 & At native $q=6$ this is the sole event in the $(6,18]$ table. The nominal interval labels do not imply assessments at its edges.\\
 PsA, patient 146 & Rows 295--297: 0.2697/state 1, 3.4894/state 1, 6.6461/state 2 & The package labels the stored unit as months. Its physical interpretation remains unresolved; no conversion to years is used.\\
 CAV, patient 100002 & Transplant baseline, first negative angiogram at 1.002739726 years, first positive at 2.002739726 years, and subsequent records & The first positive angiogram defines detected CAV. Subsequent records do not contribute additional first events.\\
 CAV, patient 100020 & Negative examinations followed by death, with last negative at 1.989041096 years & Follow-up ends at the last negative state. A sensitivity replay delays disclosure of that status until death; death is not counted as CAV.\\
@@ -1552,7 +1574,7 @@ CAV, patient 100558 & Negative interval 2.912328767--3.071232877 years & Both en
 \begingroup
 \clubpenalty=10000
 \widowpenalty=10000
-The analyses are retrospective: prospective specification of the weights, tilts and rounding widths is not documented, and the original calendar-time availability of the records cannot be reconstructed. First positive angiograms define detected CAV events. Follow-up without detected CAV ends at the last negative assessment, or at transplant baseline when no later negative assessment is recorded. Final-negative status is assigned retrospectively to its endpoint bin. The detection-time Kaplan--Meier estimate summarises first detection under this convention. Death may be informative. The displayed paths and crossings are descriptive; an inferential interpretation would require the conditional count law for the admitted history and a justified observation model.
+The analyses are retrospective: prospective specification of the weights, tilts and rounding widths is not documented, and the calendar-time availability of the records cannot be reconstructed. First positive angiograms define detected CAV events. Follow-up without detected CAV ends at the last negative assessment, or at transplant baseline if no later negative assessment is recorded. Final-negative status is assigned retrospectively to its endpoint bin. The detection-time Kaplan--Meier estimate summarises first detection under this convention. Death may be informative. The displayed paths and crossings are descriptive; an inferential interpretation would require the conditional count law for the admitted history and a justified observation model.
 
 The archive records computational checks of raw exports, cohort membership, event accounting, time ordering, comparison formation, weights and numerical agreement between R and Python. These checks concern the calculations under the stated conventions and do not constitute an independent clinical-data audit.
 \par\endgroup
@@ -1579,7 +1601,7 @@ on the completion vector. When these retained probabilities are common,
 conditioning on the total retained event count gives the central
 hypergeometric law. Thus independent completion is sufficient, while some
 outcome-dependent completion mechanisms also preserve the allocation law.
-Different retained probabilities across groups break this argument.
+However, different retained probabilities across groups break this argument.
 
 We generate independent exponential event times with rate 0.15 per year in
 both groups, with fixed equal group sizes and total $n\in\{100,500\}$.
@@ -1643,7 +1665,7 @@ One asymptotic version uses deterministic terminal information $I_n\to\infty$ an
  \sup_{0\leq t\leq1}\left|\frac{V_n(t)}{I_n}-t\right|
  \ \xrightarrow{\mathbb P}\ 0,
 \]
-where the first convergence is functional convergence in $D[0,1]$ to the continuous displayed limit. For fixed $b>0$, let $\eta_n=-b/\sqrt{I_n}$ and suppose
+where the first convergence is functional convergence in $D[0,1]$ to the displayed continuous limit. For fixed $b>0$, let $\eta_n=-b/\sqrt{I_n}$ and suppose
 \[
  \sup_{0\leq t\leq1}
  \left|\log E_n(t;\eta_n)-\eta_nU_n(t)

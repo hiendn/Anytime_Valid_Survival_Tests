@@ -1,0 +1,182 @@
+{
+  "schema_version": 2,
+  "scope": "Canonical checked-in PDF identity, frozen numeric inputs and separate reproduction routes. Source/data agreement does not imply byte-identical rendering.",
+  "canonical_asset_creator": "Matplotlib v3.10.8",
+  "original_plot_sources": {
+    "primary_and_pilot": {
+      "archive_path": "revision/round62/simulations/make_outputs62.py",
+      "source_sha256": "bb650af934c9abfbe1ed86cad821edf3995f2c8ffffe9c9abc84ada1635f74ca",
+      "recovered_plot_lines": [
+        [
+          16,
+          43
+        ],
+        [
+          83,
+          99
+        ]
+      ]
+    },
+    "cav": {
+      "archive_path": "revision/round62/clinical/cav_recompute62.py",
+      "source_sha256": "b633a2dcfeb7fbddf3b175b6490bf1575919821dddd1ff75007351f4b0d3c2f7",
+      "recovered_plot_lines": [
+        [
+          149,
+          170
+        ]
+      ]
+    },
+    "psa": {
+      "archive_path": "revision/round63/clinical/psa_replay63.py",
+      "source_sha256": "48ac3dd24aacf88e95912bd2bd637ee604f9150c8ed5d3923dd59fb5ffa2a5dd",
+      "recovered_plot_lines": [
+        [
+          207,
+          224
+        ]
+      ]
+    }
+  },
+  "figures": {
+    "cav_evidence62": {
+      "PDF": "cav_evidence62.pdf",
+      "canonical_sha256": "aa40b6f434d613bd7652d64c8c7f471a662327cef3a7af8fd3dbff953eb03002",
+      "canonical_bytes": 18831,
+      "canonical_producer": "Matplotlib pdf backend v3.10.8",
+      "canonical_size_points": [
+        539.739,
+        324.305
+      ],
+      "data": "data/cav_evidence.csv",
+      "plotted_values": 306,
+      "R_source": "cav_evidence62.R",
+      "python_source": "reproduce_figures.py",
+      "python_origin": "cav",
+      "python_route": "recovered plotting statements; input/output refactor",
+      "archive_asset": "revision/round62/revised_project/figures/cav_evidence62.pdf"
+    },
+    "gs_calibration61": {
+      "PDF": "gs_calibration61.pdf",
+      "canonical_sha256": "82bde10205f4e0b3d7da55c4b24e19f37113e3501085bff2d0198b7b17c60435",
+      "canonical_bytes": 34700,
+      "canonical_producer": "Matplotlib pdf backend v3.10.8",
+      "canonical_size_points": [
+        518.4,
+        684.0
+      ],
+      "data": "data/gs_calibration.csv",
+      "plotted_values": 200,
+      "R_source": "gs_calibration61.R",
+      "python_source": "reproduce_figures.py",
+      "python_origin": null,
+      "python_route": "new reconstruction from frozen values; original Matplotlib plotting source unavailable",
+      "archive_asset": "revision/round62/revised_project/figures/gs_calibration61.pdf"
+    },
+    "null_comparison_alpha0025": {
+      "PDF": "null_comparison_alpha0025.pdf",
+      "canonical_sha256": "dde89ee28f6fdd5ec33c2e7a070562e6580fa205638c18bcbba09ff7500c009e",
+      "canonical_bytes": 20348,
+      "canonical_producer": "Matplotlib pdf backend v3.10.8",
+      "canonical_size_points": [
+        498.196,
+        386.98
+      ],
+      "data": "data/primary_comparison.csv",
+      "plotted_values": 60,
+      "R_source": "null_comparison_alpha0025.R",
+      "python_source": "reproduce_figures.py",
+      "python_origin": "primary_and_pilot",
+      "python_route": "recovered plotting statements; input/output refactor",
+      "archive_asset": "revision/round62/revised_project/figures/null_comparison_alpha0025.pdf"
+    },
+    "null_comparison_alpha005": {
+      "PDF": "null_comparison_alpha005.pdf",
+      "canonical_sha256": "6748926f61c06f95d728a44efa1929222c19f544b8ca310ac5d2e4812c02e0aa",
+      "canonical_bytes": 20616,
+      "canonical_producer": "Matplotlib pdf backend v3.10.8",
+      "canonical_size_points": [
+        498.221,
+        386.98
+      ],
+      "data": "data/primary_comparison.csv",
+      "plotted_values": 60,
+      "R_source": "null_comparison_alpha005.R",
+      "python_source": "reproduce_figures.py",
+      "python_origin": "primary_and_pilot",
+      "python_route": "recovered plotting statements; input/output refactor",
+      "archive_asset": "revision/round62/revised_project/figures/null_comparison_alpha005.pdf"
+    },
+    "pilot_power_vs_eta62": {
+      "PDF": "pilot_power_vs_eta62.pdf",
+      "canonical_sha256": "9290dbf13f6c4f7f367d011a638150028171c66e9354f026449343982b8ef922",
+      "canonical_bytes": 21611,
+      "canonical_producer": "Matplotlib pdf backend v3.10.8",
+      "canonical_size_points": [
+        496.327,
+        381.454
+      ],
+      "data": "data/pilot_curves.csv",
+      "plotted_values": 400,
+      "R_source": "pilot_power_vs_eta62.R",
+      "python_source": "reproduce_figures.py",
+      "python_origin": "primary_and_pilot",
+      "python_route": "recovered plotting statements; input/output refactor",
+      "archive_asset": "revision/round62/revised_project/figures/pilot_power_vs_eta62.pdf"
+    },
+    "power_comparison_alpha0025": {
+      "PDF": "power_comparison_alpha0025.pdf",
+      "canonical_sha256": "2e02b5c677f66e6cd50aaeef0dccf709e76481e2694b446113791b2064661cef",
+      "canonical_bytes": 21843,
+      "canonical_producer": "Matplotlib pdf backend v3.10.8",
+      "canonical_size_points": [
+        498.247,
+        386.98
+      ],
+      "data": "data/primary_comparison.csv",
+      "plotted_values": 80,
+      "R_source": "power_comparison_alpha0025.R",
+      "python_source": "reproduce_figures.py",
+      "python_origin": "primary_and_pilot",
+      "python_route": "recovered plotting statements; input/output refactor",
+      "archive_asset": "revision/round62/revised_project/figures/power_comparison_alpha0025.pdf"
+    },
+    "power_comparison_alpha005": {
+      "PDF": "power_comparison_alpha005.pdf",
+      "canonical_sha256": "25dacb659a6a50bafc0736dda9aa6a56486875710f569f4ec1dacd331d4f8503",
+      "canonical_bytes": 21767,
+      "canonical_producer": "Matplotlib pdf backend v3.10.8",
+      "canonical_size_points": [
+        498.247,
+        386.98
+      ],
+      "data": "data/primary_comparison.csv",
+      "plotted_values": 80,
+      "R_source": "power_comparison_alpha005.R",
+      "python_source": "reproduce_figures.py",
+      "python_origin": "primary_and_pilot",
+      "python_route": "recovered plotting statements; input/output refactor",
+      "archive_asset": "revision/round62/revised_project/figures/power_comparison_alpha005.pdf"
+    },
+    "psa_evidence63": {
+      "PDF": "psa_evidence63.pdf",
+      "canonical_sha256": "147c324de70236f0ee00ca439a03edf10edc345033a72349fd9afb0f5e2d1dec",
+      "canonical_bytes": 15986,
+      "canonical_producer": "Matplotlib pdf backend v3.10.8",
+      "canonical_size_points": [
+        539.748,
+        295.02
+      ],
+      "data": "data/psa_evidence.csv",
+      "plotted_values": 24,
+      "R_source": "psa_evidence63.R",
+      "python_source": "reproduce_figures.py",
+      "python_origin": "psa",
+      "python_route": "recovered plotting statements; input/output refactor",
+      "archive_asset": "revision/round62/revised_project/figures/psa_evidence63.pdf"
+    }
+  },
+  "original_gs_python_source_recovered": false,
+  "R_runtime_in_this_integration": "unavailable; no R execution claim",
+  "psa_time_units": "stored time units; no conversion to years"
+}

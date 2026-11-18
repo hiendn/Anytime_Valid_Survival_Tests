@@ -1,45 +1,91 @@
-# Manuscript figures generated in R
+# Reproducing the eight manuscript figures
 
-Every included figure has an R file with the same basename. All seven PDFs are drawn with base R from four small, full-precision CSV inputs in `data/`. The sources do not need the large simulation archive, a Python installation, or an R plotting package. `figure_helpers.R` is the shared drawing implementation used by the individual scripts and both root-level figure commands.
+The eight PDFs included by the current combined manuscript are preserved canonical Matplotlib assets. Their SHA-256 hashes are recorded in `FIGURE_SOURCES.json`; they are not the older R renderings. Editable Python and base-R routes reproduce the saved numerical results into separate output directories. They do not rerun simulations or recompute clinical evidence.
 
-From the manuscript project root, regenerate all seven into a separate build directory:
+## Python route
 
-```sh
-Rscript --vanilla Reproduce_Figures.R --output build/figures
-```
-
-To regenerate one figure:
+From the project root:
 
 ```sh
-Rscript --vanilla figures/cav_evidence62.R --output build/figures
+python3 Reproduce_Figures.py --output build/figures-python
+python3 figures/verify_figure_sources.py --mode python --output-dir build/figures-python --output build/figures-python/verification.json
 ```
 
-Each script can be run from another working directory by supplying its absolute path. Paths containing spaces are supported. Each command writes the PDF and an adjacent inventory CSV binding it to the R source, shared helper and input data. The all-figure command also writes `FIGURE_INVENTORY.csv`.
-
-The default command leaves the included manuscript PDFs untouched. To regenerate and replace the actual included PDFs, use:
+The direct entry point is equivalent:
 
 ```sh
-Rscript --vanilla Reproduce_Figures.R --output build/figures --update-manuscript
+python3 figures/reproduce_figures.py --output build/figures-python
 ```
 
-This copies the seven generated PDFs into `figures/` after every plot succeeds. The individual figure scripts and `Clinical_Figures.R` also support `--update-manuscript` for their output. Recompile the manuscript after replacement. The printed table values and figure captions are not changed by these commands.
-
-| Included PDF and R basename | Input CSV | Displayed values |
-| --- | --- | --- |
-| `power_comparison_alpha005` | `primary_comparison.csv` | 80 estimates, with one Monte Carlo SE |
-| `power_comparison_alpha0025` | `primary_comparison.csv` | 80 estimates, with one Monte Carlo SE |
-| `null_comparison_alpha005` | `primary_comparison.csv` | 60 estimates, with one Monte Carlo SE |
-| `null_comparison_alpha0025` | `primary_comparison.csv` | 60 estimates, with one Monte Carlo SE |
-| `pilot_power_vs_eta62` | `pilot_curves.csv` | 400 curve points and 16 selection markers |
-| `cav_evidence62` | `cav_evidence.csv` | Six profiles, each with 51 release-time values |
-| `gs_calibration61` | `gs_calibration.csv` | 100 powers and 100 mean capped durations, with their respective Monte Carlo SEs |
-
-The primary plots preserve both selected e-processes and their original comparators. All four pilot panels share one y-axis scale. The clinical plot uses the q=0.25, floor=0.5 endpoint replay with no death delay; it retains all six right-continuous evidence paths, initial wealth one, a log evidence axis and the descriptive reference at 20. The LR-GT curve is the arithmetic average of the complete LR and GT evidence processes. The calibrated comparison uses the `GS_calibrated` procedure and includes nonrejections in capped duration means. Axis meanings are preserved. Figure dimensions retain the original aspect ratios to the nearest whole PDF point (within 0.2%).
-
-`data/DATA_MANIFEST.json` identifies the original frozen CSV, selection rule, columns and SHA-256 hashes for each compact input. Values are copied as exact CSV field strings without recalculation or rounding. Where the larger repository's frozen sources are present, this check compares every copied field with its original:
+To render one or more figures, pass their basenames after `--figures`:
 
 ```sh
-python3 figures/verify_figure_sources.py --output-dir build/figures --output build/figures/FIGURE_PROVENANCE.json
+python3 Reproduce_Figures.py --figures cav_evidence62 psa_evidence63 --output build/clinical-python
 ```
 
-The checker also verifies the actual R PDF producer, PDF dimensions within the R device's whole-point precision, source/data/output hashes and plotted-value counts. It needs only Python's standard library and Poppler's `pdfinfo`. It is optional for drawing figures.
+Rendering requires NumPy, pandas and Matplotlib. The repository's Python requirements include them. The renderer works from any working directory when its script path is supplied. It refuses to use the canonical `figures/` directory as its output directory. Each run writes `PYTHON_FIGURE_INVENTORY.json` with source, data and output hashes and the rendering route for each selected figure. The verifier's full-figure mode expects all eight outputs.
+
+The drawing statements for the four primary comparisons, pilot plot, CAV and PsA were recovered from the archived computation programs. They are retained in `reproduce_figures.py`, with input/output handling refactored to use the compact CSVs. Exact original plotting excerpts, original file hashes and line ranges are provided in `original_plot_sources/` and `FIGURE_SOURCES.json`. Only the plotting statements are executed; the original scripts' other computations are not invoked.
+
+The original Python plot source for `gs_calibration61` was not recovered. Its Python function is an explicitly labelled reconstruction from the frozen data, preserving the panel meanings, five procedures, sample-size grid, power and capped-duration metrics and their separate Monte Carlo errors. It does not claim to recreate the canonical graphic's exact layout.
+
+## R route
+
+All seven existing R entry points and their original four compact CSV files are retained. `psa_evidence63.R` adds the eighth figure through the shared `figure_helpers.R`. These scripts need only base R.
+
+```sh
+Rscript --vanilla Reproduce_Figures.R --output build/figures-r
+python3 figures/verify_figure_sources.py --mode r --output-dir build/figures-r --output build/figures-r/verification.json
+```
+
+For the clinical figures or a single figure:
+
+```sh
+Rscript --vanilla Clinical_Figures.R --output build/clinical-r
+Rscript --vanilla figures/psa_evidence63.R --output build/psa-r
+```
+
+Every R script writes a PDF and a source/helper/data/output inventory CSV. The all-figure command also writes an aggregate `FIGURE_INVENTORY.csv`. The current integration environment has no `Rscript`; the new PsA R source has not been executed here. The Python route was executed for all eight figures.
+
+The existing optional R flag `--update-manuscript` remains available for deliberately adopting an alternative rendering. It replaces the canonical PDFs, so the pinned canonical hash check will then fail until a new canonical package is recorded. The default commands leave the included manuscript figures untouched.
+
+## What each figure displays
+
+| PDF basename | Compact CSV | Horizontal axis | Vertical axis and series | Values |
+| --- | --- | --- | --- | --- |
+| `power_comparison_alpha005` | `primary_comparison.csv` | Total sample size, logarithmic scale | Held-out power at alpha=0.05; growth-selected E, power-selected E, calibrated GS, terminal score | 80 estimates, each with one MCSE |
+| `power_comparison_alpha0025` | `primary_comparison.csv` | Total sample size, logarithmic scale | Same procedures at alpha=0.025 | 80 estimates, each with one MCSE |
+| `null_comparison_alpha005` | `primary_comparison.csv` | Total sample size, logarithmic scale | Null crossing probability at alpha=0.05; both selected E procedures and GS | 60 estimates, each with one MCSE |
+| `null_comparison_alpha0025` | `primary_comparison.csv` | Total sample size, logarithmic scale | Same null comparison at alpha=0.025 | 60 estimates, each with one MCSE |
+| `pilot_power_vs_eta62` | `pilot_curves.csv` | Tilt magnitude abs(eta) | Pilot crossing probability at alpha=0.05; exact/annual interval curves and growth/power selections | 400 curve points and 16 markers |
+| `cav_evidence62` | `cav_evidence.csv` | Aligned follow-up since transplantation, in years | Descriptive evidence on a logarithmic scale; LR, GB, PP, FH, GT, LR--GT; q=0.25 | 306 saved values, 51 per profile |
+| `psa_evidence63` | `psa_evidence.csv` | Aligned follow-up in stored time units | Same six descriptive profiles on a logarithmic scale; q=6 | 24 saved values, 4 per profile |
+| `gs_calibration61` | `gs_calibration.csv` | Total sample size, logarithmic scale | Power and mean capped duration in years; E every release, E annual, calibrated GS, OBF(1.96), fixed endpoint | 100 power and 100 duration values, each with the appropriate MCSE |
+
+The primary plots have S1/S2 rows and exact/annual interval columns. The pilot panels have S1/S2 rows and n=100/200 columns, sharing one y scale. The GS plot has interval/exact columns; its rows are S1 power, S1 duration, S2 power and S2 duration. Duration means include nonrejections at the planned horizon, eight years for S1 and ten for S2. Their bars use `mean_capped_stop_mcse`, not the power MCSE.
+
+Clinical steps occur after all comparisons at a release have been processed. `look_time` is the release time, not the comparison index J. Both clinical paths start at one and use right-continuous steps and descriptive reference 20. LR--GT is the arithmetic average of the complete LR and GT evidence paths. The PsA releases are 6, 12, 18 and 24 in the stored scale; no conversion to years is made.
+
+## Verification and provenance
+
+To verify the canonical files:
+
+```sh
+python3 figures/verify_figure_sources.py --mode canonical --output-dir figures --output build/canonical-figure-verification.json
+```
+
+`--mode auto`, the default, distinguishes canonical inventories, Python inventories and R inventories. An R-producer assertion is applied only in R mode. Canonical mode instead checks the pinned canonical SHA-256 hashes and Matplotlib producer. Thus a valid canonical PDF is not rejected merely because it was not generated by R.
+
+The five compact data files contain 1,150 rows and 10,062 fields. Their fields are copied exactly from the corresponding frozen source CSVs, with no rounding. `data/DATA_MANIFEST.json` records each selection, column list and full-file hash. The verifier checks source comparisons whenever the source files are present under `revision/`; `--require-frozen-sources` makes all five required. A separate archive can be selected with `--archive-root DIRECTORY`, where the directory contains `round61`, `round62` and `round63`.
+
+The verifier also checks probabilities against rejection counts, binomial MCSEs, the pilot grid and its 16 markers, capped durations, equality of the two interval E curves, clinical release ordering, log evidence, and complete-process arithmetic mixtures. Exact input agreement and a valid renderer inventory are distinct from PDF byte identity.
+
+`REPRODUCTION_CHECK.json` records the bounded plotting check performed with Matplotlib 3.10.8. Seven generated PDFs are pixel-identical to their canonical counterparts at 144 dpi; their PDF bytes differ. The GS reconstruction has a different layout. A separate inspection of the canonical GS vector graphics verifies 180 visible centre points and 180 error bars against the frozen values to less than 0.00015 PDF point. The 20 remaining E-annual values coincide exactly with the corresponding interval E-every-release values and are not separately drawn in the canonical graphic.
+
+The optional graphical check uses PyMuPDF and NumPy:
+
+```sh
+python3 figures/check_rendering.py --generated-dir build/figures-python --output build/figures-python/rendering-check.json
+```
+
+This graphical inspection is additional to the standard-library source/data verifier. Raster equality can depend on plotting and rendering versions. The checked-in canonical hashes remain the test of exact artifact identity. No Monte Carlo computation was run for this figure integration.

@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# Regenerate every current included PDF through its corresponding figures/*.R.
+# Regenerate all eight figures as alternative renderings through its corresponding figures/*.R.
 script<-grep('^--file=',commandArgs(FALSE),value=TRUE)
 if(!length(script))stop('Invoke this entry point with Rscript.')
 root<-dirname(normalizePath(gsub('~+~',' ',sub('^--file=','',script[1]),fixed=TRUE),mustWork=TRUE))
@@ -14,4 +14,4 @@ inventory<-lapply(figure_ids,function(id) {
 })
 if(figure_update_requested())figure_promote(figure_ids,output_dir,figure_dir)
 write.csv(do.call(rbind,inventory),file.path(output_dir,'FIGURE_INVENTORY.csv'),row.names=FALSE)
-cat('Regenerated all seven manuscript figures using R in',normalizePath(output_dir,mustWork=TRUE),'\n')
+cat('Regenerated all eight manuscript figures using R in',normalizePath(output_dir,mustWork=TRUE),'\n')

@@ -1,0 +1,4 @@
+q,patients,retained_records,nominal_tables,informative_tables,events,informative_events,positive_left_records,positive_left_nonevent_records,releases,last_release,minimum_informative_survival,maximum_informative_survival
+3.0,185,202,16,5,72,51,17,0,7,21.0,0.448648477106913,1.0
+6.0,185,193,8,4,72,61,8,0,4,24.0,0.448648477106913,1.0
+12.0,185,186,4,3,72,71,1,0,2,24.0,0.448648477106913,1.0

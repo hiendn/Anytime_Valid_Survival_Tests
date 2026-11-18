@@ -1,2 +1,2 @@
-"figure","source_R","helper_R","data_CSV","PDF","width_inches","height_inches","source_MD5","helper_MD5","data_MD5","PDF_MD5","R","data_rows","plotted_values"
-"pilot_power_vs_eta62","pilot_power_vs_eta62.R","figure_helpers.R","data/pilot_curves.csv","pilot_power_vs_eta62.pdf",6.88888888888889,5.29166666666667,"feea750de53ca7692b96b869f816f42a","98f28cc83b2c2d9d3acb30634947f10c","2d55bceba4e218d76864f990db2d15d7","86e79c6dd3121cf1d6fb7c526d28ea8b","R version 4.4.0 (2024-04-24)",400,400
+figure,asset_kind,PDF,PDF_sha256,PDF_producer,R_source,python_source,python_route,data_CSV,data_sha256,plotted_values
+pilot_power_vs_eta62,canonical,pilot_power_vs_eta62.pdf,9290dbf13f6c4f7f367d011a638150028171c66e9354f026449343982b8ef922,Matplotlib pdf backend v3.10.8,pilot_power_vs_eta62.R,reproduce_figures.py,recovered plotting statements; input/output refactor,data/pilot_curves.csv,17a4df371ef0c0578a42a4085facc72f2a632542eaf8a5a804de7dc3c8d7a11e,400

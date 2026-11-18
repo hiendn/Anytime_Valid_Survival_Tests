@@ -1,0 +1,246 @@
+{
+  "status": "completed",
+  "method": "PyMuPDF vector inspection plus 144-dpi RGB raster comparison",
+  "pymupdf": "1.26.6",
+  "figure_comparisons": {
+    "cav_evidence62": {
+      "canonical_sha256": "aa40b6f434d613bd7652d64c8c7f471a662327cef3a7af8fd3dbff953eb03002",
+      "generated_sha256": "b90c1085dff0986ad9b00c26865381fa287fc7745fa12b8c87c754c4578d1050",
+      "byte_identical": false,
+      "same_raster_dimensions_144dpi": true,
+      "pixels_identical_144dpi": true,
+      "canonical_size_points": [
+        539.7393798828125,
+        324.304931640625
+      ],
+      "generated_size_points": [
+        539.7393798828125,
+        324.304931640625
+      ],
+      "changed_channel_fraction": 0.0
+    },
+    "gs_calibration61": {
+      "canonical_sha256": "82bde10205f4e0b3d7da55c4b24e19f37113e3501085bff2d0198b7b17c60435",
+      "generated_sha256": "56307b1955a026ccc75c7ac102be3891453c9021a74180c26d305da87659fe4a",
+      "byte_identical": false,
+      "same_raster_dimensions_144dpi": true,
+      "pixels_identical_144dpi": false,
+      "canonical_size_points": [
+        518.4000244140625,
+        684.0
+      ],
+      "generated_size_points": [
+        518.4000244140625,
+        684.0
+      ],
+      "changed_channel_fraction": 0.1648872328147058
+    },
+    "null_comparison_alpha0025": {
+      "canonical_sha256": "dde89ee28f6fdd5ec33c2e7a070562e6580fa205638c18bcbba09ff7500c009e",
+      "generated_sha256": "9e7da5db682917df9adb67a3fd47e2dcdb694ce5a3704e65671c562ef53b9fa7",
+      "byte_identical": false,
+      "same_raster_dimensions_144dpi": true,
+      "pixels_identical_144dpi": true,
+      "canonical_size_points": [
+        498.19561767578125,
+        386.979736328125
+      ],
+      "generated_size_points": [
+        498.19561767578125,
+        386.979736328125
+      ],
+      "changed_channel_fraction": 0.0
+    },
+    "null_comparison_alpha005": {
+      "canonical_sha256": "6748926f61c06f95d728a44efa1929222c19f544b8ca310ac5d2e4812c02e0aa",
+      "generated_sha256": "7a5db67d4876fc65adc09e7b5fdb2aedb7f2453286e6a382e9f79a55fb7df0c9",
+      "byte_identical": false,
+      "same_raster_dimensions_144dpi": true,
+      "pixels_identical_144dpi": true,
+      "canonical_size_points": [
+        498.22125244140625,
+        386.979736328125
+      ],
+      "generated_size_points": [
+        498.22125244140625,
+        386.979736328125
+      ],
+      "changed_channel_fraction": 0.0
+    },
+    "pilot_power_vs_eta62": {
+      "canonical_sha256": "9290dbf13f6c4f7f367d011a638150028171c66e9354f026449343982b8ef922",
+      "generated_sha256": "4ecd20da8fe2d0588fa5d7bcc9c804036ccc45970450a23e93c796eb111fa283",
+      "byte_identical": false,
+      "same_raster_dimensions_144dpi": true,
+      "pixels_identical_144dpi": true,
+      "canonical_size_points": [
+        496.3271179199219,
+        381.4537353515625
+      ],
+      "generated_size_points": [
+        496.3271179199219,
+        381.4537353515625
+      ],
+      "changed_channel_fraction": 0.0
+    },
+    "power_comparison_alpha0025": {
+      "canonical_sha256": "2e02b5c677f66e6cd50aaeef0dccf709e76481e2694b446113791b2064661cef",
+      "generated_sha256": "73a73d2387b1874707f8043b20a57252832946291fcd8fc4947ef603fe05563a",
+      "byte_identical": false,
+      "same_raster_dimensions_144dpi": true,
+      "pixels_identical_144dpi": true,
+      "canonical_size_points": [
+        498.24688720703125,
+        386.979736328125
+      ],
+      "generated_size_points": [
+        498.24688720703125,
+        386.979736328125
+      ],
+      "changed_channel_fraction": 0.0
+    },
+    "power_comparison_alpha005": {
+      "canonical_sha256": "25dacb659a6a50bafc0736dda9aa6a56486875710f569f4ec1dacd331d4f8503",
+      "generated_sha256": "338ad28c1958c91922f8513b931c7e2d2dfe591826cd32eb0d4e28aa467ec0f4",
+      "byte_identical": false,
+      "same_raster_dimensions_144dpi": true,
+      "pixels_identical_144dpi": true,
+      "canonical_size_points": [
+        498.24688720703125,
+        386.979736328125
+      ],
+      "generated_size_points": [
+        498.24688720703125,
+        386.979736328125
+      ],
+      "changed_channel_fraction": 0.0
+    },
+    "psa_evidence63": {
+      "canonical_sha256": "147c324de70236f0ee00ca439a03edf10edc345033a72349fd9afb0f5e2d1dec",
+      "generated_sha256": "9b06dccdebde02b5f5b19ba0e7733cf6a910e1e14b12604846174cd22078e451",
+      "byte_identical": false,
+      "same_raster_dimensions_144dpi": true,
+      "pixels_identical_144dpi": true,
+      "canonical_size_points": [
+        539.7481079101562,
+        295.0197448730469
+      ],
+      "generated_size_points": [
+        539.7481079101562,
+        295.0197448730469
+      ],
+      "changed_channel_fraction": 0.0
+    }
+  },
+  "GS_numeric_geometry": {
+    "status": "passed",
+    "canonical_sha256": "82bde10205f4e0b3d7da55c4b24e19f37113e3501085bff2d0198b7b17c60435",
+    "data_sha256": "e75145e34b5e16a7587867e688b67cb56b328e502d28c6d22d3c048631a0c30c",
+    "visible_center_points_checked": 180,
+    "visible_error_bars_checked": 180,
+    "coincident_interval_E_annual_points": 20,
+    "coincidence_check": "Exact equality of the E_all and E_annual saved values is checked by verify_figure_sources.py.",
+    "maximum_center_coordinate_error_points": 4.7565808017679956e-05,
+    "maximum_errorbar_coordinate_error_points": 4.201499086775584e-05,
+    "coordinate_tolerance_points": 0.00015,
+    "panels": [
+      {
+        "scenario": "S1",
+        "scheme": "interval",
+        "metric": "rejection_probability",
+        "visible_series": [
+          "E_all",
+          "GS_calibrated",
+          "OBF_1.96",
+          "Fixed"
+        ]
+      },
+      {
+        "scenario": "S1",
+        "scheme": "exact",
+        "metric": "rejection_probability",
+        "visible_series": [
+          "E_all",
+          "E_annual",
+          "GS_calibrated",
+          "OBF_1.96",
+          "Fixed"
+        ]
+      },
+      {
+        "scenario": "S1",
+        "scheme": "interval",
+        "metric": "mean_capped_stop",
+        "visible_series": [
+          "E_all",
+          "GS_calibrated",
+          "OBF_1.96",
+          "Fixed"
+        ]
+      },
+      {
+        "scenario": "S1",
+        "scheme": "exact",
+        "metric": "mean_capped_stop",
+        "visible_series": [
+          "E_all",
+          "E_annual",
+          "GS_calibrated",
+          "OBF_1.96",
+          "Fixed"
+        ]
+      },
+      {
+        "scenario": "S2",
+        "scheme": "interval",
+        "metric": "rejection_probability",
+        "visible_series": [
+          "E_all",
+          "GS_calibrated",
+          "OBF_1.96",
+          "Fixed"
+        ]
+      },
+      {
+        "scenario": "S2",
+        "scheme": "exact",
+        "metric": "rejection_probability",
+        "visible_series": [
+          "E_all",
+          "E_annual",
+          "GS_calibrated",
+          "OBF_1.96",
+          "Fixed"
+        ]
+      },
+      {
+        "scenario": "S2",
+        "scheme": "interval",
+        "metric": "mean_capped_stop",
+        "visible_series": [
+          "E_all",
+          "GS_calibrated",
+          "OBF_1.96",
+          "Fixed"
+        ]
+      },
+      {
+        "scenario": "S2",
+        "scheme": "exact",
+        "metric": "mean_capped_stop",
+        "visible_series": [
+          "E_all",
+          "E_annual",
+          "GS_calibrated",
+          "OBF_1.96",
+          "Fixed"
+        ]
+      }
+    ],
+    "scope": "Numerical agreement at PDF vector-coordinate precision; no original GS plotting-source recovery claim."
+  },
+  "all_eight_canonical_PDFs_preserved": true,
+  "R_runtime_executed": false,
+  "original_GS_plot_source_recovered": false,
+  "checker_sha256": "83f87b1cdaf1f23237cceb543e4742690aa0ec33ba25fb7d59784dd420fea024"
+}

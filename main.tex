@@ -37,7 +37,7 @@
  pdftitle={Anytime-valid weighted survival tests for exact and interval-censored data},
  pdfsubject={Weighted conditional survival comparisons for exact failures and common completed assessment windows},
  pdfkeywords={anytime-valid inference, e-values, right censoring, interval censoring, weighted logrank tests, covariate stratification},
- pdfauthor={Hien Duy Nguyen and Liming Xiang}
+ pdfauthor={Hien Duy Nguyen}
 }
 
 \renewcommand*{\backref}[1]{}
@@ -70,14 +70,12 @@
 
 \title{\textbf{Anytime-valid weighted survival tests for exact and interval-censored data}}
 \author{%
- Hien Duy Nguyen$^{1,2}$ and Liming Xiang$^3$\\[0.6em]
+ Hien Duy Nguyen$^{1,2}$\\[0.6em]
  \parbox{0.94\textwidth}{\centering\small
  $^1$School of Computing, Engineering and Mathematical Sciences,\\
  La Trobe University, Bundoora, Victoria, Australia\\[0.3em]
  $^2$Institute of Mathematics for Industry,\\
- Kyushu University, Fukuoka, Japan\\[0.3em]
- $^3$School of Physical and Mathematical Sciences,\\
- Nanyang Technological University, Singapore}%
+ Kyushu University, Fukuoka, Japan}%
 }
 \date{}
 
@@ -87,7 +85,7 @@
 \linenumbers
 
 \begin{abstract}
-Repeated analysis of survival data requires tests that control false positives whenever monitoring stops. We study weighted survival evidence processes for exact failures with right censoring and interval-censored events over shared completed assessment windows. The construction uses existing conditional likelihood-ratio machinery with classical survival weights. Its validity requires a hypergeometric conditional law for the treatment event count. We give explicit conditions for completion and for merging observation schemes, and distinguish model-based and randomisation routes to that law. Score identities connect the working alternative to classical weighted survival tests. Independent simulations show that selecting the alternative for finite-horizon crossing power can substantially improve on selection for terminal log growth, particularly in small samples; a gap to calibrated group-sequential tests remains in the examined designs. A Brownian planning approximation explains this distinction under additional path assumptions. Staggered-recruitment and optional-continuation experiments illustrate prospective use, while observation-model stress tests show severe error inflation from inappropriate visit grouping. A retrospective clinical illustration documents the effects and limitations of the working weight profiles.
+We study weighted survival evidence processes. They apply to exact failures with right censoring and to interval-censored events over shared completed assessment windows. The construction uses existing conditional likelihood-ratio machinery with classical survival weights. The construction's validity requires a hypergeometric conditional law for the treatment event count. We give explicit conditions for completion and for merging observation schemes, and distinguish model-based and randomisation routes to that law. Score identities connect the working alternative to classical weighted survival tests. Independent simulations show that selecting the alternative for finite-horizon crossing power can substantially improve on selection for terminal log evidence, particularly in small samples. A gap to calibrated group-sequential tests remains in the examined designs. Simulations illustrate monitoring with staggered recruitment and missed visits, and continuation across independent studies. Further simulations show that grouping visits with different actual observation intervals can cause severe false-positive inflation even when the groups have the same survival distribution. Real-data illustrations compare the working weight profiles under stated event, censoring and information-release conventions.
 
 \end{abstract}
 
@@ -96,11 +94,13 @@ Repeated analysis of survival data requires tests that control false positives w
 \section{Introduction}
 \label{sec:introduction}
 
-Survival comparisons involve two design choices: which differences during follow-up matter, and when the evidence will be examined. The classical logrank test is effective under approximately proportional hazards \citep{Mantel1966,Cox1972}. Weighted tests emphasize stages of follow-up: Gehan--Breslow weights emphasize earlier failures \citep{Gehan1965}, Fleming--Harrington weights can target early or delayed differences \citep{HarringtonFleming1982}, and Gray--Tsiatis weighting is motivated by long-term survival differences \citep{GrayTsiatis1989}. Repeatedly applying a fixed-analysis test and stopping when it rejects can inflate the false-positive probability. Group-sequential boundaries and alpha-spending methods account for repeated monitoring \citep{OBrienFleming1979,LanDeMets1983,Slud1984}. Alpha spending can accommodate analysis times and numbers of looks that are not fixed in advance, under its information-time and spending assumptions. An anytime-valid evidence process controls the probability of ever crossing its rejection threshold without specifying a terminal information target.
+Survival comparisons involve two design choices: which differences during follow-up matter, and when the evidence will be examined. The classical logrank test is effective under approximately proportional hazards \citep{Mantel1966,Cox1972}. Weighted tests emphasize different stages of follow-up: Gehan--Breslow weights emphasize earlier failures \citep{Gehan1965}, Fleming--Harrington weights can target early or delayed differences \citep{HarringtonFleming1982}, and Gray--Tsiatis weighting is motivated by long-term survival differences \citep{GrayTsiatis1989}. For the second choice, repeatedly applying a fixed-analysis test and stopping at the first rejection can inflate the false-positive probability. Group-sequential boundaries and alpha-spending methods account for repeated monitoring \citep{OBrienFleming1979,LanDeMets1983,Slud1984}. An anytime-valid evidence process controls the probability of ever crossing its rejection threshold without specifying a terminal information target.
 
 For planned monitoring under nonproportional hazards, \citet{BrummelGillen2014} use constrained boundaries for weighted logrank statistics with nonlinear information growth while preserving a group-sequential design's operating characteristics. \citet{KunduSarkar2021} study information fractions for Fleming--Harrington tests, \citet{WangLuoZheng2021} develop group-sequential max-combo designs, and \citet{BoherEtAl2024} study group-sequential supremum logrank statistics. \citet{LiWang2026} consider adaptive weight selection for a fixed analysis. Our construction uses conditional likelihood ratios to permit monitoring or continuation without a fixed number of analyses.
 
-The observation scheme determines which comparisons support that guarantee. Exact failures with right censoring lead to risk-set comparisons \citep{AndersenEtAl1993}. Interval assessments, such as angiography for cardiac allograft vasculopathy, locate the event between the last negative and first positive visits \citep{SharplesEtAl2003}. Imputing an exact failure time changes the ordering used by a rank test \citep{LawBrookmeyer1992}. Existing interval-censoring methods use the intervals directly for survival estimation \citep{Turnbull1976}, regression \citep{Finkelstein1986}, and group comparison \citep{Sun1996,FayShaw2010}; see \citet{Sun2006}. For interval-censored observations, we include subjects known event-free at the start of a shared assessment interval and observed through its end. We compare their counts of events first detected at the interval endpoint. Subject-specific schedules require an observation model that supports the same conditional comparison.
+We give an explicit treatment of completion and merged information for weighted survival tables, together with empirical comparisons of tuning and observation designs.
+
+The observation scheme determines which comparisons support that guarantee. Exact failures with right censoring lead to risk-set comparisons \citep{AndersenEtAl1993}. Interval assessments, such as angiography for cardiac allograft vasculopathy, locate the event between the last negative and first positive visits \citep{SharplesEtAl2003}. Imputing an exact failure time changes the ordering used by a rank test \citep{LawBrookmeyer1992}. Existing interval-censoring methods use the intervals directly for survival estimation \citep{Turnbull1976}, regression \citep{Finkelstein1986}, and group comparison \citep{Sun1996,FayShaw2010}; see \citet{Sun2006}. For interval-censored observations, we include subjects known to be event-free at the start of a shared assessment interval and observed through its end. We compare their counts of events first detected at the interval endpoint. Subject-specific schedules require an observation model that supports the same conditional comparison.
 
 We inherit the validity mechanism from \citet{TerSchureEtAl2024}, including past-dependent numerator distributions and the hypergeometric conditional null for grouped assessments. Dividing a normalized working alternative by that null gives a nonnegative factor with conditional mean one, hence an e-value with null expectation at most one. Multiplying the factors yields a nonnegative test martingale, an evidence process (e-process). \citet{TurnerGrunwald2023} develop related sequential inference for stratified Bernoulli blocks, using predictive e-values under their block sampling model.
 
@@ -110,13 +110,15 @@ At comparison $j$, we use classical survival weights to specify a working altern
 \[
  q_{\eta,j}^{(w)}(y)\ \propto\ p_{0j}(y)\exp(\eta w_jy),
 \]
-where $p_{0j}$ is the conditional null mass, $w_j$ is a survival weight and $\eta$ is the alternative tilt coefficient. Negative $\eta w_j$ favours smaller treatment event counts, and positive $\eta w_j$ favours larger counts. The working odds-ratio profile is $\theta_j=\exp(\eta w_j)$. Both $w_j$ and $\eta$ are chosen before using the current group allocation of events. We identify the weighted Cochran--Mantel--Haenszel (CMH) or logrank score as the derivative of the accumulated log process at zero \citep{Cochran1954,MantelHaenszel1959}.  We give the fixed-margin conditional counterpart of classical locally optimal weighting \citep{Schoenfeld1981,Gill1980}.
+where $p_{0j}$ is the conditional null mass, $w_j$ is a survival weight and $\eta$ is the alternative tilt coefficient. Negative $\eta w_j$ favours smaller treatment event counts, and positive $\eta w_j$ favours larger ones. The working odds-ratio profile is $\theta_j=\exp(\eta w_j)$. Both $w_j$ and $\eta$ are chosen before using the current group allocation of events.
 
-\citet{LinLeon2017} place a chosen time-varying weight in the treatment effect of a Cox model, whose score is the corresponding weighted logrank score. For exact single failures and predictable weights, our tilt has the conditional likelihood form of this weighted Cox model. The completed-window parameter instead describes conditional event-odds ratios.
+We identify the weighted Cochran--Mantel--Haenszel (CMH) or logrank score as the derivative of the accumulated log process at zero \citep{Cochran1954,MantelHaenszel1959}. We give the fixed-margin conditional counterpart of classical locally optimal weighting \citep{Schoenfeld1981,Gill1980}.
 
- A sufficient model for exact comparisons has common null event intensities within each stratum. For completed windows, conditional exchangeability of the interval event indicators gives the required allocation law. Combining evidence requires validity with respect to the information from both observation schemes \citep{ChoeRamdas2026}. We give a sufficient joint model under which these laws hold given the merged history. This covers specified subcohorts with compatible prospective observation rules. General mixed-censoring methods, such as \citet{ZhaoEtAl2008}, address a broader class of subject-specific records; arbitrary interval brackets are not covered by our shared-window construction.
+\citet{LinLeon2017} place a chosen time-varying weight in the treatment effect of a Cox model, whose score is the corresponding weighted logrank score. For exact single failures and predictable weights, our tilt has the conditional likelihood form of this weighted Cox model. The completed-window working parameter $\theta_j = \exp(\eta w_j)$ instead describes conditional event-odds ratios.
 
-Our contribution is the explicit treatment of completion and merged information for weighted survival tables, together with empirical comparisons of tuning and observation designs. The validity mechanism is inherited, and the score and relative-weight calculations connect it to classical survival tests. The fixed-margin local criterion also maximizes second-order expected log evidence after optimisation of the overall coefficient. Finite-horizon crossing power is a different objective, which we examine with independent selection and evaluation simulations. Table~\ref{tab:method-positioning} places this formulation alongside existing methods.
+ A sufficient model for exact-failure comparisons has common null event intensities within each stratum. For completed windows, conditional exchangeability of the interval event indicators gives the required allocation law. Combining evidence requires validity with respect to the information from both observation schemes \citep{ChoeRamdas2026}. We give a sufficient joint model under which these laws hold given the merged history. This covers specified subcohorts with compatible prospective observation rules. General mixed-censoring methods, such as \citet{ZhaoEtAl2008}, address a broader class of subject-specific records; our shared-window construction does not cover arbitrary interval brackets.
+
+The validity mechanism is inherited, and the score and relative-weight calculations connect the construction to classical survival tests. A fixed-margin local weighting criterion also maximizes second-order expected log evidence after optimisation of the overall coefficient. Finite-horizon crossing power is a different objective, which we examine with independent selection and evaluation simulations. 
 
 \begin{table}[tbp]
 \centering
@@ -138,7 +140,7 @@ Present formulation & Weighted exact-risk-set and completed-window tables & Anyt
 
 
 
-We proceed as follows. Section~\ref{sec:methods} starts with a single-failure calculation and states the observation assumptions. Section~\ref{sec:theory} separates validity, the score identity and the fixed-margin local weighting criterion. Section~\ref{sec:simulation} compares tuning objectives and prospective observation designs, including optional continuation. Section~\ref{sec:clinical} gives a descriptive CAV illustration. Appendix~\ref{app:proofs} contains proofs. The supplementary material follows the appendix and contains the full numerical grids, observation diagnostics and reproducibility checks.
+We proceed as follows. Section~\ref{sec:methods} starts with a single-failure calculation and states the observation assumptions. Section~\ref{sec:theory} separates validity, the score identity and the fixed-margin local weighting criterion. Section~\ref{sec:simulation} compares tuning objectives and prospective observation designs, including optional continuation. Section~\ref{sec:clinical} gives clinical illustrations using CAV and PsA data. Appendix~\ref{app:proofs} contains proofs.
 
 \section{Proposed method}
 \label{sec:methods}
@@ -187,10 +189,10 @@ Total & $M_j$ & $N_j-M_j$ & $N_j$\\
 \bottomrule
 \end{tabular}
 \end{center}
-An exact failure has $M_j=1$. In any zero-variance table, the margins determine the treatment event count, so its factor is one. Even so, its observations can update later comparison sets within the permitted history. For example, a window with no events has factor one, but its negative assessments establish eligibility for later comparisons.
+An exact failure has $M_j=1$. In any zero-variance table, the margins determine the treatment event count, so the factor is one. Even so, the table's observations can update later comparison sets within the permitted history. For example, a window with no events has factor one, but its negative assessments establish eligibility for later comparisons.
 
 \begin{remark}[Separate event ascertainment]
-For an interval $(\ell_j,r_j]$, the table in \eqref{eq:update-counts} uses only subjects observed through $r_j$. Suppose a separate register records an event before $r_j$ for a subject whose assessments stopped earlier. Adding that event while excluding subjects with equally short observation and no recorded event makes inclusion depend on event status. To use this expanded comparison set, specify an ascertainment model under which Condition~\ref{ass:allocation} holds. Proposition~\ref{prop:right-censor} justifies the original rule under independent completion of the assessment interval.
+For an interval $(\ell_j,r_j]$, the $2\times2$ table above uses only subjects observed through $r_j$. Suppose a separate register records an event before $r_j$ for a subject whose assessments stopped earlier. Adding that event while excluding subjects with equally short observation and no recorded event makes inclusion depend on event status. To use this expanded comparison set, specify an ascertainment model under which Condition~\ref{ass:allocation} holds. Proposition~\ref{prop:right-censor} justifies the original rule under independent completion of the assessment interval.
 \end{remark}
 
 \subsection{Information and the conditional null distribution}
@@ -216,7 +218,7 @@ Process simultaneous updates in disjoint strata in a prespecified order, adding 
 
 For example, suppose two strata produce completed-window tables at the same assessment time. For the first stratum, choose the weight and alternative distribution using the earlier history, its comparison set and its total event count. Then use its treatment event count to calculate the factor and incorporate its allocation into the history. The alternative for the second stratum can use this first allocation. If either weight uses a pooled survival estimate, that estimate is computed from observations available before the common assessment time.  
 
-Write $\mathcal P_0$ for the family of laws satisfying the following conditional null, and $\mathbb P_0,\mathbb E_0$ for probability and expectation under any such law. Conditional statements hold almost surely.
+Write $\mathcal P_0$ for the family of laws satisfying the following conditional null, and $\mathbb P_0,\mathbb E_0$ for probability and expectation under any such law. All conditional statements hold almost surely.
 \begin{condition}[Conditional count null]
 \label{ass:allocation}
 For every $\mathbb P_0\in\mathcal P_0$ and comparison $j$,
@@ -239,7 +241,7 @@ When group labels belong to $\mathfrak G_j$, uniformity of the event set among a
 
 This hypergeometric law gives the conditional comparison underlying the CMH score. In a completed-window model with independent event indicators and common probability $p_j$, conditioning on $M_j$ cancels $p_j^{M_j}(1-p_j)^{N_j-M_j}$. The event probability may therefore differ between strata and windows, and it need not be estimated.
 
-All type-I guarantees are uniform over the laws in $\mathcal P_0$. Applying them to equality of latent survival distributions requires the observation mechanism to preserve Condition~\ref{ass:allocation}. Informative censoring, assessment or completion can break this link even when the two latent survival distributions agree.
+More generally, all type-I guarantees are uniform over the laws in $\mathcal P_0$. Applying them to equality of latent survival distributions requires the observation mechanism to preserve Condition~\ref{ass:allocation}. Informative censoring, assessment or completion can break this link even when the two latent survival distributions agree.
 
 \subsection{Observation assumptions}
 \label{sec:observation-mechanisms}
@@ -264,13 +266,13 @@ Conditioning on completion selects which subjects supply the comparison. Outcome
 
 Form exact risk-set comparisons within the first subcohort and completed-interval comparisons within the second, then incorporate them in order of availability. Corollary~\ref{cor:mixed-streams} shows why this works: conditional independence of the streams preserves each local allocation law after observations from the other streams enter the history. Its release rule requires each update's position and permitted preallocation information to be determined without its own current allocation.
 
-Use a common prospective release clock, for example calendar time with recorded entry dates, and retain compatible event-time scales within comparisons. With staggered recruitment, an observation enters only when it is available on that clock; retrospectively sorting all records by time since entry can use future information. Center-specific monitoring or a calendar-time change can be represented through baseline or prespecified monitoring strata. If scheme assignment is associated with prognosis, stratification can support validity when the resulting comparisons have common conditional risks and the stream assumptions hold. Residual prognostic differences or shared unobserved causes of monitoring and failure require a separate model; a stratum label alone cannot remove them.
+Use a common prospective release clock, for example calendar time with recorded entry dates, and retain compatible event-time scales within comparisons. With staggered recruitment, an observation enters only when it is available on that clock; retrospectively sorting all records by time since entry can use future information. Center-specific monitoring or a calendar-time change can be represented through baseline or prespecified monitoring strata. If scheme assignment is associated with prognosis, stratification can support validity when the resulting comparisons have common conditional risks and the conditional independence, selection and information-release conditions of Corollary~\ref{cor:mixed-streams} hold. However, residual prognostic differences or shared unobserved causes of monitoring and failure require a separate model; a stratum label alone cannot remove them.
 
 More generally, a change of monitoring regime at update $j$ may be prespecified or chosen using $\mathfrak F_{j-1}$. The resulting comparison must satisfy Condition~\ref{ass:allocation} given $\mathfrak G_j$, with each event and observation segment used once.
 
 Under the fixed-label common-risk model, stratification must support equal conditional event risks for the information admitted to the analysis. Coarse strata can retain prognostic differences, whereas fine strata can leave few informative comparisons. Fine prognostic stratification is not required when a marginal common-risk model or a valid label-randomisation argument establishes Condition~\ref{ass:allocation} in a smaller filtration.
 
-For exact-event data, \citet{TerSchureEtAl2024} describe a route to continuous-covariate adjustment through a Cox model and universal inference \citep{WassermanEtAl2020}. The evidence compares a specified or past-fitted alternative with the null partial likelihood maximized over its nuisance regression coefficients. This approach relies on the null Cox model and can lose power when many covariates are estimated from few events. 
+For exact-event data, \citet{TerSchureEtAl2024} describe a route to continuous-covariate adjustment through a Cox model and universal inference \citep{WassermanEtAl2020}. The evidence compares a specified or past-fitted alternative with the null partial likelihood maximized over its nuisance regression coefficients. However, this approach relies on the null Cox model and can lose power when many covariates are estimated from few events. 
 
 \subsection{Evidence updates}
 
@@ -280,7 +282,7 @@ Before using the treatment event count $Y_j$, choose a $\mathfrak G_j$-measurabl
  \qquad E_J=\prod_{j=1}^J e_j,\qquad E_0=1.
  \label{eq:generic-eprocess}
 \end{equation}
-Normalization gives $\mathbb E_0(e_j\mid\mathfrak G_j)=1$. Iterated expectation then makes $E_J$ a nonnegative null martingale. Its value at a fixed update, or at an almost surely finite stopping time, is an e-value with null expectation at most one \citep{VovkWang2021,RamdasWang2025}.    After the final available update, all further factors equal one.
+Normalization gives $\mathbb E_0(e_j\mid\mathfrak G_j)=1$. Iterated expectation then makes $E_J$ a nonnegative null martingale. Its value at a fixed update, or at an almost surely finite stopping time, is an e-value with null expectation at most one \citep{VovkWang2021,RamdasWang2025}. After the final available update, all further factors equal one.
 
 To specify $q_j$, we encode a classical survival weight through an exponential tilt. For a finite $\mathfrak G_j$-measurable $w_j$ and finite prespecified $\eta$, set
 \begin{equation}
@@ -298,7 +300,7 @@ This is Fisher's noncentral hypergeometric law with odds-ratio parameter $\exp(\
  \label{eq:weighted-factor}
 \end{equation}
 
-For example, suppose three treatment subjects and two controls are known event-free at $\ell_j$. Condition on the information $\mathfrak L_j$ available before observing which subjects complete the window, as in Proposition~\ref{prop:right-censor}. Given this information, assume independent subject pairs $(D_{ij},B_{ij})$, a common event probability $0<p_j<1$, and independence of event and completion within each pair. Here $B_{ij}$ indicates whether subject $i$ is observed through $r_j$. 
+For example, suppose three treatment subjects and two controls are known to be event-free at $\ell_j$. Condition on the information $\mathfrak L_j$ available before observing which subjects complete the window, as in Proposition~\ref{prop:right-censor}. Given this information, assume independent subject pairs $(D_{ij},B_{ij})$, a common event probability $0<p_j<1$, and independence of event and completion within each pair. Here $B_{ij}$ indicates whether subject $i$ is observed through $r_j$. 
 
 Consider a completion pattern with positive probability: one treatment subject is not observed through $r_j$ and all other subjects are. The retained set has $N_{1j}=N_{0j}=2$. If both controls have events and neither treatment subject does, $M_j=2$ and $Y_j=0$. 
 
@@ -326,7 +328,7 @@ Table~\ref{tab:weight-guide} lists the weights. For weights based on survival, $
 \end{equation}
 leaving the other strata unchanged. This is the Kaplan--Meier update for exact failures and its grouped analogue for common assessment windows. Comparisons released together use the estimates available before that release; subsequent pooling must be prespecified. Supplementary Section~\ref{sec:clinical-supplement} gives the pooling rule used in the clinical examples. 
 
-Other estimators are admissible if the resulting weights are finite and $\mathfrak G_j$-measurable. The lower bound $s_{\min}>0$ keeps the inverse weight bounded when estimated survival is small.
+Other estimators are admissible if the resulting weights are finite and $\mathfrak G_j$-measurable. The lower bound $s_{\min}>0$ keeps the inverse-survival weight bounded when estimated survival is small.
 
 \begin{table}[tbp]
 \centering
@@ -351,14 +353,14 @@ Choose $\eta$ together with the weight scale because multiplying every weight by
 
 Reporting the working profile $\theta_j=\exp(\eta w_j)$ makes both relative weighting and overall magnitude visible. It is a hazard-ratio profile for exact single failures under the weighted Cox model and an event-odds-ratio profile for completed windows.
 
-A practical starting specification is LR with $w_j=1$ and a working effect chosen from external information. For illustration, $\eta=\log(0.7)$ encodes a working hazard ratio of 0.7 for a single exact failure and an event-odds ratio of 0.7 for a completed window. The same numerical value need not be suitable for both schemes. For other weights, match their null terminal score variance to LR using independent design simulations, as in Supplementary Section~\ref{sec:app-weight-normalization}, and then hold the scale fixed. Report the resulting range of $\eta w_j$; large inverse-survival weights can otherwise imply extreme working alternatives. The fixed and prequential comparisons in Section~\ref{sec:fixed-design-comparison} provide examples, rather than a universally optimal default.
+A practical starting specification is logrank weighting with $w_j=1$ and a working effect chosen from external information. For illustration, $\eta=\log(0.7)$ encodes a working hazard ratio of 0.7 for a single exact failure and an event-odds ratio of 0.7 for a completed window. The same numerical value need not be suitable for both schemes. For other weights, match their null terminal score variance to LR using independent design simulations, as in Supplementary Section~\ref{sec:app-weight-normalization}, and then hold the scale fixed. Report the resulting range of $\eta w_j$; large inverse-survival weights can otherwise imply extreme working alternatives. 
 
 When the effect is uncertain, a prespecified mixture can combine the complete logrank and Gray--Tsiatis processes $E_J^{\mathrm{LR}}$ and $E_J^{\mathrm{GT}}$ as
 \[
  E_J^{\mathrm{mix}}=\lambda E_J^{\mathrm{LR}}+(1-\lambda)E_J^{\mathrm{GT}},
  \qquad 0\leq\lambda\leq1.
 \]
-A fixed convex combination of null martingales is again a null martingale. The same argument applies to a fixed mixture over values of $\eta$.
+A fixed convex combination of null martingales is again a null martingale, and the same argument applies to a fixed mixture over values of $\eta$.
 
 Every component must be valid under the null being tested and for the same incorporated-observation filtration. A fixed mixture across endpoints can test the joint null that all component nulls hold; its crossing does not identify a particular endpoint as significant. Adaptive mixing is valid for new factors: if $e_j^{(h)}$ has conditional mean one given $\mathfrak G_j$ for every component $h$, then so does $\sum_h\lambda_{hj}e_j^{(h)}$ for nonnegative $\mathfrak G_j$-measurable probabilities summing to one. Multiplying these mixed factors preserves validity. Arbitrarily changing the weights on already accumulated component processes has no such justification.
 
@@ -371,7 +373,7 @@ Every component must be valid under the null being tested and for the same incor
 \item \textbf{Specify the comparison.} State the event, null, prognostic and monitoring strata, risk-time scales and prospective release clock. Record the eligibility, censoring, tie and rounding conventions. Justify Condition~\ref{ass:allocation} under this observation model.
 \item \textbf{Specify the analysis rule.} Fix the direction, weight scale, alternative or fitting rule, and any mixture probabilities. Fix the order of simultaneous comparisons before using their allocations. Initialize each component process at one. Past-based choices may change with the permitted history; selection after examining the current allocation is excluded.
 \item \textbf{Form the next table.} In the specified order, retain the exact risk set or completed-window subjects, and record $O_j$, $\mathsf R_j$, $N_{0j}$, $N_{1j}$ and $M_j$. Check identifiers against previously used events and segments. Together with the incorporated past, these records form $\mathfrak G_j$ and determine $p_{0j}$.
-\item \textbf{Choose, reveal and update.} Choose the finite weight and normalized alternative using only $\mathfrak G_j$. Incorporate $Y_j$ and the permitted event records, evaluate $q_j(Y_j)/p_{0j}(Y_j)$, and multiply it into the component process. A zero-variance table contributes one. Add the allocation to the history before processing the next table; remove first-event subjects and retain eligible event-free subjects for later windows.
+\item \textbf{Choose, reveal and update.} Choose the finite weight and normalized alternative using only $\mathfrak G_j$. Incorporate $Y_j$ and the permitted event records, evaluate $q_j(Y_j)/p_{0j}(Y_j)$, and multiply it into the component process. A zero-variance table contributes a factor of one. Add the allocation to the history before processing the next table; remove first-event subjects and retain eligible event-free subjects for later windows.
 \item \textbf{Complete the release.} Process every comparison released at this monitoring time. Use pre-release pooled survival estimates throughout the batch. For a fixed mixture, average the complete component processes using its fixed probabilities. Appendix~\ref{sec:adaptive-batch-proof} gives the substep filtration and proof for predictable alternatives.
 \item \textbf{Monitor and report.} Reject on the first monitored crossing of $1/\alpha$, i.e.\ 20 when $\alpha=0.05$. Otherwise return to Step~3 when the next comparison is available. Report the specification, evidence path, first crossing, maximum and final value.
 \end{enumerate}
@@ -380,7 +382,7 @@ Let $\mathcal J_{\mathrm{mon}}$ contain the update indices at which all comparis
 
 
 
-\section{Validity, score connection and local weight choice}
+\section{Theoretical results}
 \label{sec:theory}
 
 Proofs and technical conditions are in Appendix~\ref{app:proofs}.
@@ -431,7 +433,7 @@ Write $U_J$ and $V_J$ for the right-hand sides of \eqref{eq:score-identity} and 
  \qquad \eta\to0.
  \label{eq:fixed-sequence-log-expansion}
 \end{equation}
-The linear term is the weighted CMH or logrank score, whereas the quadratic term penalizes the magnitude of the working alternative. The e-test determines rejection from the accumulated likelihood ratio at the chosen $\eta$. 
+The linear term is the weighted CMH or logrank score, whereas the quadratic term penalizes the magnitude of the working alternative. The e-test instead determines rejection from the accumulated likelihood ratio at the chosen $\eta$. 
 
 If the weighted score increments $w_j(Y_j-\mu_j)$ are square-integrable, $\mathrm{Var}_0(U_J)=\mathbb E_0(V_J)$. With deterministic margins and weights, this reduces to $\mathrm{Var}_0(U_J)=V_J$.
 
@@ -465,7 +467,7 @@ Assume $\sum_{j=1}^{J}c_j^2v_j>0$. For deterministic finite weights satisfying $
 \end{equation}
 The coefficient of $\varepsilon$ is maximized by $w_j=\kappa c_j$ whenever $v_j>0$, for any constant $\kappa>0$.
 \end{theorem}
-The fraction is unchanged when every weight is multiplied by the same positive number. If $c_j\leq0$, nonnegative weights proportional to $-c_j$ maximize the magnitude of the negative local shift. For study planning, assess the resulting procedure through simulations that allow risk sets and estimated weights to evolve and record threshold crossings and monitoring duration.
+The fraction is unchanged when every weight is multiplied by the same positive number. If $c_j\leq0$, nonnegative weights proportional to $-c_j$ maximize the magnitude of the negative local shift. For study planning, assess the resulting procedure through simulations in which risk sets and estimated weights evolve, with recorded threshold crossings and monitoring durations.
 
 Expected log evidence gives a related criterion for a chosen alternative. Let $p_j^\star$ be the conditional mass of $Y_j$ given $\mathfrak G_j$ under a law $\mathbb P_\star$, and suppose $q_j$ is positive on $\mathcal Y_j$, as for a finite exponential tilt. Define $\KL(a\|b)=\sum_y a(y)\log\{a(y)/b(y)\}$, taking zero-mass terms as zero. Subtracting the two finite sums gives
 \begin{equation}
@@ -496,7 +498,7 @@ where $p_j=1-S(r_j)/S(\ell_j)$ is the interval event probability.
 
 The pooled-survival GT rule in Table~\ref{tab:weight-guide} uses preceding estimated survival, so it approximates this relative weight when interval event probabilities are small. When these probabilities differ across comparisons, no common rescaling can make the preceding-survival weights proportional to the right-endpoint weights. Estimation and truncation also change the weights, but validity holds whenever the resulting weights are finite and $\mathfrak G_j$-measurable. If stratum $k$ has cure probability $c_k$, the relative weight for a common additive change in cure probability also includes the factor $1/(1-c_k)$.
 
-We use preceding pooled survival to retain the usual predictable survival-weight convention. On a common consecutive grid, the current estimate $\widehat S_{k_j,j}=\widehat S_{k_j,j-1}(1-M_j/N_j)$ depends only on $\mathfrak G_j$-measurable quantities. A bounded inverse of this right-endpoint estimate is therefore also admissible and follows the finite-interval target more directly. Neither estimated version automatically inherits the fixed-margin optimality result. Using other tables' current margins in a simultaneous release requires the count law to remain valid after those margins enter the relevant preallocation history.
+We use preceding pooled survival to retain the usual predictable survival-weight convention. On a common consecutive grid, the current estimate $\widehat S_{k_j,j}=\widehat S_{k_j,j-1}(1-M_j/N_j)$ depends only on $\mathfrak G_j$-measurable quantities. A bounded inverse of this right-endpoint estimate is therefore also admissible and follows the finite-interval target more directly. However, neither estimated version automatically inherits the fixed-margin optimality result. Using other tables' current margins in a simultaneous release requires the count law to remain valid after those margins enter the relevant preallocation history.
 
 
 \subsection*{A planning approximation for threshold-crossing power}
@@ -522,25 +524,25 @@ Writing $a=\log(1/\alpha)$, the Brownian reflection formula gives the continuous
  \label{eq:brownian-crossing-power}
 \end{equation}
 where $\Phi$ is the standard normal distribution function.
-The approximation can guide the choice of $h$ for a proposed information target. Its expected terminal log evidence, $(hd-h^2/2)I$, is maximized at $h=d$, but this need not maximize~\eqref{eq:brownian-crossing-power}. Indeed, the score crosses when
+The Brownian model's expected terminal log evidence, $(hd-h^2/2)I$, is maximized at $h=d$, but this need not maximize~\eqref{eq:brownian-crossing-power}. Indeed, the score crosses when
 \[
  -U(v)\geq \frac{a}{h}+\frac{h}{2}v.
 \]
 A larger $h$ lowers the initial threshold and increases its slope. This can improve power over a short horizon even when it reduces expected terminal log evidence.
 
-The formula is exact for the assumed Brownian model, not for the finite-sample survival process. If evidence is inspected only at a fixed assessment grid, use the joint normal distribution at those information times; continuous monitoring gives a larger crossing probability in the same approximation. Time-varying drift, random information and large or uneven increments can also affect accuracy. Let $T$ be the planned end of follow-up, and let $U_T$ and $V_T$ be the terminal score and information. Under nonproportional hazards, the ratio $-\mathbb E(U_T)/\mathbb E(V_T)$ gives a simple constant-drift planning summary, rather than an exact model parameter. The exact count factors continue to determine finite-sample validity.
+The formula is exact for the assumed Brownian model, not for the finite-sample survival process. If evidence is inspected only at a fixed assessment grid, use the joint normal distribution at those information times; continuous monitoring gives a larger crossing probability in the same approximation. Time-varying drift, random information and large or uneven increments can also affect accuracy. Let $T$ be the planned end of follow-up, and let $U_T$ and $V_T$ be the terminal score and information. Under nonproportional hazards, the ratio $-\mathbb E(U_T)/\mathbb E(V_T)$ gives a simple constant-drift planning summary, rather than an exact model parameter. Nevertheless, the exact count factors continue to determine finite-sample validity. Section~\ref{sec:oracle-comparison} uses the planning approximation to interpret the coefficients selected for growth and for finite-horizon crossing power.
 
 
 \section{Simulation study}
 \label{sec:simulation}
 
-We separate three questions: how the choice of $\eta$ affects power by a planned horizon, how observation schedules affect usable information, and what optional continuation permits after that horizon. The main comparison uses S1, a susceptible event-time difference with equal cure probabilities, and S2, a cure-probability difference with equal susceptible hazards. In S1, the control susceptible hazard is 0.21 per year, the treatment hazard ratio is 0.65, both cure probabilities are 0.15, and follow-up lasts eight years. In S2, the susceptible hazard is 0.25 in both groups, cure probabilities are 0.15 and 0.34, and follow-up lasts ten years. Treatment assignment has probability $1/2$. Independent censoring follows $C=\min\{2+G,T\}$, where $G$ has the geometric distribution on $\{0,1,\ldots\}$ with parameter 0.14 in S1 and 0.12 in S2, and $T$ is the planned duration. Exact and annual interval analyses use the same latent datasets.
+We separate three questions: how the choice of $\eta$ affects power by a planned horizon, how observation schedules affect usable information, and what optional continuation permits after that horizon. We also compare weight specifications in Section~\ref{sec:fixed-design-comparison} and examine mixed observation schemes and failures of visit grouping in Sections~\ref{sec:mixed-resolution-main} and~\ref{sec:visit-grouping-main}, respectively. The main comparison uses S1, a susceptible event-time difference with equal cure probabilities, and S2, a cure-probability difference with equal susceptible hazards. In S1, the control susceptible hazard is 0.21 per year, the treatment hazard ratio is 0.65, both cure probabilities are 0.15, and follow-up lasts eight years. In S2, the susceptible hazard is 0.25 in both groups, cure probabilities are 0.15 and 0.34, and follow-up lasts ten years. Treatment assignment has probability $1/2$. Independent censoring follows $C=\min\{2+G,T\}$, where $G$ has the geometric distribution on $\{0,1,\ldots\}$ with parameter 0.14 in S1 and 0.12 in S2, and $T$ is the planned duration. Exact and annual interval analyses use the same latent datasets.
 
 \subsection{Tuning for growth or finite-horizon power}
 \label{sec:oracle-comparison}
 \label{sec:monitoring-comparison}
 
-S1 uses LR weights; S2 uses the design-informed inverse control-survival weight, evaluated at the failure time or interval right endpoint. In each scenario, observation scheme and total sample size $n\in\{100,200,500,1000,2000\}$, 5,000 independent true-alternative pilot datasets evaluate a fixed 50-point grid in $[-1.25,-0.015]$. Growth selection maximizes mean terminal log evidence. Power selection maximizes the probability of crossing $1/\alpha$ by the planned endpoint, separately for $\alpha=0.05$ and $0.025$; ties favour greater terminal log growth and then smaller $|\eta|$. These are alternative-informed planning benchmarks within the specified candidate family. The selected coefficients remain fixed during evaluation.
+S1 uses LR weights; S2 uses the design-informed inverse control-survival weight, evaluated at the failure time or interval right endpoint. In each scenario, observation scheme and total sample size $n\in\{100,200,500,1000,2000\}$, 5,000 independent true-alternative pilot datasets evaluate a fixed 50-point grid in $[-1.25,-0.015]$. Growth selection maximizes mean terminal log evidence. By contrast, power selection maximizes the probability of crossing $1/\alpha$ by the planned endpoint, separately for $\alpha=0.05$ and $0.025$; ties favour greater terminal log growth and then smaller $|\eta|$. These are alternative-informed planning benchmarks within the specified candidate family. The selected coefficients remain fixed during evaluation.
 
 Evaluation uses 10,000 new alternative and 10,000 new null datasets per scenario and sample size, with 50,000 null datasets at $n=2000$. The annual group-sequential comparison (GS) calibrates an information-scaled score boundary using independent null simulations: 1,000 paths determine information fractions and 20,000 determine the boundary constant. Fixed applies the corresponding score test once at the endpoint. All procedures share evaluation datasets; supplementary results also inspect the exact e-process only at the annual GS looks. The latter comparison holds its selected coefficient fixed. Full calibration details, selected working profiles and results are in Supplementary Section~\ref{sec:new-tuning-supplement}.
 
@@ -553,29 +555,29 @@ Monte Carlo standard errors and intervals condition on the realised tuning pilot
 \input{tables/main_power62.tex}
 \end{table}
 
-At $\alpha=0.05$ and $n=100$, exact-observation S1 power rises from 0.0893 under growth selection to 0.2531 under power selection, a paired difference of 0.1638 (Monte Carlo standard error 0.00370). GS power is 0.3645. For annual intervals, the corresponding powers are 0.0768, 0.2041 and 0.3626. In exact-observation S2 they are 0.1506, 0.3046 and 0.4496. Thus the tuning objective explains a substantial part of the small-sample gap. A gap remains for these profiles and designs; these results do not establish an unavoidable cost of anytime validity.
+At $\alpha=0.05$ and $n=100$, exact-observation S1 power rises from 0.0893 under growth selection to 0.2531 under power selection, a paired difference of 0.1638 (Monte Carlo standard error 0.00370). Thus the tuning objective explains a substantial part of the small-sample gap; what remains for these profiles and designs does not establish an unavoidable cost of anytime validity.
 
-The objectives select different working effects. In exact-observation S1 at $n=100$ and $\alpha=0.05$, growth and power select $\eta=-0.3931$ and $-0.8467$, corresponding to working hazard ratios 0.6750 and 0.4288. Held-out mean terminal log evidence is 0.8626 and $-0.4172$, respectively. A higher crossing probability can therefore accompany lower expected terminal log evidence. At $\alpha=0.025$, powers are 0.0279, 0.1710 and 0.2406 for growth selection, power selection and GS.
+The objectives select different working effects. In exact-observation S1 at $n=100$ and $\alpha=0.05$, growth and power select $\eta=-0.3931$ and $-0.8467$, corresponding to working hazard ratios 0.6750 and 0.4288. Held-out mean terminal log evidence is 0.8626 and $-0.4172$, respectively. A higher crossing probability can therefore accompany lower expected terminal log evidence. 
 
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\textwidth]{figures/power_comparison_alpha005.pdf}
-\caption{Held-out power of growth-selected and power-selected e-processes, model-calibrated annual GS, and the terminal score test at $\alpha=0.05$. Each point uses 10,000 datasets independent of the 5,000 alternative pilots used to choose $\eta$. Error bars show one conditional Monte Carlo standard error. Results at $\alpha=0.025$ are in the supplement.}
+\caption{Held-out power of growth-selected and power-selected e-processes, model-calibrated annual GS, and the terminal score test at $\alpha=0.05$. Each point uses 10,000 datasets independent of the 5,000 alternative pilots from which $\eta$ was chosen. Error bars show one conditional Monte Carlo standard error. }
 \label{fig:simulation-sample-size}
 \end{figure}
 
-Across the new designs, estimated null crossing probabilities for power-selected e-processes range from 0.01450 to 0.04906 at $\alpha=0.05$, and from 0.00802 to 0.02352 at $\alpha=0.025$. The corresponding GS ranges are 0.0445--0.0559 and 0.0211--0.0298. These finite simulation estimates have Monte Carlo uncertainty; the GS calibration is specific to each simulated null model.
+Across these designs, estimated null crossing probabilities for power-selected e-processes range from 0.01450 to 0.04906 at $\alpha=0.05$, and from 0.00802 to 0.02352 at $\alpha=0.025$. The corresponding GS ranges are 0.0445--0.0559 and 0.0211--0.0298. These estimates have Monte Carlo uncertainty, and the GS calibration is specific to each simulated null model. Some frozen GS boundaries have null rejection probabilities above the nominal level; Supplementary Section~\ref{sec:gs-calibration-uncertainty} quantifies this calibration sensitivity.
 
 The Brownian calculation in Section~\ref{sec:brownian-planning} explains why a larger tilt can improve short-horizon power. For exact S1, population risk-set integrals give terminal information approximately $0.12342n$ and effective drift 0.38062. Maximising the continuous-monitoring approximation at level 0.05 gives $|\eta|=0.880,0.591,0.353$ at $n=100,200,500$, respectively. At $n=100$, its predicted power is 0.269, versus 0.094 at the growth-optimal approximation. This is a planning calculation under additional path assumptions, not a replacement for the held-out evaluation. Supplementary Section~\ref{sec:brownian-details} gives the integrals and their limitations.
 
-\subsection{Weight choice and computational verification}
+\subsection{Weight choice}
 \label{sec:fixed-design-comparison}
 
-The supplementary weight comparison retains five effect patterns: S1 and S2 above, an early effect (S3), a delayed effect (S4), and combined timing and cure effects (S5). It distinguishes fixed reference coefficients, fixed mixtures, past-fitted coefficients, and alternative-informed growth selection. In these archived simulations, the raw GB weight divides the table size by the first retained comparison size; a separate independent-null multiplier matches its reference score variance to LR. This differs from the baseline-stratum scaling used in the clinical illustration.
+The supplementary weight comparison retains five effect patterns: S1 and S2 above, an early effect (S3), a delayed effect (S4), and combined timing and cure effects (S5). It distinguishes fixed reference coefficients, fixed mixtures, past-fitted coefficients, and alternative-informed growth selection. In these simulations, the raw GB weight divides the table size by the first retained comparison size; a separate independent-null multiplier matches its reference score variance to LR. This differs from the baseline-stratum scaling used in the clinical illustrations.
 
-Weights can matter when their profile matches the effect pattern. In interval-observed S4 at $n=500$, the fixed FH specification has power 0.6394, versus 0.2848 for LR, a paired difference of 0.3546 (standard error 0.0069). For growth-selected interval-observed S3, PP has power 0.6680 versus 0.5954 for LR. Regenerating that archived batch recovers a paired difference of 0.0726 with standard error 0.00397; a new independent batch of 10,000 pairs gives 0.0773 with standard error 0.00286. These comparisons change complete weight-and-coefficient specifications. They do not rank weights independently of their scaling and tuning objective.
+Weights can matter when their profile matches the effect pattern. In interval-observed S4 at $n=500$, the fixed FH specification has power 0.6394, versus 0.2848 for LR, a paired difference of 0.3546 (standard error 0.0069). For growth-selected interval-observed S3, PP has power 0.6680 versus 0.5954 for LR. The paired difference is 0.0726 with standard error 0.00397; an independent batch of 10,000 pairs gives 0.0773 with standard error 0.00286. These comparisons change complete weight-and-coefficient specifications. They do not rank weights independently of their scaling and tuning objective.
 
-Targeted native R reruns also reproduce the archived S1/S2 exact-observation null estimates of 0.0540 and 0.0532 at $n=2000$, using their original seeds. Fresh runs with 50,000 null datasets give 0.04580 and 0.04806; independent Python runs give 0.04806 and 0.04666 at the same coefficients. On identical subject records, R and Python agree on all compared margins and threshold decisions, with maximum absolute log-evidence discrepancy $4.11\times10^{-11}$. The older S1 fixed-$\log(0.7)$ powers at $n=500$ also reproduce from their archived seeds. The supplementary numerical audit distinguishes these finite-batch results from the new estimates and records the different pilot coefficients used in the primary-versus-mixed S2 comparison.
+Supplementary Section~\ref{sec:numerical-audit62} reports paired uncertainty and computational checks for these comparisons.
 
 \subsection{Staggered recruitment and intermittent assessments}
 \label{sec:observation-sensitivity}
@@ -585,33 +587,36 @@ We next use S1 event times measured from recruitment, with no permanent dropout.
 
 Under the null, conditional on earlier observations and attendance, the indicators in each table are independent with common probability $1-S(r)/S(\ell)$. Earlier allocations from disjoint tables in the same release do not change that law. Thus Condition~\ref{ass:allocation} holds directly. This argument accommodates intermittent return without treating changing endpoint groups as independent subject streams.
 
-At $n=500$ and $\alpha=0.05$, power is 0.8746, 0.8431 and 0.8090 for $b=0,0.2,0.4$, respectively; null crossing frequencies are 0.0255, 0.0242 and 0.0231. Mean capped calendar durations are 4.77, 5.17 and 5.67 years. At $n=100$, powers are 0.0700, 0.0319 and 0.0093: dividing a small cohort into compatible interval tables can be costly. Supplementary Section~\ref{sec:prospective-supplement} reports both significance levels, event participation and uncertainty from 10,000 datasets per cell.
+At $n=500$ and $\alpha=0.05$, power is 0.8746, 0.8431 and 0.8090 for $b=0,0.2,0.4$, respectively; null crossing frequencies are 0.0255, 0.0242 and 0.0231. Mean capped calendar durations are 4.77, 5.17 and 5.67 years. At $n=100$, powers are 0.0700, 0.0319 and 0.0093. Dividing a small cohort into compatible interval tables can be costly. Supplementary Section~\ref{sec:prospective-supplement} reports both significance levels, event participation and uncertainty from 10,000 datasets per cell.
 
 \subsection{Optional continuation beyond the initial study}
 \label{sec:continuation-experiment}
 
 Using the preceding design with $b=0.2$, we allow up to three independent studies. If the accumulated evidence has not crossed $1/\alpha$ and is at least one after a completed study, a new study begins. Otherwise continuation stops. Each new study uses the same fixed LR coefficient and starts ten calendar years after its predecessor. Its factors multiply the evidence already accumulated; the process is never reset to one. Conditional normalisation at every initiated update, together with the argument in Theorem~\ref{thm:optional-continuation}, preserves the null bound under this history-based initiation rule.
 
-At $n=500$ per initiated study and $\alpha=0.05$, power rises from 0.8431 in the initial study to 0.9597 with optional continuation, a paired gain of 0.1166 (standard error 0.00321). The mean number of initiated studies is 1.125. Null crossing rises from 0.0242 to 0.0309 (95\% Wilson Monte Carlo interval $[0.0277,0.0345]$). At level 0.025, power rises from 0.7581 to 0.9562 and null crossing from 0.0109 to 0.0147. At $n=100$, continuation raises power from 0.0319 to 0.4357 at level 0.05, but requires an average of 2.194 studies and 19.63 calendar years. These gains use additional observations and follow-up. They illustrate continuation under one unchanged evidence threshold, rather than a power advantage at equal resources. Group-sequential adaptations can also be valid when supported by a suitable error-spending or conditional-error argument.
+At $n=500$ per initiated study and $\alpha=0.05$, power rises from 0.8431 in the initial study to 0.9597 with optional continuation, a paired gain of 0.1166 (standard error 0.00321). The mean number of initiated studies is 1.125. Null crossing rises from 0.0242 to 0.0309 (95\% Wilson Monte Carlo interval $[0.0277,0.0345]$). At $n=100$, continuation raises power from 0.0319 to 0.4357 at level 0.05, but requires an average of 2.194 studies and 19.63 calendar years. These gains use additional observations and follow-up. They illustrate continuation under one unchanged evidence threshold, rather than a power advantage at equal resources. 
 
-\subsection{Mixed schemes and failures of visit grouping}
+\subsection{Mixed observation schemes}
 \label{sec:mixed-resolution-main}
 
-In the mixed-scheme benchmark, subjects are assigned independently at baseline to exact observation or annual assessments, independently of treatment, event time and censoring. Each subcohort uses its own comparison sets. With fixed design weights and independently selected coefficients, the product of its calendar-time evidence martingales is a martingale in the joint history; Corollary~\ref{cor:mixed-streams} gives this shorter argument and the more general merging conditions. At $n=500$ with half the subjects in each scheme, archived S1 unified power is 0.8190, compared with 0.4924 after discarding interval records and 0.7856 with annual assessment of everyone. The unified-minus-all-interval difference is 0.0334 (paired standard error 0.00280). These are separately growth-tuned procedures; the supplement gives all observation fractions, and the accompanying machine-readable archive records their coefficients.
+In the mixed-scheme benchmark, subjects are assigned independently at baseline to exact observation or annual assessments, independently of treatment, event time and censoring. Each subcohort uses its own comparison sets. With fixed design weights and independently selected coefficients, the product of its calendar-time evidence martingales is a martingale in the joint history; Corollary~\ref{cor:mixed-streams} gives this shorter argument and the more general merging conditions. At $n=500$ with half the subjects in each scheme, S1 unified power is 0.8190, compared with 0.4924 after discarding interval records and 0.7856 with annual assessment of everyone. The unified-minus-all-interval difference is 0.0334 (paired standard error 0.00280). These are separately growth-tuned procedures; the supplement gives all observation fractions, and the accompanying machine-readable archive records their coefficients.
 
-Arbitrary subject-specific intervals cannot be made exchangeable by rounding alone. A synthetic last-visit-binning experiment uses equal exponential event rates of 0.025 in both groups, four bins of width six, and two visits per bin. Under a common schedule, visits occur at offsets five and six. Under differential schedules, control visits are uniform on $(3.2,5.8)$ and treatment visits on $(0.2,2.8)$ within each bin; the last visit in each bin is retained. The groups then have different actual observation intervals despite matching bin labels. An equal mixture of LR processes at $\eta=\log(0.50),\log(0.67),\log(0.80)$ has level-0.05 crossing frequencies 0.0548, 0.4655, 0.8952 and 0.9982 at $n=185,500,1000,2000$, compared with 0.0071, 0.0101, 0.0104 and 0.0088 under the common schedule. These failures occur outside the conditional count null, despite equal latent survival. Supplementary Section~\ref{sec:binning-growth} gives uncertainty and the group-independent jitter control.
+\subsection{Failures of visit grouping}
+\label{sec:visit-grouping-main}
 
-Differential completion provides a second failure mechanism. With $n=500$, eight annual windows and LR at $\eta=\log(0.7)$, the earlier completion study gives null crossing 0.0156 under independent completion. Reducing completion among treatment events from 0.9 to 0.8, while retaining 0.9 for control events and all nonevents, raises crossing to 0.0864. Equal outcome-dependent selection can retain a common event probability; unequal selection need not. The model and sensitivity grid remain in Supplementary Section~\ref{sec:completion-sensitivity}.
+However, arbitrary subject-specific intervals cannot be made exchangeable by rounding alone. A synthetic last-visit-binning experiment uses equal exponential event rates of 0.025 in both groups, four bins of width six, and two visits per bin. Under a common schedule, visits occur at offsets five and six. Under differential schedules, control visits are uniform on $(3.2,5.8)$ and treatment visits on $(0.2,2.8)$ within each bin; the last visit in each bin is retained. The groups then have different actual observation intervals despite matching bin labels. An equal mixture of LR processes at $\eta=\log(0.50),\log(0.67),\log(0.80)$ has level-0.05 crossing frequencies 0.0548, 0.4655, 0.8952 and 0.9982 at $n=185,500,1000,2000$, compared with 0.0071, 0.0101, 0.0104 and 0.0088 under the common schedule. These failures occur outside the conditional count null, despite equal latent survival. Supplementary Section~\ref{sec:binning-growth} gives uncertainty and the group-independent jitter control.
 
-\section{A descriptive clinical illustration}
+Differential completion provides a second failure mechanism. With $n=500$, eight annual windows and LR at $\eta=\log(0.7)$, the null crossing frequency is 0.0156 under independent completion. Reducing completion among treatment events from 0.9 to 0.8, while retaining 0.9 for control events and all nonevents, raises crossing to 0.0864. Equal outcome-dependent selection can retain a common event probability; unequal selection need not. The model and sensitivity grid are in Supplementary Section~\ref{sec:completion-sensitivity}.
+
+\section{Clinical Illustrations}
 \label{sec:clinical}
 
 \subsection{Observation model and analysis specification}
 \label{sec:application-plan}
 
-We use the cardiac allograft vasculopathy (CAV) data from version 1.8.2 of the R package \texttt{msm} to illustrate how comparison formation and working alternative profiles affect accumulated evidence under stated event, censoring and information-release conventions. Follow-up is aligned by time since transplantation. The analyses use a retrospective endpoint-release convention. The displayed paths and crossings of 20 describe the calculations under these conventions. Their interpretation as anytime-valid tests would additionally require the conditional count law in Condition~\ref{ass:allocation} for the admitted history, which this illustration does not establish.
+We use cardiac allograft vasculopathy (CAV) and psoriatic arthritis (PsA) data from version 1.8.2 of the R package \texttt{msm} to illustrate how comparison formation and working alternative profiles affect accumulated evidence. Each example declares its event, censoring and retrospective release conventions. The displayed paths and any crossing of the reference value 20 describe the calculations under these conventions. Their interpretation as anytime-valid tests would additionally require the conditional count law in Condition~\ref{ass:allocation} for the admitted history.
 
-For survival-based weights, we use a Kaplan--Meier summary of first-detection times under a declared endpoint-release replay. A first detection is assigned its positive angiogram time; a subject without detected CAV is censored at the last recorded negative state, using the transplant baseline when no later negative assessment is available. The endpoint record, including whether it is final, is declared available at the upper edge of its rounding bin. Before each comparison batch, the estimate uses only earlier endpoint releases, administratively censoring the remaining subjects at the preceding bin edge. Thus its denominators are detection-time risk sets. Final-negative status is assigned retrospectively; its availability at that time is an analysis convention. This estimate describes first detection in the constructed replay and does not estimate latent CAV onset without further observation assumptions.
+For survival-based weights, we use a Kaplan--Meier summary of first recorded detection or progression, calculated from endpoint records released before the current comparison. Final-negative status is assigned retrospectively to its endpoint bin. The summary describes recorded endpoints under this convention; estimating latent onset would require further observation assumptions. Supplementary Section~\ref{sec:clinical-record-details} gives the complete endpoint and release rules.
 
 Let $S$ denote this pre-release estimate within the current prognostic stratum, $N_j$ the current comparison size and $N_{k,0}$ the baseline stratum size. We use the fixed profiles
 \[
@@ -623,14 +628,14 @@ Let $S$ denote this pre-release estimate within the current prognostic stratum, 
  w_j^{\mathrm{GT}}=\frac{a}{\max(S,a)},\quad a=0.5.
  \end{aligned}
 \]
-Every profile lies in $[0,1]$. The equal mixture over $\eta\in\{-\log2,-\log1.5,\log1.5,\log2\}$ therefore has effective event-odds ratios $\exp(\eta w_j)\in[0.5,2]$. The LR--GT process averages the complete LR and GT mixture processes. These deterministic bounds were not fitted to the clinical evidence paths; they do not equalize power or accumulated information across profiles. The GB denominator is the baseline stratum size, whereas the simulation-specific normalization is stated in Supplementary Section~\ref{sec:app-weight-normalization}. Supplementary Section~\ref{sec:clinical-supplement} reports the realized coefficient ranges and sensitivity to $a=0.25$ and delayed disclosure of death-related censoring.
+Every profile lies in $[0,1]$. Each illustration specifies a fixed mixture over tilt coefficients; the LR--GT process averages the complete LR and GT mixture processes. These deterministic bounds were not fitted to the displayed evidence paths; they do not equalize power or accumulated information across profiles. The GB denominator is the baseline stratum size, whereas the simulation-specific normalization is stated in Supplementary Section~\ref{sec:app-weight-normalization}. Supplementary Section~\ref{sec:clinical-supplement} gives the full clinical results and sensitivity calculations.
 
 \subsection{Cardiac allograft vasculopathy}
 \label{sec:application-cav}
 
-The \texttt{cav} data contain 2,846 records from 622 heart-transplant recipients \citep{SharplesEtAl2003,Jackson2011msm}. The comparison includes 583 recipients: 313 with pretransplant ischaemic heart disease (IHD, group 1) and 270 with idiopathic dilated cardiomyopathy (IDC, group 0). There are 128 IHD and 86 IDC first detections of CAV. We stratify by sex, baseline recipient age (below 45, 45--54 or at least 55 years) and donor age (below 30 or at least 30 years). This observational comparison can retain residual confounding.
+Follow-up is aligned by time since transplantation. The \texttt{cav} data contain 2,846 records from 622 heart-transplant recipients \citep{SharplesEtAl2003,Jackson2011msm}. The comparison includes 583 recipients: 313 with pretransplant ischaemic heart disease (IHD, group 1) and 270 with idiopathic dilated cardiomyopathy (IDC, group 0). There are 128 IHD and 86 IDC first detections of CAV. We stratify by sex, baseline recipient age (below 45, 45--54 or at least 55 years) and donor age (below 30 or at least 30 years). Even with this stratification, this observational comparison can retain residual confounding. We use an equal mixture over $\eta\in\{-\log2,-\log1.5,\log1.5,\log2\}$, giving effective event-odds ratios $\exp(\eta w_j)\in[0.5,2]$.
 
-Each analysed interval ends at a negative angiogram or the first positive angiogram and begins at the preceding negative record. The 1,477 intervals have median length 1.96 years, with quartiles 1.01 and 2.03 years. Among the 130 recipients who die before CAV is detected, follow-up is censored at the last recorded negative state. Noninformative censoring is doubtful in this setting.
+Each analysed interval ends at a negative angiogram or the first positive angiogram and begins at the preceding negative record. The 1,477 intervals have median length 1.96 years, with first and third quartiles 1.01 and 2.03 years. Among the 130 recipients who die before CAV detection, follow-up is censored at the last recorded negative state. Noninformative censoring is doubtful in this setting.
 
 For width $q$, each endpoint $t$ is rounded to $q\,\mathrm{round}(t/q)$ using ties-to-even rounding. Intervals with coincident rounded endpoints are omitted; none contains a first CAV detection. A comparison requires the same rounded interval endpoints and prognostic categories. Tables ending at rounded time $r$ are combined and inspected at $r+q/2$, after the actual visits assigned to that bin. Matching rounded endpoints does not establish common conditional event probabilities for the differing actual intervals.
 
@@ -650,7 +655,7 @@ $q$ (years) & Intervals & Release times & Comparisons & Events\\
 \end{tabular}
 \end{table}
 
-At the reference width $q=0.25$ years, LR first reaches 20 at 4.375 years, peaks at 369.11 at 5.375 years and ends at 34.69. The bounded GT profile first crosses at 5.125 years, peaks at 87.79 and ends at 10.20. PP ends at 61.56, FH at 1.18 and the LR--GT mixture at 22.45. These are results for complete working alternative specifications, rather than a power comparison between weights. Figure~\ref{fig:cav-evidence} also shows that evidence can decline after a crossing.
+At the reference width $q=0.25$ years, LR first reaches 20 at 4.375 years, peaks at 369.11 (at 5.375 years) and ends at 34.69. The bounded GT profile first crosses at 5.125 years, peaks at 87.79 and ends at 10.20. PP ends at 61.56, FH at 1.18 and the LR--GT mixture at 22.45. These are results for complete working alternative specifications, rather than a power comparison between weights. Figure~\ref{fig:cav-evidence} also shows that evidence can decline after a crossing.
 
 At $q=0.25$, 48 of the 214 detections (22.4\%) occur in uninformative tables. The corresponding counts are 84 (39.3\%) at $q=0.10$ and 39 (18.2\%) at $q=0.50$. Wider rounding increases event participation in informative comparisons while changing their composition and the observation assumptions.
 
@@ -661,28 +666,51 @@ At $q=0.25$, 48 of the 214 detections (22.4\%) occur in uninformative tables. Th
 \label{fig:cav-evidence}
 \end{figure}
 
+\subsection{Psoriatic arthritis}
+\label{sec:application-psa-main}
+
+The \texttt{psor} data describe recorded joint-damage states in patients with PsA \citep{GladmanFarewell1999,Jackson2011msm}. We include 185 patients who are damage-free at their first record and have a recorded baseline erythrocyte sedimentation rate (ESR) category. Group 1 contains 65 patients with low ESR (below 15 mm/h) and group 0 contains 120 without low ESR. There are 18 and 54 recorded progressions, respectively. We stratify by whether at least five effusions are recorded at baseline and measure follow-up from each patient's first record in the stored time units.
+
+For each bin of width $q$, we retain the last recorded assessment in that bin, stopping at the first recorded progression. A comparison matches the preceding and current observed bins and the effusion stratum. Bin edges label the comparisons; no assessment or negative state is imputed at an edge. The first recorded progression supplies the event endpoint, and the last recorded damage-free assessment supplies the censoring endpoint when progression is not recorded. Endpoint status is declared available at the corresponding bin end. The working alternative is an equal mixture of the complete processes at $\eta=\log(0.50),\log(0.67),\log(0.80)$, so the bounded profiles give effective odds ratios in $[0.5,1]$.
+
+Table~\ref{tab:psa-information} shows how the bin width changes participation in informative comparisons. At the reference width $q=6$, 61 of the 72 progressions occur in informative tables. LR reaches 11.22 at 18 stored time units and ends at the same value at 24. The terminal values are 3.55 for GB, 7.05 for PP, 1.64 for FH, 6.62 for GT and 8.92 for the LR--GT mixture; none reaches 20. Figure~\ref{fig:psa-evidence} displays these paths. The LR terminal value is 2.08 at $q=3$ and 7.32 at $q=12$, illustrating sensitivity to comparison formation.
+
+\input{tables/psa_information63.tex}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/psa_evidence63.pdf}
+\caption{Descriptive PsA evidence at $q=6$ stored time units, using the bounded profiles and the fixed protective mixture. Steps occur at nominal bin ends under the retrospective endpoint-release convention. The horizontal line marks the reference value 20; the vertical axis is logarithmic.}
+\label{fig:psa-evidence}
+\end{figure}
+
+The recorded histories provide a coherent illustration under these conventions. They do not identify all assessment times or establish outcome-independent inclusion in the nominal tables. The time scale is used as stored, without a conversion to years. Supplementary Sections~\ref{sec:application-psor} and~\ref{sec:clinical-record-details} give the record structure and processing details.
+
 \section{Discussion}
 \label{sec:discussion}
 
-The contribution is an explicit account of the observation and information conditions under which weighted conditional survival comparisons can be accumulated. The conditional likelihood-ratio mechanism, grouped hypergeometric null and past-dependent alternatives are inherited from existing anytime-valid survival tests. Classical score identities and local weighting calculations help interpret a specification through its working odds-ratio profile. They do not determine finite-horizon crossing power.
+This paper gives an explicit account of the observation and information conditions under which weighted conditional survival comparisons can be accumulated. The conditional likelihood-ratio mechanism, grouped hypergeometric null and past-dependent alternatives are inherited from existing anytime-valid survival tests. Classical score identities and local weighting calculations help interpret a specification through its working odds-ratio profile. They do not determine finite-horizon crossing power.
 
-The new comparison shows why the design objective matters. In small samples, selecting a tilt for threshold-crossing power can substantially improve on terminal-log-growth selection. A residual gap to calibrated GS remains in the examined designs, but these results do not establish a universal power penalty for anytime validity. For a prespecified maximum sample size, \citet{KoningVanMeer2026} construct an anytime-valid sequence of $[0,1]$-valued tests that agrees with a chosen valid terminal test at that size. Its design constraints differ from those of the unrestricted-horizon likelihood-ratio process considered here.
+The present comparison shows why the design objective matters. In small samples, selecting a tilt for threshold-crossing power can substantially improve on terminal-log-growth selection. A residual gap to calibrated GS remains in the examined designs, but these results do not establish a universal power penalty for anytime validity. For a prespecified maximum sample size, \citet{KoningVanMeer2026} construct an anytime-valid sequence of $[0,1]$-valued tests that agrees with a chosen valid terminal test at that size. Its design constraints differ from those of the unrestricted-horizon likelihood-ratio process considered here.
 
 \paragraph{When to use the procedure.}
-A fixed-endpoint or calibrated group-sequential design is attractive when the analysis horizon and information target can be planned. Alpha spending already permits flexible look times. The present process is useful when valid monitoring and decisions to continue beyond an initial horizon are part of the objective, and when the conditional count law is credible. The optional-continuation experiment demonstrates that use, with its additional recruitment and follow-up costs reported explicitly. A weight, coefficient, mixture and update rule must be fixed in advance or chosen from the permitted past; inspecting several completed paths and reporting the most favourable one is not covered.
+A fixed-endpoint or calibrated group-sequential design is attractive when both the analysis horizon and information target can be planned. The present process is useful when valid monitoring and decisions to continue beyond an initial horizon are themselves part of the objective, and when the conditional count law is credible. A weight, coefficient, mixture and update rule must be fixed in advance or chosen from the permitted past; inspecting several completed paths and reporting the most favourable one is not covered by this guarantee.
 
 \paragraph{Observation limits.}
-Shared completed windows, or compatible windows within recruitment cohorts, support a transparent count model. Arbitrary irregular intervals generally require a different observation model. Grouping their endpoints can create substantial false-positive inflation under equal latent survival. Independent missed visits can be handled by comparing subjects with the same documented endpoints, but small resulting tables lose information. Neither rounding nor stratification by itself repairs informative attendance, censoring or residual prognostic differences. The descriptive CAV replay cannot validate these assumptions.
+Shared completed windows, or compatible windows within recruitment cohorts, support a transparent count model. In contrast, arbitrary irregular intervals generally require a different observation model. Grouping their endpoints can create substantial false-positive inflation under equal latent survival. Independent missed visits can be handled by comparing subjects with the same documented endpoints, but small resulting tables lose information. Neither rounding nor stratification by itself repairs informative attendance, censoring or residual prognostic differences. The clinical replays illustrate the calculations under declared conventions; they cannot validate these observation assumptions.
 
-The conditional count null is weaker than the uniform-event-set sufficient model. A marginal model can integrate over unobserved heterogeneity, and a randomisation argument can avoid risk homogeneity under a suitable restricted history. These arguments justify different filtrations. The analysis may not import additional subject-level information or adaptive choices without checking the conditional law again.
+The conditional count null is a weaker condition than the uniform-event-set sufficient model. A marginal model can integrate over unobserved heterogeneity, and a randomisation argument can avoid assuming risk homogeneity under a suitable restricted history. These arguments justify different filtrations. The analysis may not import additional subject-level information or adaptive choices without checking the conditional law again.
 
-Further work could develop conditional e-values for history-dependent attendance and censoring, drawing on coarsening models and inverse-probability methods \citep{HeitjanRubin1991,GillVanDerLaanRobins1997,RobinsFinkelstein2000}. Continuous-covariate adjustment for interval-censored observations likewise requires its own likelihood and validity argument. Finally, a rejection obtained with late-survival weights does not by itself establish a cured subgroup: that interpretation also needs adequate follow-up and assumptions on susceptible survival \citep{MallerZhou1992}.
+Further work could develop conditional e-values for history-dependent attendance and censoring, drawing on coarsening models and inverse-probability methods \citep{HeitjanRubin1991,GillVanDerLaanRobins1997,RobinsFinkelstein2000}. Continuous-covariate adjustment for interval-censored observations likewise requires its own likelihood and validity argument. Finally, a rejection obtained with late-survival weights does not alone establish a cured subgroup: that interpretation also needs adequate follow-up and assumptions on susceptible survival \citep{MallerZhou1992}.
+
+\section*{Acknowledgements}
+The author thanks Liming Xiang for useful discussions and feedback that greatly helped in preparing this paper.
 
 \section*{Data accessibility statement}
-The original R source and results are pinned to \href{https://github.com/hiendn/Anytime_Valid_Survival_Tests/tree/2aa38bfb0a500e6ee98f1c9b426803b5dec6725a}{Git commit 2aa38bf}. The accompanying reproducibility archive contains the new tuning, prospective-observation and continuation experiments, the larger-sample binning stress test, the corrected CAV calculation, and targeted native R/Python checks. It includes seeds, software versions, raw simulation decisions, paired uncertainty, selected coefficients and file hashes. The public clinical data are pinned to \texttt{msm} 1.8.2. The new native R checks use R 4.5.0; targeted original-seed agreement does not recreate the full original R 4.4.0 environment.
+The R source and reference simulation results are pinned to \href{https://github.com/hiendn/Anytime_Valid_Survival_Tests/tree/2aa38bfb0a500e6ee98f1c9b426803b5dec6725a}{Git commit 2aa38bf}. The accompanying reproducibility archive contains the tuning, prospective-observation and continuation experiments, the binning stress test, both clinical calculations, and R/Python computational checks. It includes seeds, software versions, replicate-level simulation decisions, paired uncertainty, selected coefficients and file hashes. The public clinical data are pinned to \texttt{msm} 1.8.2.
 
 \section*{AI use}
-OpenAI ChatGPT and Codex were used for exposition, mathematical formulation, proof checking, computational implementation, proofreading, and formatting. The authors take responsibility for all parts of this manuscript.
+OpenAI ChatGPT and Codex were used for exposition, mathematical formulation, proof checking, computational implementation, proofreading, and formatting. The author takes responsibility for all parts of this manuscript.
 
 \renewcommand{\refname}{References}
 \begin{thebibliography}{52}

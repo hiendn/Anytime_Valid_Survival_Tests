@@ -1,0 +1,22 @@
+# Exact plotting excerpts from revision/round63/clinical/psa_replay63.py
+# Original file SHA-256: 48ac3dd24aacf88e95912bd2bd637ee604f9150c8ed5d3923dd59fb5ffa2a5dd
+
+# Original lines 207--224
+def plot(path,out):
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    fig,ax=plt.subplots(figsize=(7.6,4.25))
+    colors=['#185778','#bb6631','#368578','#9263a2','#ae3d47','#666666']
+    for code,color in zip(CODES+('LR--GT',),colors):
+        g=path[(path.q==6)&(path.weight==code)]
+        ax.step(np.r_[0,g.look_time],np.r_[1,g.e],where='post',label=code.replace('--','–'),lw=1.8,color=color)
+    ax.set_yscale('log');ax.axhline(20,color='#333333',ls='--',lw=1)
+    ax.text(23.5,22,'Reference 20',ha='right',va='bottom',fontsize=9)
+    ax.set(xlabel='Aligned follow-up (stored time units)',ylabel='Descriptive accumulated evidence',xlim=(0,24.5))
+    ax.set_xticks(np.arange(0,25,6));ax.set_yticks([.5,1,2,5,10,20]);ax.set_yticklabels(['0.5','1','2','5','10','20'])
+    ax.spines[['top','right']].set_visible(False);ax.grid(axis='y',alpha=.2)
+    ax.legend(loc='upper center',bbox_to_anchor=(.5,1.17),ncol=6,frameon=False,handlelength=1.5,columnspacing=1)
+    fig.tight_layout()
+    for ext in ('pdf','png'):fig.savefig(out/f'psa_evidence63.{ext}',dpi=200,bbox_inches='tight')
+    plt.close(fig)

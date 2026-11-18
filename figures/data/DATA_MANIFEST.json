@@ -76,6 +76,21 @@
       "rows": 306,
       "sha256": "b852657d29fa9b03be3900f1fe8a87338db2d58e2631f433fca7f6351ee3e86b",
       "bytes": 18544
+    },
+    "psa_evidence.csv": {
+      "source": "revision/round63/clinical/results/psa_paths63.csv",
+      "source_sha256": "24af1571bffc0655accf16104bade0dc9d51a1ab6822f578842ff18f42bfa704",
+      "selection": "q=6.0; all six profiles; stored time units, no conversion",
+      "columns": [
+        "weight",
+        "look_time",
+        "log_e",
+        "e",
+        "q"
+      ],
+      "rows": 24,
+      "sha256": "0029c305d86e910ac75d223f69eac7f16b804c5b4e7b3add11cb3d25ab57900e",
+      "bytes": 1182
     }
   }
 }

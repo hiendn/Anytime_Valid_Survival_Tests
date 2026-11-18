@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-19",
+  "github_base_commit": "4c6ab0d654295c7a7019538cca958e68d7037bd4",
+  "archives": {
+    "canonical_source_before_sync": {
+      "sha256": "a9056ec2515857c71dcfdc524ddc020d86c445e7a2a6f16843706818d85da31e",
+      "bytes": 3278075
+    },
+    "reproducibility_archive": {
+      "sha256": "817c9ccf0873fe8f865a9cce56089a81919bbc69839784bcc8b5760333bc42d1",
+      "bytes": 186490241
+    }
+  },
+  "manuscript_source_preserved": true
+}

@@ -1,15 +1,16 @@
-# Shared plotting and validation for the seven manuscript figures. Base R only.
+# Shared plotting and validation for the eight manuscript figures. Base R only.
 figure_ids <- c('power_comparison_alpha005','power_comparison_alpha0025',
                 'null_comparison_alpha005','null_comparison_alpha0025',
-                'pilot_power_vs_eta62','cav_evidence62','gs_calibration61')
+                'pilot_power_vs_eta62','cav_evidence62','gs_calibration61','psa_evidence63')
 figure_inputs <- c(power_comparison_alpha005='primary_comparison.csv',
  power_comparison_alpha0025='primary_comparison.csv',null_comparison_alpha005='primary_comparison.csv',
  null_comparison_alpha0025='primary_comparison.csv',pilot_power_vs_eta62='pilot_curves.csv',
- cav_evidence62='cav_evidence.csv',gs_calibration61='gs_calibration.csv')
+ cav_evidence62='cav_evidence.csv',gs_calibration61='gs_calibration.csv',psa_evidence63='psa_evidence.csv')
 figure_sizes <- list(power_comparison_alpha005=c(498.247,386.980)/72,
  power_comparison_alpha0025=c(498.247,386.980)/72,null_comparison_alpha005=c(498.221,386.980)/72,
  null_comparison_alpha0025=c(498.196,386.980)/72,pilot_power_vs_eta62=c(496.327,381.454)/72,
- cav_evidence62=c(539.739,324.305)/72,gs_calibration61=c(518.4,684)/72)
+ cav_evidence62=c(539.739,324.305)/72,gs_calibration61=c(518.4,684)/72,
+ psa_evidence63=c(539.748,295.020)/72)
 figure_update_requested <- function(args=commandArgs(TRUE)) any(args=='--update-manuscript')
 figure_output_arg <- function(figure_dir,args=commandArgs(TRUE)) {
  args<-args[args!='--update-manuscript']
@@ -123,6 +124,32 @@ figure_cav <- function(d) {
  abline(h=20,lty=2,col='#333333',lwd=.9);text(18.2,26,'Reference 20',adj=c(1,0),cex=.86)
  list(plotted_path_points=306L,profiles=6L,reference=20,initial_wealth=1)
 }
+figure_psa <- function(d) {
+ profiles<-c('LR','GB','PP','FH','GT','LR--GT')
+ stopifnot(nrow(d)==24L,setequal(unique(d$weight),profiles),all(d$q==6),
+           all(is.finite(d$e)),all(d$e>0),!anyDuplicated(d[c('weight','look_time')]),
+           max(abs(log(d$e)-d$log_e))<1e-12)
+ # Preserve the arithmetic mixture of complete evidence paths.
+ w<-reshape(d[c('weight','look_time','e')],idvar='look_time',timevar='weight',direction='wide')
+ stopifnot(max(abs(w[['e.LR--GT']]-(w[['e.LR']]+w[['e.GT']])/2))<1e-10)
+ cols<-c('#175B80','#C36831','#318578','#9363A4','#B53D4B','#666666')
+ layout(rbind(1,2),heights=c(.13,1));figure_style()
+ par(mar=c(0,0,0,0));plot.new()
+ legend('center',c('LR','GB','PP','FH','GT','LR-GT'),col=cols,lty=c(1,2,3,4,5,6),lwd=1.65,ncol=6,bty='n',cex=.95,x.intersp=.65)
+ par(mar=c(3.7,4.5,.15,.6))
+ plot(c(0,24.5),c(.4,35),type='n',log='y',axes=FALSE,
+  xlab='Aligned follow-up (stored time units)',ylab='Descriptive accumulated evidence')
+ ticks<-c(.5,1,2,5,10,20);figure_grid(ticks)
+ axis(1,at=c(0,6,12,18,24));axis(2,at=ticks,labels=c('0.5','1','2','5','10','20'));box(bty='l')
+ for(i in seq_along(profiles)) {
+  z<-d[d$weight==profiles[i],];z<-z[order(z$look_time),]
+  stopifnot(identical(as.numeric(z$look_time),c(6,12,18,24)))
+  lines(c(0,z$look_time),c(1,z$e),type='s',col=cols[i],lty=i,lwd=1.55)
+ }
+ abline(h=20,lty=2,col='#333333',lwd=.9);text(24,23,'Reference 20',adj=c(1,0),cex=.86)
+ list(plotted_path_points=24L,profiles=6L,reference=20,initial_wealth=1,
+      time_units='stored time units; no physical conversion')
+}
 figure_gs <- function(d) {
  pm<-c('E_all','E_annual','GS_calibrated','OBF_1.96','Fixed')
  stopifnot(nrow(d)==100L,setequal(unique(d$procedure),pm),all(d$truth=='Alternative'))
@@ -161,7 +188,7 @@ render_current_figure <- function(id,figure_dir,output_dir) {
  on.exit(dev.off(),add=TRUE)
  result<-if(startsWith(id,'power_comparison')||startsWith(id,'null_comparison'))
   figure_primary(d,if(endsWith(id,'005')).05 else .025,if(startsWith(id,'power'))'Alternative' else 'Null') else
-  switch(id,pilot_power_vs_eta62=figure_pilot(d),cav_evidence62=figure_cav(d),gs_calibration61=figure_gs(d))
+  switch(id,pilot_power_vs_eta62=figure_pilot(d),cav_evidence62=figure_cav(d),gs_calibration61=figure_gs(d),psa_evidence63=figure_psa(d))
  dev.off();on.exit(NULL,add=FALSE)
  inventory<-data.frame(figure=id,source_R=paste0(id,'.R'),helper_R='figure_helpers.R',
   data_CSV=paste0('data/',figure_inputs[[id]]),PDF=paste0(id,'.pdf'),width_inches=size[1],height_inches=size[2],

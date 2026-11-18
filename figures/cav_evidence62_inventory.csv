@@ -1,2 +1,2 @@
-"figure","source_R","helper_R","data_CSV","PDF","width_inches","height_inches","source_MD5","helper_MD5","data_MD5","PDF_MD5","R","data_rows","plotted_values"
-"cav_evidence62","cav_evidence62.R","figure_helpers.R","data/cav_evidence.csv","cav_evidence62.pdf",7.5,4.5,"05163925d3e7c04249eceacbe733ad9d","98f28cc83b2c2d9d3acb30634947f10c","88ac5686972e91bf2795c9a063de9304","1caf65222fb8c9acd960a3bd93b1b0e0","R version 4.4.0 (2024-04-24)",306,306
+figure,asset_kind,PDF,PDF_sha256,PDF_producer,R_source,python_source,python_route,data_CSV,data_sha256,plotted_values
+cav_evidence62,canonical,cav_evidence62.pdf,aa40b6f434d613bd7652d64c8c7f471a662327cef3a7af8fd3dbff953eb03002,Matplotlib pdf backend v3.10.8,cav_evidence62.R,reproduce_figures.py,recovered plotting statements; input/output refactor,data/cav_evidence.csv,b852657d29fa9b03be3900f1fe8a87338db2d58e2631f433fca7f6351ee3e86b,306

@@ -1,0 +1,63 @@
+{
+  "date": "2026-11-19",
+  "canonical_project": "https://www.overleaf.com/project/6a94e0eefb53bb164a01d656",
+  "method": "Live main/supplement copied through source editor; live compiled PDF downloaded before and after update; support files uploaded through ordinary project controls.",
+  "main_and_supplement": {
+    "main": {
+      "live_sha256": "37f495b36306664dd3cce876c6e8d08a5228783990bf8ac2de25ec9dec3af82b",
+      "canonical_sha256": "37f495b36306664dd3cce876c6e8d08a5228783990bf8ac2de25ec9dec3af82b",
+      "byte_identical": true,
+      "text_equal": true
+    },
+    "supplement": {
+      "live_sha256": "82b6def784310596dae3d2348860ac46bc1a1ad5aa49b6dc83e204f882619697",
+      "canonical_sha256": "82b6def784310596dae3d2348860ac46bc1a1ad5aa49b6dc83e204f882619697",
+      "byte_identical": true,
+      "text_equal": true
+    }
+  },
+  "uploaded_files": 48,
+  "uploaded_root_files": 6,
+  "uploaded_figure_root_files": 33,
+  "uploaded_compact_input_files": 6,
+  "uploaded_original_plot_excerpts": 3,
+  "support_file_live_byte_checks": [
+    {
+      "path": "figures/psa_evidence63.R",
+      "sha256": "4c85befae346ade9d6e5c636c21d3df95b4ae19b3ec55d5bbac25ab65d9176f5",
+      "live_download_byte_identical": true
+    },
+    {
+      "path": "figures/data/psa_evidence.csv",
+      "sha256": "0029c305d86e910ac75d223f69eac7f16b804c5b4e7b3add11cb3d25ab57900e",
+      "live_download_byte_identical": true
+    },
+    {
+      "path": "figures/FIGURE_SOURCES.json",
+      "sha256": "13d1f36ced41ce2a7057c4e8051fea9f4787dd7accb2e982211dcb0d767121eb",
+      "live_download_byte_identical": true
+    },
+    {
+      "path": "Reproduce_Figures.py",
+      "sha256": "9a38203dcd26d0df8cacd1e04f794f201f5da601526bc86ddba70f773140e143",
+      "live_download_byte_identical": true
+    },
+    {
+      "path": "PACKAGE_MANIFEST.json",
+      "sha256": "126f9088cd2d3052ad597b24665a1c55e00aef699cf87b905585ecf38b671018",
+      "live_download_byte_identical": true
+    }
+  ],
+  "full_project_source_zip_export": "attempted but download timed out; no full-export byte comparison claimed",
+  "fresh_compile": {
+    "errors": 0,
+    "warnings": 1,
+    "typesetting_notes": 2,
+    "pages": 88
+  },
+  "manuscript_changes_during_sync": false,
+  "local_build": {
+    "completed": false,
+    "reason": "Local TeX Live installation lacks pdflatex.fmt; actual combined build verified on Overleaf."
+  }
+}

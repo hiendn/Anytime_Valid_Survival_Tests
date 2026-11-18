@@ -1,2 +1,2 @@
-"figure","source_R","helper_R","data_CSV","PDF","width_inches","height_inches","source_MD5","helper_MD5","data_MD5","PDF_MD5","R","data_rows","plotted_values"
-"power_comparison_alpha005","power_comparison_alpha005.R","figure_helpers.R","data/primary_comparison.csv","power_comparison_alpha005.pdf",6.91666666666667,5.375,"acb7522fed12f33e5ec907c456bd1d66","98f28cc83b2c2d9d3acb30634947f10c","bab38aa37a073d9b242c5472d9d3e522","ab3db276e31360ff517615b6553e086f","R version 4.4.0 (2024-04-24)",320,80
+figure,asset_kind,PDF,PDF_sha256,PDF_producer,R_source,python_source,python_route,data_CSV,data_sha256,plotted_values
+power_comparison_alpha005,canonical,power_comparison_alpha005.pdf,25dacb659a6a50bafc0736dda9aa6a56486875710f569f4ec1dacd331d4f8503,Matplotlib pdf backend v3.10.8,power_comparison_alpha005.R,reproduce_figures.py,recovered plotting statements; input/output refactor,data/primary_comparison.csv,b2b4bc8ab4c11458cb0a961f6ab0ccf22e7e8c7415af1b05bd9ca40e6ce5e6bd,80

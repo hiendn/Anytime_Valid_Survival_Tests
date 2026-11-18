@@ -1,0 +1,26 @@
+# Exact plotting excerpts from round62/clinical/cav_recompute62.py
+# Original file SHA-256: b633a2dcfeb7fbddf3b175b6490bf1575919821dddd1ff75007351f4b0d3c2f7
+
+# Original lines 149--170
+def plot_paths(allpaths):
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    p=allpaths[(allpaths.q==.25)&(allpaths.floor==PRIMARY_FLOOR)&(~allpaths.delay_death)]
+    codes=['LR','GB','PP','FH','GT','LR--GT']
+    colors=['#185778','#bb6631','#368578','#9263a2','#ae3d47','#666666']
+    fig,ax=plt.subplots(figsize=(7.6,4.65))
+    for code,color in zip(codes,colors):
+        z=p[p.weight==code]
+        ax.step(np.r_[0,z.look_time],np.r_[1,z.e],where='post',label=code.replace('--','–'),lw=1.8,color=color)
+    ax.set_yscale('log');ax.axhline(20,color='#333333',ls='--',lw=1)
+    ax.text(18,23,'Reference 20',ha='right',va='bottom',fontsize=9)
+    ax.set(xlabel='Aligned follow-up since transplantation (years)',ylabel='Descriptive accumulated evidence',xlim=(0,18.5))
+    ax.set_xticks(np.arange(0,19,3));ax.set_yticks([.1,1,10,100,1000]);ax.set_yticklabels(['0.1','1','10','100','1000'])
+    ax.spines[['top','right']].set_visible(False)
+    ax.grid(axis='y',alpha=.2)
+    ax.legend(loc='upper center',bbox_to_anchor=(.5,1.17),ncol=6,frameon=False,handlelength=1.5,columnspacing=1)
+    fig.tight_layout()
+    for ext in ['pdf','png']:
+        fig.savefig(ROOT/f'figures/cav_evidence62.{ext}',dpi=200,bbox_inches='tight')
+    plt.close(fig)

@@ -1,0 +1,218 @@
+{
+  "scope": "Public deterministic PsA replay for the current main manuscript and supplement",
+  "source_archive_replay_sha256": "48ac3dd24aacf88e95912bd2bd637ee604f9150c8ed5d3923dd59fb5ffa2a5dd",
+  "replay_sha256": "697432303355cd2cf05d425cef046818f5459b3d9b355b8858157f39302fa563",
+  "changes_from_supplied_replay": [
+    "Default output moved from archived results to repository build/psa_replay63",
+    "Output paths within archived results are rejected"
+  ],
+  "scientific_function_ASTs_unchanged": true,
+  "inputs": {
+    "r_object": {
+      "path": "revision/round62/clinical/data/msmdata_1.8.2.rda",
+      "sha256": "ab0f594bd8f9c12482ed9a45e4dda9440a63474e738e7abaae224eba4a3eb21c",
+      "git_blob": "9693c619b5381077b028325dd76c6a3c08635e70",
+      "source_url": "https://github.com/cran/msm/blob/1.8.2/data/msmdata.rda"
+    },
+    "csv": {
+      "path": "revision/round62/clinical/data/psor_msm_1.8.2.csv",
+      "sha256": "7ff623c3020c360c5e1896432cdbe0d3119de6cc1d059132bb3bd9da87323931"
+    },
+    "reference_tables": {
+      "path": "revision/round62/clinical/results/psor_tables_native_units62.csv",
+      "sha256": "9236869be13f3895a0be89fcb616ea3d173c25892f39e534ed8b2e37a800f564"
+    }
+  },
+  "frozen_results_sha256": {
+    "psa_baseline63.csv": "d77e38d20fccc5c2deb8a47bc704c7fc8a588b0a2f826810847eb0c58745bb22",
+    "psa_cells_q12.csv": "a34f19d84f2186f2b90dc161eb6e250359e82fab9a0ed18858d429f1e3d072f7",
+    "psa_cells_q3.csv": "8dcb2b106d03700216ff386c6e8e833ad508efd007962d862e1c88f0cd67b112",
+    "psa_cells_q6.csv": "4a89675f40a1f4ce10fd198909ca59122d56f3cce5772647e3d599a832207425",
+    "psa_counts63.csv": "8c26fa2db71feab478b96a8e7bada93c2c80b903a96568c5ca3d7224edca0f01",
+    "psa_endpoints_q12.csv": "68980c9c1f19fdf21aff10032e3f3b500e9b237d9a208212dfdde1a031416047",
+    "psa_endpoints_q3.csv": "09689d09fff508193eb8e43a134a15188a255deebfd05980a892b58dca1f6648",
+    "psa_endpoints_q6.csv": "819f109bc726f43819989f20ff873318eb525c6fe7c3869af62848e70288e1d2",
+    "psa_factors_q12.csv": "e4a19e3ffc8100565fc9b83b166cf261bcc4e6b319c3ce36cae63b8de9482d74",
+    "psa_factors_q3.csv": "3954bb83ef44e0b6d81fff124a984d9b7d3c81b5b451fee8113553d311bbff3b",
+    "psa_factors_q6.csv": "a872e7b4acaacd59020cdb825acc6d2410b6038643259f6e43ca3e7c599e4bbe",
+    "psa_km_q12.csv": "c0d95914c944dc41adc47b79cfcbf87773e21f15668790fa4578fac710a2f0de",
+    "psa_km_q3.csv": "178ba8e916a6ed3a17c1fd65c2a7faa32c4f9bc3a82212c35bac557ea5068939",
+    "psa_km_q6.csv": "4cf8f2d716c852d8e0ea442d76c1ad17cac87817c4cb383ff311092cd30cb10e",
+    "psa_members_q12.csv": "629cebeafdda448055e091a0024829118e77320abb86d6bb1c67e2a0619baa0f",
+    "psa_members_q3.csv": "4afc96b906a199ab78d9d286acf1d736bf4b073405e2db08ae5b943500308c39",
+    "psa_members_q6.csv": "f473c6d1b72cebb83273aae8213129c59f92e499214b9e2a8e8a08172a2e31e2",
+    "psa_paths63.csv": "24af1571bffc0655accf16104bade0dc9d51a1ab6822f578842ff18f42bfa704",
+    "psa_raw_intervals63.csv": "47cce085c8ccb6885b55f4141b43a7735bb6348be23e3f15bdefbdd6579c1cc3",
+    "psa_summary63.csv": "1e83ffc01f5d8c8433c9c09c39b61abf2464e6e9909ad4e81b180ef47317d123"
+  },
+  "configuration": {
+    "physical_time_conversion": null,
+    "time_scale": "Stored numerical units of months field; no physical-unit claim",
+    "endpoint": "First recorded state greater than one; otherwise final recorded state-one assessment",
+    "nominal_bin_rule": "ceiling(aligned_time/q); last recorded assessment per bin through first recorded progression",
+    "primary_width": 6,
+    "widths": [
+      3.0,
+      6.0,
+      12.0
+    ],
+    "eta": [
+      -0.6931471805599453,
+      -0.40047756659712525,
+      -0.2231435513142097
+    ],
+    "equal_eta_masses": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    "profile_rule": "LR=1, GB=N/Nbaseline, PP=S, FH=1-S, GT=.5/max(S,.5); S is earlier-endpoint KM",
+    "endpoint_disclosure": "Retrospectively constructed at bin ends; pre-release profile uses only earlier endpoint disclosures",
+    "claims": "Descriptive computation only; no validated visit-process/completion/exchangeability law or clinical-onset inference"
+  },
+  "counts": {
+    "raw_rows": 806,
+    "raw_patients": 305,
+    "excluded_baseline_damage": 93,
+    "excluded_baseline_esr_missing": 27,
+    "included_patients": 185,
+    "group1_low_esr": 65,
+    "group0_not_low_esr": 120,
+    "recorded_progressions": 72,
+    "progression_by_group": {
+      "0": 54,
+      "1": 18
+    },
+    "censored": 113,
+    "raw_intervals": 231,
+    "stratum_counts": {
+      "0": 165,
+      "1": 20
+    }
+  },
+  "table_counts": [
+    {
+      "q": 3.0,
+      "patients": 185,
+      "retained_records": 202,
+      "nominal_tables": 16,
+      "informative_tables": 5,
+      "events": 72,
+      "informative_events": 51,
+      "positive_left_records": 17,
+      "positive_left_nonevent_records": 0,
+      "releases": 7,
+      "last_release": 21.0,
+      "minimum_informative_survival": 0.448648477106913,
+      "maximum_informative_survival": 1.0
+    },
+    {
+      "q": 6.0,
+      "patients": 185,
+      "retained_records": 193,
+      "nominal_tables": 8,
+      "informative_tables": 4,
+      "events": 72,
+      "informative_events": 61,
+      "positive_left_records": 8,
+      "positive_left_nonevent_records": 0,
+      "releases": 4,
+      "last_release": 24.0,
+      "minimum_informative_survival": 0.448648477106913,
+      "maximum_informative_survival": 1.0
+    },
+    {
+      "q": 12.0,
+      "patients": 185,
+      "retained_records": 186,
+      "nominal_tables": 4,
+      "informative_tables": 3,
+      "events": 72,
+      "informative_events": 71,
+      "positive_left_records": 1,
+      "positive_left_nonevent_records": 0,
+      "releases": 2,
+      "last_release": 24.0,
+      "minimum_informative_survival": 0.448648477106913,
+      "maximum_informative_survival": 1.0
+    }
+  ],
+  "environment": {
+    "python": "3.12.14",
+    "Rscript": null,
+    "packages": {
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8"
+    }
+  },
+  "raw_export_verification": {
+    "parser": "rdata 1.0.0",
+    "R_executed": false,
+    "source_sha256": "ab0f594bd8f9c12482ed9a45e4dda9440a63474e738e7abaae224eba4a3eb21c",
+    "shape": [
+      806,
+      5
+    ],
+    "output_sha256": "7ff623c3020c360c5e1896432cdbe0d3119de6cc1d059132bb3bd9da87323931",
+    "existing_csv_sha256": "7ff623c3020c360c5e1896432cdbe0d3119de6cc1d059132bb3bd9da87323931",
+    "byte_identical_export": true
+  },
+  "integration_verification": {
+    "status": "pass",
+    "relative_tolerance": 1e-12,
+    "absolute_tolerance": 1e-12,
+    "integers_booleans_labels_and_missingness": "exact",
+    "csv_count": 20,
+    "csv_row_count": 2125,
+    "byte_identical_csv_count": 20,
+    "maximum_absolute_error": 0.0,
+    "factor_and_KM_checks": [
+      {
+        "support_factor_checks": 960,
+        "direct_integer_combination_log_factor_max_error": 2.6645352591003757e-15,
+        "conditional_mean_factor_max_error": 3.1086244689504383e-15,
+        "zero_variance_factor_log_error": 0.0,
+        "q": 3.0,
+        "archived_nominal_table_margins_exactly_reproduced": true,
+        "independent_KM_error": 0.0
+      },
+      {
+        "support_factor_checks": 990,
+        "direct_integer_combination_log_factor_max_error": 1.0658141036401503e-14,
+        "conditional_mean_factor_max_error": 1.0103029524088925e-14,
+        "zero_variance_factor_log_error": 0.0,
+        "q": 6.0,
+        "archived_nominal_table_margins_exactly_reproduced": true,
+        "independent_KM_error": 0.0
+      },
+      {
+        "support_factor_checks": 1035,
+        "direct_integer_combination_log_factor_max_error": 1.5987211554602254e-14,
+        "conditional_mean_factor_max_error": 1.509903313490213e-14,
+        "zero_variance_factor_log_error": 0.0,
+        "q": 12.0,
+        "archived_nominal_table_margins_exactly_reproduced": true,
+        "independent_KM_error": 0.0
+      }
+    ],
+    "excluded_from_byte_comparison": [
+      "runtime and machine paths in replay manifest",
+      "PDF metadata and renderer-specific image bytes",
+      "manuscript captions and LaTeX wrapper wording"
+    ],
+    "canonical_table_data_equal_at_published_precision": true,
+    "original_replay_csvs_byte_identical": true,
+    "archived_results_output_guard_verified": true,
+    "R_executed": false,
+    "Monte_Carlo_executed": false,
+    "public_receipt": "validation/verification_psa63.json",
+    "verifier_sha256": "def08ba357af555f269a8412fcc13ff48be0b59f0e44990945a906f06a900f4a",
+    "verifier_modes_executed": [
+      "frozen",
+      "existing_run",
+      "replayed"
+    ]
+  }
+}

@@ -1,2 +1,2 @@
-"figure","source_R","helper_R","data_CSV","PDF","width_inches","height_inches","source_MD5","helper_MD5","data_MD5","PDF_MD5","R","data_rows","plotted_values"
-"gs_calibration61","gs_calibration61.R","figure_helpers.R","data/gs_calibration.csv","gs_calibration61.pdf",7.19444444444444,9.5,"2b3b2da7d61fd45fccf3a985eb5b53ca","98f28cc83b2c2d9d3acb30634947f10c","55ea6345cc8274c0765bed06dd7c90fd","d2ef11c5ddb375da34a746ca37e556a0","R version 4.4.0 (2024-04-24)",100,200
+figure,asset_kind,PDF,PDF_sha256,PDF_producer,R_source,python_source,python_route,data_CSV,data_sha256,plotted_values
+gs_calibration61,canonical,gs_calibration61.pdf,82bde10205f4e0b3d7da55c4b24e19f37113e3501085bff2d0198b7b17c60435,Matplotlib pdf backend v3.10.8,gs_calibration61.R,reproduce_figures.py,new reconstruction from frozen values; original Matplotlib plotting source unavailable,data/gs_calibration.csv,e75145e34b5e16a7587867e688b67cb56b328e502d28c6d22d3c048631a0c30c,200

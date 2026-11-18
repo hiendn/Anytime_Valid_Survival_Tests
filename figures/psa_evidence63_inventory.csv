@@ -1,0 +1,2 @@
+figure,asset_kind,PDF,PDF_sha256,PDF_producer,R_source,python_source,python_route,data_CSV,data_sha256,plotted_values
+psa_evidence63,canonical,psa_evidence63.pdf,147c324de70236f0ee00ca439a03edf10edc345033a72349fd9afb0f5e2d1dec,Matplotlib pdf backend v3.10.8,psa_evidence63.R,reproduce_figures.py,recovered plotting statements; input/output refactor,data/psa_evidence.csv,0029c305d86e910ac75d223f69eac7f16b804c5b4e7b3add11cb3d25ab57900e,24
