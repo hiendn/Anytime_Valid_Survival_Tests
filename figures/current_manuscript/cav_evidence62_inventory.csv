@@ -1,0 +1,2 @@
+"figure","source_R","helper_R","data_CSV","PDF","width_inches","height_inches","source_MD5","helper_MD5","data_MD5","PDF_MD5","R","data_rows","plotted_values"
+"cav_evidence62","cav_evidence62.R","figure_helpers.R","data/cav_evidence.csv","cav_evidence62.pdf",7.5,4.5,"05163925d3e7c04249eceacbe733ad9d","f289ccb8bedf7296946c019f813393dc","88ac5686972e91bf2795c9a063de9304","80438191d88fb6001f13a44ca1d0bea1","R version 4.4.0 (2024-04-24)",306,306

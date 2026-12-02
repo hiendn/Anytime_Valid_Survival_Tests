@@ -1,0 +1,2 @@
+"figure","source_R","helper_R","data_CSV","PDF","width_inches","height_inches","source_MD5","helper_MD5","data_MD5","PDF_MD5","R","data_rows","plotted_values"
+"psa_descriptive_focus","psa_descriptive_focus.R","figure_helpers.R","data/psa_evidence.csv","psa_descriptive_focus.pdf",7.59722222222222,3.20833333333333,"a659204ad655a16a6615f9860724d5b5","f289ccb8bedf7296946c019f813393dc","ad6cd558b5eb63c76fe5d1bda77c7263","d3248a1b337bb541f02443872aedeaa7","R version 4.4.0 (2024-04-24)",24,24

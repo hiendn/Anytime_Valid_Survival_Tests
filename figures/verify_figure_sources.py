@@ -3,7 +3,7 @@
 
 Uses the standard library and Poppler pdfinfo. Exact CSV field comparison is
 performed against each frozen source that is present. --require-frozen-sources
-makes all five source files mandatory. No simulation or manuscript is changed.
+makes every frozen source file mandatory. No simulation or manuscript is changed.
 """
 import argparse
 import csv
@@ -46,6 +46,9 @@ def source_rows(name, rows):
         return [r for r in rows if r['q'] == '0.25' and r['floor'] == '0.5' and r['delay_death'] == 'False']
     if name == 'psa_evidence.csv':
         return [r for r in rows if r['q'] == '6.0']
+    if name == 'coefficient_operating_characteristics.csv':
+        return [r for r in rows if r['truth'] == 'Alternative' and r['alpha'] == '0.05'
+                and r['procedure'] in ('E_growth', 'E_power')]
     raise ValueError('Unknown input ' + name)
 
 

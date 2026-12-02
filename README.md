@@ -29,6 +29,8 @@ The table checks cover 359 non-overlapping rows with 2,077 displayed numeric val
 
 ## Reproduce the figures
 
+The December 2026 combined manuscript uses three figures, all rendered in base R by `Rscript --vanilla Current_Figures.R`; see [figures/README.md](figures/README.md#figures-in-the-december-2026-combined-manuscript).
+
 The manuscript includes eight canonical Matplotlib PDFs. Each has an editable base-R plotting source under [figures/](figures/). A Python route also renders all eight from five compact CSV inputs. These commands write regenerated figures separately:
 
 ```sh

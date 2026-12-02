@@ -1,4 +1,4 @@
-# Shared plotting and validation for the eight manuscript figures. Base R only.
+# Shared plotting and validation for the manuscript figures. Base R only.
 figure_ids <- c('power_comparison_alpha005','power_comparison_alpha0025',
                 'null_comparison_alpha005','null_comparison_alpha0025',
                 'pilot_power_vs_eta62','cav_evidence62','gs_calibration61','psa_evidence63')
@@ -11,6 +11,14 @@ figure_sizes <- list(power_comparison_alpha005=c(498.247,386.980)/72,
  null_comparison_alpha0025=c(498.196,386.980)/72,pilot_power_vs_eta62=c(496.327,381.454)/72,
  cav_evidence62=c(539.739,324.305)/72,gs_calibration61=c(518.4,684)/72,
  psa_evidence63=c(539.748,295.020)/72)
+# Figures added for the December 2026 combined manuscript, which includes
+# coefficient_operating_characteristics, cav_evidence62 and psa_descriptive_focus.
+current_figure_ids <- c('coefficient_operating_characteristics','psa_descriptive_focus')
+current_manuscript_figures <- c('coefficient_operating_characteristics','cav_evidence62','psa_descriptive_focus')
+figure_inputs <- c(figure_inputs,coefficient_operating_characteristics='coefficient_operating_characteristics.csv',
+ psa_descriptive_focus='psa_evidence.csv')
+figure_sizes <- c(figure_sizes,list(coefficient_operating_characteristics=c(518.4,403.2)/72,
+ psa_descriptive_focus=c(547.2,230.698)/72))
 figure_update_requested <- function(args=commandArgs(TRUE)) any(args=='--update-manuscript')
 figure_output_arg <- function(figure_dir,args=commandArgs(TRUE)) {
  args<-args[args!='--update-manuscript']
@@ -178,17 +186,80 @@ figure_gs <- function(d) {
  text(.5,.17,'The two E curves coincide for annual interval observations.',cex=.82)
  list(plotted_estimates=plotted,errorbars='One Monte Carlo standard error',level=.05)
 }
+figure_coefficient <- function(d) {
+ # Power and mean capped duration of the Growth (E_growth) and Deadline (E_power)
+ # coefficients under exact and annual (interval) observation, level 0.05.
+ stopifnot(nrow(d)==40L,all(d$truth=='Alternative'),all(d$alpha==.05),
+           setequal(unique(d$procedure),c('E_growth','E_power')),setequal(unique(d$scheme),c('exact','interval')),
+           all(d$probability>=0&d$probability<=1),max(abs(d$probability-d$crossings/d$replicates))<1e-12,
+           all(is.finite(d$mean_capped_stop)),all(d$mean_capped_stop>0))
+ series<-data.frame(scheme=c('exact','exact','interval','interval'),procedure=c('E_growth','E_power','E_growth','E_power'),
+  label=c('Exact / Growth','Exact / Deadline','Annual / Growth','Annual / Deadline'),
+  col=c('#2A5F85','#2A5F85','#B35C26','#B35C26'),lty=c(1,2,1,2),pch=c(16,15,17,18),cex=c(.95,.95,.95,1.2),stringsAsFactors=FALSE)
+ layout(rbind(c(1,2),c(3,4),c(5,5)),heights=c(1,1,.24));figure_style()
+ plotted<-0L
+ for(metric in c('probability','mean_capped_stop'))for(sc in c('S1','S2')) {
+  power<-metric=='probability';z<-d[d$scenario==sc,]
+  if(power) {ylim<-c(0,1.03);ticks<-seq(0,1,.2);labels<-formatC(ticks,format='f',digits=1)} else {
+   cap<-if(sc=='S1')8 else 10;pad<-.04*diff(range(z[[metric]]))
+   ylim<-c(min(z[[metric]])-pad,max(cap,max(z[[metric]])+pad)+.05);ticks<-seq(2,cap,2);labels<-ticks}
+  par(mar=c(if(power)1.9 else 3.6,4.3,if(power)1.8 else .7,.6))
+  plot(c(100,2000),ylim,type='n',log='x',axes=FALSE,xlab=if(power)'' else 'Sample size',
+       ylab=if(sc=='S1')if(power)'Power' else 'Mean capped duration (years)' else '',main=if(power)sc else '')
+  figure_grid(ticks);axis(1,at=c(100,200,500,1000,2000),labels=if(power)FALSE else c('100','200','500','1000','2000'))
+  axis(2,at=ticks,labels=labels);box(bty='l')
+  for(j in seq_len(nrow(series))) {
+   a<-z[z$scheme==series$scheme[j]&z$procedure==series$procedure[j],];a<-a[order(a$n),]
+   stopifnot(nrow(a)==5L,identical(as.integer(a$n),c(100L,200L,500L,1000L,2000L)))
+   lines(a$n,a[[metric]],col=series$col[j],lty=series$lty[j],lwd=1.45)
+   points(a$n,a[[metric]],col=series$col[j],pch=series$pch[j],cex=series$cex[j]);plotted<-plotted+nrow(a)
+  }
+ }
+ par(mar=c(0,0,0,0));plot.new()
+ legend('center',series$label,col=series$col,lty=series$lty,pch=series$pch,pt.cex=series$cex,lwd=1.45,
+        ncol=2,bty='n',cex=.95,x.intersp=.85,y.intersp=1.1,text.width=max(strwidth(series$label))+.06)
+ list(plotted_estimates=plotted,level=.05,errorbars='none')
+}
+figure_psa_focus <- function(d) {
+ # Same q=6 PsA evidence paths as psa_evidence63, drawn without a reference line.
+ profiles<-c('LR','GB','PP','FH','GT','LR--GT')
+ stopifnot(nrow(d)==24L,setequal(unique(d$weight),profiles),all(d$q==6),
+           all(is.finite(d$e)),all(d$e>0),!anyDuplicated(d[c('weight','look_time')]),
+           max(abs(log(d$e)-d$log_e))<1e-12)
+ w<-reshape(d[c('weight','look_time','e')],idvar='look_time',timevar='weight',direction='wide')
+ stopifnot(max(abs(w[['e.LR--GT']]-(w[['e.LR']]+w[['e.GT']])/2))<1e-10)
+ cols<-c('#175B80','#C36831','#318578','#9363A4','#B53D4B','#666666')
+ layout(rbind(1,2),heights=c(.15,1));figure_style()
+ par(mar=c(0,0,0,0));plot.new()
+ # The en dash needs a UTF-8 session; fall back to a hyphen otherwise.
+ mixture<-if(isTRUE(l10n_info()[['UTF-8']]))'LR\u2013GT' else 'LR-GT'
+ legend('center',c('LR','GB','PP','FH','GT',mixture),col=cols,lty=1,lwd=1.8,ncol=6,bty='n',cex=.95,x.intersp=.6,seg.len=1.6)
+ par(mar=c(3.5,4.5,.15,.8))
+ plot(c(0,24.6),c(.48,14),type='n',log='y',axes=FALSE,xaxs='i',
+  xlab='Follow-up (stored time units)',ylab='Likelihood-ratio path')
+ ticks<-c(.5,1,2,5,10);figure_grid(ticks)
+ axis(1,at=c(0,6,12,18,24));axis(2,at=ticks,labels=c('0.5','1','2','5','10'));box(bty='l')
+ for(i in seq_along(profiles)) {
+  z<-d[d$weight==profiles[i],];z<-z[order(z$look_time),]
+  stopifnot(identical(as.numeric(z$look_time),c(6,12,18,24)))
+  lines(c(0,z$look_time),c(1,z$e),type='s',col=cols[i],lty=1,lwd=1.8)
+ }
+ list(plotted_path_points=24L,profiles=6L,reference='none',initial_wealth=1,
+      time_units='stored time units; no physical conversion')
+}
 render_current_figure <- function(id,figure_dir,output_dir) {
- stopifnot(id%in%figure_ids)
+ stopifnot(id%in%c(figure_ids,current_figure_ids))
  figure_dir<-normalizePath(figure_dir,mustWork=TRUE)
  dir.create(output_dir,recursive=TRUE,showWarnings=FALSE);output_dir<-normalizePath(output_dir,mustWork=TRUE)
  input<-file.path(figure_dir,'data',figure_inputs[[id]]);d<-read.csv(input,stringsAsFactors=FALSE,check.names=FALSE)
  output<-file.path(output_dir,paste0(id,'.pdf'));size<-round(figure_sizes[[id]]*72)/72
- pdf(output,width=size[1]+1e-7,height=size[2]+1e-7,pointsize=10,family='Helvetica',useDingbats=FALSE,onefile=FALSE,compress=TRUE)
+ pdf(output,width=size[1]+1e-7,height=size[2]+1e-7,pointsize=10,family='Helvetica',useDingbats=FALSE,onefile=FALSE,compress=TRUE,
+     encoding=if(id%in%current_figure_ids)'WinAnsi.enc' else 'default')
  on.exit(dev.off(),add=TRUE)
  result<-if(startsWith(id,'power_comparison')||startsWith(id,'null_comparison'))
   figure_primary(d,if(endsWith(id,'005')).05 else .025,if(startsWith(id,'power'))'Alternative' else 'Null') else
-  switch(id,pilot_power_vs_eta62=figure_pilot(d),cav_evidence62=figure_cav(d),gs_calibration61=figure_gs(d),psa_evidence63=figure_psa(d))
+  switch(id,pilot_power_vs_eta62=figure_pilot(d),cav_evidence62=figure_cav(d),gs_calibration61=figure_gs(d),psa_evidence63=figure_psa(d),
+         coefficient_operating_characteristics=figure_coefficient(d),psa_descriptive_focus=figure_psa_focus(d))
  dev.off();on.exit(NULL,add=FALSE)
  inventory<-data.frame(figure=id,source_R=paste0(id,'.R'),helper_R='figure_helpers.R',
   data_CSV=paste0('data/',figure_inputs[[id]]),PDF=paste0(id,'.pdf'),width_inches=size[1],height_inches=size[2],

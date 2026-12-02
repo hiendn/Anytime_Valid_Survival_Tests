@@ -91,6 +91,28 @@
       "rows": 24,
       "sha256": "0029c305d86e910ac75d223f69eac7f16b804c5b4e7b3add11cb3d25ab57900e",
       "bytes": 1182
+    },
+    "coefficient_operating_characteristics.csv": {
+      "source": "revision/round62/simulations/results/summary.csv",
+      "source_sha256": "ab1061791d05f7a06087da9f32d06e3069b34ee588ef8032993a11cb378f4b93",
+      "selection": "truth=Alternative, alpha=0.05 and procedure in E_growth,E_power (Growth and Deadline coefficients)",
+      "columns": [
+        "scenario",
+        "n",
+        "scheme",
+        "truth",
+        "alpha",
+        "procedure",
+        "replicates",
+        "crossings",
+        "probability",
+        "mcse",
+        "mean_capped_stop",
+        "stop_mcse"
+      ],
+      "rows": 40,
+      "sha256": "f85b7f984ce45f75070991913f6305cbf85cbb3d2d4126e7e834a4e283510a6e",
+      "bytes": 4581
     }
   }
 }
